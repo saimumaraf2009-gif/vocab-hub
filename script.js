@@ -400,13 +400,18 @@ function levelUpCelebrate(from,to){
  const b=o.querySelector('.lvup-btn');if(b)setTimeout(()=>b.focus({preventScroll:true}),350)}
 function closeLevelUp(){const o=document.querySelector('.lvup');if(!o||o.classList.contains('out'))return;o.classList.add('out');setTimeout(()=>o.remove(),240)}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLevelUp()});
+function correctAnswerText(q){
+ if(typeof q==='string')return q;
+ let value=q&&(q.show!=null?q.show:q.ans);
+ if(Array.isArray(value))value=value[0];
+ if(value&&typeof value==='object')value=value.text??value.answer??value.label??value.value??'';
+ if(typeof value==='number'&&q&&Array.isArray(q.opts))value=q.opts[value]??value;
+ return String(value??'').trim();
+}
 function pickOpt(i){const q=S.qs[S.i];if(S.fb)return;const ok=q.opts[i]==q.ans;answer(ok);S.fb=1;
- if(T(S.mode)){
-  S.i++;S.fb=0;if(S.i>=S.qs.length)return finish();return render()
- }
  document.querySelectorAll('.opt').forEach((b,k)=>{b.disabled=true;if(q.opts[k]==q.ans)b.classList.add('ok');else if(k==i)b.classList.add('no')});
  $('#fb').outerHTML=fbHTML(ok,q)}
-const fbHTML=(ok,q)=>{const answerText=typeof q==='string'?q:(q.ans||q.show||''),w=q&&q.w&&!q.w.noprofile?q.w:null;const details=w?`<div class="correct-word-premium ${ok?'':'answer-word-profile'}"><div class="correct-word-top"><span class="correct-check">${ok?'✓':'!'}</span><span class="correct-kicker">${ok?'ANSWER VERIFIED · WELL DONE':'WORD PROFILE · LEARN THIS WORD'}</span>${ok?`<span class="correct-xp">+${(S.lastXp||0)} XP</span>`:''}</div><div class="correct-word-main">${esc(w.en)}</div><div class="correct-word-meaning bn">${esc(w.bn||'')}</div><div class="correct-word-meta">${[w.pos,sectionLabel(w)].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('')}</div>${w.ex?`<div class="correct-example"><small>EXAMPLE IN CONTEXT</small><p>${esc(w.ex)}</p>${w.ext?`<span class="bn">${esc(w.ext)}</span>`:''}</div>`:''}${w.syn&&w.syn.length?`<div class="correct-related"><small>SYNONYMS</small><p>${w.syn.slice(0,4).map(esc).join(' · ')}</p></div>`:''}</div>`:'';return`<div id="fb" class="fb ${ok?'ok':'no'}">${ok?ibaFb(q)+details:'<b>Not quite — keep learning!</b><span class="feedback-answer">Correct answer: '+esc(answerText)+'</span>'+ibaFb(q)+details}</div><div class="next-bar"><button class="btn pri next-btn" onclick="next()">${(S.mode=='ladder'?S.i+1>=S.n:S.i+1>=S.qs.length)||S.lives===0?'Finish':'Continue →'}</button></div>`};
+const fbHTML=(ok,q)=>{const answerText=correctAnswerText(q),w=q&&q.w&&!q.w.noprofile?q.w:null;const details=w?`<div class="correct-word-premium ${ok?'':'answer-word-profile'}"><div class="correct-word-top"><span class="correct-check">${ok?'✓':'!'}</span><span class="correct-kicker">${ok?'ANSWER VERIFIED · WELL DONE':'WORD PROFILE · LEARN THIS WORD'}</span>${ok?`<span class="correct-xp">+${(S.lastXp||0)} XP</span>`:''}</div><div class="correct-word-main">${esc(w.en)}</div><div class="correct-word-meaning bn">${esc(w.bn||'')}</div><div class="correct-word-meta">${[w.pos,sectionLabel(w)].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('')}</div>${w.ex?`<div class="correct-example"><small>EXAMPLE IN CONTEXT</small><p>${esc(w.ex)}</p>${w.ext?`<span class="bn">${esc(w.ext)}</span>`:''}</div>`:''}${w.syn&&w.syn.length?`<div class="correct-related"><small>SYNONYMS</small><p>${w.syn.slice(0,4).map(esc).join(' · ')}</p></div>`:''}</div>`:'';const answerPanel=!ok&&answerText?`<div class="feedback-answer-panel" role="status"><span class="feedback-answer-icon" aria-hidden="true">✓</span><div class="feedback-answer-copy"><small>CORRECT ANSWER</small><strong>${esc(answerText)}</strong></div></div>`:'';return`<div id="fb" class="fb ${ok?'ok':'no'}">${ok?ibaFb(q)+details:'<b>Not quite — keep learning!</b>'+answerPanel+ibaFb(q)+details}</div><div class="next-bar"><button class="btn pri next-btn" onclick="next()">${T(S.mode)?(S.i+1>=S.qs.length?'Finish':'Next question →'):(S.mode=='ladder'?S.i+1>=S.n:S.i+1>=S.qs.length)||S.lives===0?'Finish':'Continue →'}</button></div>`};
 function submitTyped(){const q=S.qs[S.i];if(S.fb)return;const v=$('#in').value.trim().toLowerCase().replace(/\s+/g,' ');if(!v)return;const ok=q.ans.includes(v);answer(ok);S.fb=1;$('#in').disabled=true;$('#fb').outerHTML=fbHTML(ok,q)}
 function hint(){S.hinted=1;$('#hint').textContent='Hint: '+S.qs[S.i].hint}
 function next(){S.i++;S.fb=0;S.hinted=0;if(S.mode=='ladder'&&S.i<S.n&&S.qs.length<=S.i)S.qs.push(ladderQ());(S.i>=(S.mode=='ladder'?S.n:S.qs.length)||S.lives===0)?finish():render()}
@@ -1002,7 +1007,8 @@ function admissionPick(button,correctIndex){
  fb.className='admission-feedback '+(correct?'good':'bad');
  const answer=card.dataset.answer||'';
  const explanation=card.dataset.explanation||'';
- fb.innerHTML=`<b>${correct?'✓ Correct answer':'✕ Incorrect · Correct answer: '+esc(answer)}</b>${explanation?`<p>${esc(explanation)}</p>`:''}`;
+ const answerPanel=!correct&&answer?`<div class="feedback-answer-panel" role="status"><span class="feedback-answer-icon" aria-hidden="true">✓</span><div class="feedback-answer-copy"><small>CORRECT ANSWER</small><strong>${esc(answer)}</strong></div></div>`:'';
+ fb.innerHTML=`<b>${correct?'✓ Correct answer':'✕ Incorrect answer'}</b>${answerPanel}${explanation?`<p>${esc(explanation)}</p>`:''}`;
  if(card.dataset.wordId){
   fb.insertAdjacentHTML('beforeend',`<button class="btn admission-profile-link" onclick="openWord('${esc(card.dataset.wordId)}')">View Vocabulary Profile ↗</button>`);
  }
@@ -1030,7 +1036,7 @@ V.admission=()=>{
   const q=MEDICAL_RUN.questions[MEDICAL_RUN.index],done=MEDICAL_RUN.picked!==null,correct=done&&MEDICAL_RUN.picked===q.answer.letter;
   return `<div class="page-heading"><div><span class="eyebrow">MEDICAL ADMISSION · ${MEDICAL_RUN.mode==='game'?'ARCADE CHALLENGE':'PRACTICE SESSION'}</span><h1>${MEDICAL_RUN.mode==='game'?'Medical vocabulary game':'Medical question practice'}</h1><p class="sub">প্রতিটি প্রশ্নের সঙ্গে মূল প্রশ্নব্যাংকের নম্বর ও রেফারেন্স রাখা হয়েছে।</p></div><span class="count-tile"><b>${MEDICAL_RUN.score}</b><small>SCORE</small></span></div>
   <section class="card medical-quiz-card"><div class="medical-quiz-meta"><span>Question ${MEDICAL_RUN.index+1} / ${MEDICAL_RUN.questions.length}</span><span>Correct ${MEDICAL_RUN.score}</span></div><div class="medical-quiz-progress"><i style="width:${(MEDICAL_RUN.index+1)/MEDICAL_RUN.questions.length*100}%"></i></div><span class="eyebrow">${esc(q.category)}</span><h2>${esc(q.prompt)}</h2><div class="medical-options">${q.options.map((o,i)=>`<button class="medical-option ${done&&o.letter===q.answer.letter?'is-correct':''} ${done&&o.letter===MEDICAL_RUN.picked&& !correct?'is-wrong':''}" ${done?'disabled':''} onclick="medicalAnswer('${o.letter}')"><b>${String.fromCharCode(65+i)}</b><span>${esc(o.text)}</span>${done&&o.letter===q.answer.letter?'<span class="medical-option-mark">✓</span>':''}</button>`).join('')}</div>
-  ${done?`<div class="medical-feedback ${correct?'good':'bad'}"><b>${correct?'Correct answer':'Correct answer: '+esc(q.answer.text)}</b><p>${esc(q.explanation)}</p>${admissionProfileId(q)?`<button class="btn admission-profile-link" onclick="openWord('${esc(admissionProfileId(q))}')">View Vocabulary Profile ↗</button>`:''}</div>`:''}
+  ${done?`<div class="medical-feedback ${correct?'good':'bad'}"><b>${correct?'✓ Correct answer':'✕ Incorrect answer'}</b>${!correct?`<div class="feedback-answer-panel" role="status"><span class="feedback-answer-icon" aria-hidden="true">✓</span><div class="feedback-answer-copy"><small>CORRECT ANSWER</small><strong>${esc(q.answer.letter)}. ${esc(q.answer.text)}</strong></div></div>`:''}<p>${esc(q.explanation)}</p>${admissionProfileId(q)?`<button class="btn admission-profile-link" onclick="openWord('${esc(admissionProfileId(q))}')">View Vocabulary Profile ↗</button>`:''}</div>`:''}
   <div class="medical-quiz-footer"><small>Reference: ${esc(q.reference)}</small>${done?`<button class="btn pri" onclick="medicalNext()">${MEDICAL_RUN.index+1===MEDICAL_RUN.questions.length?'See result':'Next question'} →</button>`:''}</div></section>`;
  }
  if(!MEDICAL_RUN.started&&MEDICAL_RUN.questions.length&&MEDICAL_RUN.index>=MEDICAL_RUN.questions.length-1){

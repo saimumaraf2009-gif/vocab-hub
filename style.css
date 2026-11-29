@@ -4927,3 +4927,21 @@ a.side-brand:focus-visible,.topbar-home:focus-visible{outline:2px solid var(--ac
 .timed-next{display:flex;justify-content:flex-end;margin-top:10px}
 .timed-next .next-btn{min-width:140px}
 
+
+/* ===== v2.101 · Practice / Arcade mobile cards: artwork no longer clipped =====
+   The scene is a fixed 220x120 canvas. Scaling it with --sc alone left its layout
+   box at 220px, so it sat off-centre and was cut by the card edge. It is now
+   centred in the stage and scaled in proportion to the real card width, so the
+   whole scene (and every animation in it) stays inside the card. */
+@media(max-width:520px){
+  #main .arc-grid .arc-stage{display:block;flex:none;height:100px;overflow:hidden}
+  #main .arc-grid .arc-stage .arc-art{position:absolute;left:50%;top:50%;margin:-60px 0 0 -110px;--sc:.64}
+  #main .arc-grid .arc-card:hover .arc-stage .arc-art{--sc:.64}
+}
+@supports (container-type:inline-size) and (transform:scale(tan(atan2(10px,5px)))){
+  @media(max-width:520px){
+    #main .arc-grid .arc-stage{container-type:inline-size;height:auto;aspect-ratio:25/14}
+    #main .arc-grid .arc-stage .arc-art{--fit:tan(atan2(88cqw,220px));--sc:var(--fit)}
+    #main .arc-grid .arc-card:hover .arc-stage .arc-art{--sc:var(--fit)}
+  }
+}

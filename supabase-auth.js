@@ -167,6 +167,15 @@
     </section>`;
   }
 
+  function friendlyError(error) {
+    const msg = (error && error.message) || '';
+    if (/not confirmed/i.test(msg)) return 'Your email is not confirmed yet. Open the confirmation link sent to your inbox (check Spam too), then sign in.';
+    if (/invalid login|not found|invalid credentials/i.test(msg)) return 'Wrong email or password. If you just created the account, confirm your email first. Otherwise use "Forgot password?".';
+    if (/rate limit|too many/i.test(msg)) return 'Too many attempts or emails sent. Please wait a few minutes and try again.';
+    if (/already registered|already been registered/i.test(msg)) return 'This email is already registered. Please sign in.';
+    return msg || 'Something went wrong. Please try again.';
+  }
+
   async function submit(event) {
     event.preventDefault();
     if (!client || pending) return false;
@@ -211,6 +220,10 @@
           }
         });
         if (error) throw error;
+        if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+          mode = 'login';
+          throw new Error('This email is already registered. Please sign in, or use "Forgot password?" if you do not remember the password.');
+        }
         if (data.session) {
           setNotice('Your account has been created and you are signed in.', 'success');
         } else {
@@ -219,7 +232,7 @@
         }
       }
     } catch (error) {
-      setNotice(error && error.message ? error.message : 'Something went wrong. Please try again.', 'error');
+      setNotice(friendlyError(error), 'error');
     } finally {
       pending = false;
       rerender();

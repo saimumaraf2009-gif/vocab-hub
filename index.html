@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="VocabHub">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="format-detection" content="telephone=no">
-<script>document.documentElement.classList.add("vh-intro");</script>
+<script>(function(){var d=new Date().toDateString();try{if(sessionStorage.getItem("vh_intro")||localStorage.getItem("vh_intro_day")===d)return;sessionStorage.setItem("vh_intro","1");localStorage.setItem("vh_intro_day",d)}catch(e){}document.documentElement.classList.add("vh-intro")})();</script>
 <script>try{if(localStorage.getItem("vh_nav_collapsed")==="1")document.documentElement.classList.add("nav-collapsed")}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="description" content="VocabHub — a gamified English vocabulary studio with fun games, quizzes and daily challenges.">
@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2.101">
+<link rel="stylesheet" href="style.css?v=2.93-auth">
 </head>
 <body>
 <div id="vh-splash" role="presentation">
@@ -65,7 +65,10 @@ document.addEventListener("keydown",function(e){if(done)return;if(e.key==="Escap
 <script src="ckruet-data.js"></script>
 <script src="du-abcd-data.js"></script>
 <script src="bcs-data.js"></script>
-<script src="script.js?v=2.101"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="script.js?v=2.93-auth"></script>
+<script src="supabase-auth.js"></script>
 <script src="pwa.js"></script>
 </body>
 </html>

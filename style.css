@@ -4825,3 +4825,14 @@ html.nav-collapsed #nav .sidebar-footer{align-items:center}
  .vh-auth-status{margin-left:54px}
  .vh-auth-actions .btn{width:100%}
 }
+
+/* ===== v2.94 · Desktop density: 75%-style canvas at Chrome 100% =====
+   The desktop layout is proportionally scaled to match the density users see
+   at 75% Chrome zoom, without asking them to change browser zoom. Mobile and
+   compact/tablet layouts are intentionally left untouched. */
+@media (min-width:1101px){
+  body{zoom:.75}
+  /* Preserve viewport-height elements after the page-level visual scaling. */
+  #nav{height:133.333333vh}
+  .word-dialog{max-height:min(120vh,1253.333px)}
+}

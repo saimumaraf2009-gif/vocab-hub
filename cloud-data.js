@@ -1,10 +1,11 @@
 /* VocabHub account data layer.
-   Authenticated Supabase user ID (not a device/browser key) is the sole owner of learning data.
-   Legacy localStorage is accessed only once for an explicit import/discard decision. */
+   Signed-in progress belongs to the Supabase auth user; guest progress is kept separately on this device
+   and is imported into the account when the visitor signs up or signs in. */
 (function () {
   'use strict';
 
-  const LEGACY_KEYS = ['vocabhub.v2', 'vocabhub.v1', 'vocabhub.iba.v1'];
+  const GUEST_KEY = 'vocabhub.guest.v1';
+  const LEGACY_KEYS = ['vocabhub.v2', 'vocabhub.v1', 'vocabhub.iba.v1', GUEST_KEY];
   const CLEANUP_KEYS = [...LEGACY_KEYS, 'vh_intro_day', 'vh_nav_collapsed', 'vocabhub-install-dismissed'];
   let state = 'checking';
   let activeUserId = null;
@@ -30,23 +31,42 @@
 
   function cleanLegacyKeys() {
     try { CLEANUP_KEYS.forEach(key => localStorage.removeItem(key)); } catch (e) {}
-    try { sessionStorage.removeItem('vh_intro'); } catch (e) {}
+    try { CLEANUP_KEYS.forEach(key => sessionStorage.removeItem(key)); sessionStorage.removeItem('vh_intro'); } catch (e) {}
   }
 
   function readLegacy() {
     const found = [];
-    try {
-      LEGACY_KEYS.forEach(key => {
-        const raw = localStorage.getItem(key);
-        if (!raw) return;
-        try {
-          const parsed = JSON.parse(raw);
-          if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) found.push(parsed);
-        } catch (e) {}
-      });
-    } catch (e) { return null; }
+    LEGACY_KEYS.forEach(key => {
+      let raw = null;
+      try { raw = localStorage.getItem(key); } catch (e) {}
+      if (!raw) { try { raw = sessionStorage.getItem(key); } catch (e) {} }
+      if (!raw) return;
+      try {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) found.push(parsed);
+      } catch (e) {}
+    });
     if (!found.length) return null;
     return found.reduce((acc, item) => mergeAppData(acc, item), {});
+  }
+
+  // Guest progress is kept separately on this device. Once a visitor signs up or signs in,
+  // it joins the same one-time, account-owned import path as older local progress.
+  function getGuestData() {
+    return readLegacy() || {};
+  }
+
+  function saveGuestData(data) {
+    if (user()) return false; // Never write an authenticated user's private data to guest storage.
+    try {
+      localStorage.setItem(GUEST_KEY, JSON.stringify(data || {}));
+      return true;
+    } catch (e) {
+      try {
+        sessionStorage.setItem(GUEST_KEY, JSON.stringify(data || {}));
+        return true;
+      } catch (ignored) { return false; }
+    }
   }
 
   function mergeProgress(a, b) {
@@ -162,10 +182,9 @@
       if (activeUserId !== id) return;
       const legacy = readLegacy();
       if (legacy) {
-        pendingLegacy = legacy;
-        pendingRow = row;
-        state = 'migration';
-        rerender();
+        // No question asked: old data from this browser is merged into the signed-in account once,
+        // using highest-progress-wins rules, then the old copy is removed.
+        await autoImportLegacy(id, legacy, row);
         return;
       }
       cleanLegacyKeys();
@@ -182,29 +201,30 @@
     }
   }
 
-  async function resolveLegacy(choice) {
-    if (state !== 'migration' || !activeUserId || !pendingLegacy) return;
-    state = 'saving';
-    rerender();
-    const row = pendingRow;
+  async function autoImportLegacy(id, legacy, row) {
     const base = row && row.data ? row.data : {};
-    const legacyData = typeof window.vocabhubConvertLegacyAppData === 'function'
-      ? window.vocabhubConvertLegacyAppData(pendingLegacy)
-      : pendingLegacy;
-    const merged = choice === 'import' ? mergeAppData(legacyData, base) : base;
-    const expected = row ? Number(row.revision) || 0 : 0;
     try {
+      const legacyData = typeof window.vocabhubConvertLegacyAppData === 'function'
+        ? window.vocabhubConvertLegacyAppData(legacy)
+        : legacy;
+      const merged = mergeAppData(legacyData, base);
+      const expected = row ? Number(row.revision) || 0 : 0;
       const nextRevision = await writeSnapshot(merged, expected);
-      if (activeUserId !== (user() && user().id)) return;
+      if (activeUserId !== id) return;
       cleanLegacyKeys();
       applyData(merged, nextRevision, new Date().toISOString());
-      say(choice === 'import' ? 'আগের progress তোমার account-এ import হয়েছে।' : 'এই account-এর cloud data-ই ব্যবহার হচ্ছে; পুরোনো local copy মুছে ফেলা হয়েছে।');
+      say('এই ডিভাইসের আগের progress তোমার account-এ যোগ হয়েছে।');
     } catch (error) {
-      lastError = error && error.message ? error.message : 'Could not migrate the old browser data.';
-      state = 'error';
-      rerender();
+      if (activeUserId !== id) return;
+      // Never block the learner: use the cloud data now and keep the old copy to retry on the next visit.
+      if (row) applyData(base, row.revision, row.updated_at);
+      else applyData({}, 0, null);
+      say('পুরোনো data এখন import করা যায়নি; পরের বার আবার চেষ্টা হবে।');
     }
   }
+
+  // Kept for backward compatibility with any cached markup; the prompt no longer exists.
+  async function resolveLegacy() {}
 
   async function retry() {
     const current = user();
@@ -292,6 +312,7 @@
   function handleAuthStateChange(session) {
     const nextUser = session && session.user ? session.user : null;
     if (!nextUser) {
+      const wasAccountSession = !!activeUserId;
       clearTimeout(timer);
       activeUserId = null;
       activeEmail = '';
@@ -300,12 +321,17 @@
       pendingLegacy = null;
       pendingRow = null;
       dirty = false;
-      state = 'signed-out';
-      if (typeof window.vocabhubApplyCloudData === 'function') window.vocabhubApplyCloudData({});
-      rerender();
+      state = 'guest';
+      // Do not erase a visitor's guest state during the initial anonymous session check.
+      // When an authenticated user explicitly signs out, clear that private account data.
+      if (wasAccountSession && typeof window.vocabhubApplyCloudData === 'function') {
+        window.vocabhubApplyCloudData({});
+      } else {
+        rerender();
+      }
       return;
     }
-    if (activeUserId === nextUser.id && ['loading', 'migration', 'saving', 'applying', 'ready'].includes(state)) return;
+    if (activeUserId === nextUser.id && ['loading', 'saving', 'applying', 'ready'].includes(state)) return;
     loadForUser(nextUser);
   }
 
@@ -317,26 +343,30 @@
       applyData(pending.data, pending.revision, pending.updatedAt);
     } else if (state === 'checking') {
       const current = user();
+      const a = auth();
       if (current) loadForUser(current);
-      else { state = 'signed-out'; rerender(); }
+      else if (a && a.isReady && a.isReady()) { state = 'guest'; rerender(); saveCurrentGuestSnapshot(); }
+      else rerender(); // auth is still restoring the saved session; handleAuthStateChange will continue
     } else {
       rerender();
+      if (state === 'guest') saveCurrentGuestSnapshot();
     }
+  }
+
+  function saveCurrentGuestSnapshot() {
+    if (user() || typeof window.vocabhubGetCloudData !== 'function') return;
+    saveGuestData(window.vocabhubGetCloudData());
   }
 
   function gateMarkup() {
     if (state === 'loading' || state === 'applying' || state === 'saving' || state === 'checking') {
-      return '<section class="card vh-cloud-gate-card"><span class="eyebrow">SECURE ACCOUNT SYNC</span><h2>' + (state === 'saving' ? 'Migrating your previous data…' : 'Connecting your learning profile…') + '</h2><p class="sub">তোমার account-এর cloud profile, XP ও learning history লোড করা হচ্ছে।</p><div class="vh-cloud-spinner" role="status" aria-label="Loading"></div></section>';
-    }
-    if (state === 'migration') {
-      const hasCloud = !!pendingRow;
-      return '<section class="card vh-cloud-gate-card vh-migration-card"><span class="eyebrow">ONE-TIME DATA MIGRATION</span><h2>এই browser-এ আগের learning data পাওয়া গেছে</h2><p class="sub">বর্তমানে সাইন-ইন করা account: <b>' + escape(activeEmail) + '</b></p><p>' + (hasCloud ? 'এই account-এ আগে থেকেই cloud data আছে। চাইলে পুরোনো browser data-এর সঙ্গে merge করতে পারো; একই শব্দের progress দ্বিগুণ না করে সর্বোচ্চ progress রাখা হবে।' : 'পুরোনো XP, profile, শেখা শব্দ ও exam history এই account-এ একবার import করতে পারো।') + '</p><div class="vh-cloud-migration-actions"><button class="btn pri" type="button" onclick="VocabCloud.resolveLegacy(\'import\')">' + (hasCloud ? 'Merge old data into this account' : 'Import old data to this account') + '</button><button class="btn" type="button" onclick="VocabCloud.resolveLegacy(\'cloud\')">' + (hasCloud ? 'Use cloud data only' : 'Start fresh') + '</button></div><small>সিদ্ধান্তের পর পুরোনো browser copy মুছে যাবে। এরপর personal data শুধু এই account-এর Supabase cloud-এ থাকবে।</small></section>';
+      return '<section class="card vh-cloud-gate-card"><span class="eyebrow">SECURE ACCOUNT SYNC</span><h2>' + (state === 'saving' ? 'Syncing your previous data…' : 'Connecting your learning profile…') + '</h2><p class="sub">তোমার account-এর cloud profile, XP ও learning history লোড করা হচ্ছে।</p><div class="vh-cloud-spinner" role="status" aria-label="Loading"></div></section>';
     }
     if (state === 'error') {
       return '<section class="card vh-cloud-gate-card"><span class="eyebrow">ACCOUNT SYNC NEEDS SETUP</span><h2>Cloud profile লোড করা যায়নি</h2><p class="sub">' + escape(lastError || 'Supabase setup incomplete.') + '</p><p class="sub">প্রজেক্টের <code>supabase-account-sync.sql</code> ফাইলটি Supabase SQL Editor-এ চালানো হয়েছে কি না যাচাই করো।</p><button class="btn pri" type="button" onclick="VocabCloud.retry()">Retry connection</button></section>';
     }
-    if (state === 'signed-out') {
-      return '<section class="card vh-cloud-gate-card"><span class="eyebrow">ONE PROFILE · EVERY DEVICE</span><h2>Sign in to your VocabHub account</h2><p class="sub">একই email দিয়ে Sign in করলে সব ডিভাইসে একই profile, XP, শেখার অগ্রগতি ও history পাবে। ব্যক্তিগত progress guest/local mode-এ আর রাখা হবে না।</p></section>';
+    if (state === 'guest') {
+      return '<section class="card vh-cloud-gate-card"><span class="eyebrow">GUEST MODE</span><h2>Explore VocabHub freely</h2><p class="sub">সব learning section account ছাড়াই ব্যবহার করা যাবে। Profile ও cross-device sync চাইলে Create profile থেকে account তৈরি করো।</p></section>';
     }
     return '';
   }
@@ -347,6 +377,9 @@
 
   window.VocabCloud = {
     isReady: () => state === 'ready',
+    isGuest: () => state === 'guest',
+    getGuestData,
+    saveGuestData,
     getStatus: () => state,
     gateMarkup,
     scheduleSave,

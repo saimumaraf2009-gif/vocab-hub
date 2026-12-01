@@ -16,6 +16,17 @@
   let initializationError = '';
   let resendEmail = '';
 
+  function safeStorage() {
+    try {
+      const probe = '__vh_probe__';
+      window.localStorage.setItem(probe, '1');
+      window.localStorage.removeItem(probe);
+      return window.localStorage;
+    } catch (e) {
+      return window.sessionStorage; // private mode fallback
+    }
+  }
+
   function friendlyError(error) {
     const m = (error && error.message) || '';
     const c = (error && error.code) || '';
@@ -65,12 +76,14 @@
     if (!window.supabase || typeof window.supabase.createClient !== 'function') {
       initializationError = 'Supabase client library could not load. Check your internet connection and reload the page.';
       ready = true;
+      syncAuthState(null);
       rerender();
       return;
     }
     if (!config.url || !config.publishableKey) {
       initializationError = 'Supabase URL or publishable key is missing from supabase-config.js.';
       ready = true;
+      syncAuthState(null);
       rerender();
       return;
     }
@@ -79,7 +92,11 @@
       client = window.supabase.createClient(config.url, config.publishableKey, {
         auth: {
           persistSession: true,
-          storage: window.sessionStorage,
+          // localStorage keeps the session across tabs, restarts and PWA launches,
+          // so the learner signs in once per device instead of on every visit.
+          // Only the auth token is kept here; learning data lives in the cloud account.
+          storage: safeStorage(),
+          storageKey: 'vocabhub-auth-session',
           autoRefreshToken: true,
           detectSessionInUrl: true,
           flowType: 'pkce'
@@ -87,7 +104,11 @@
       });
 
       client.auth.onAuthStateChange((event, session) => {
+        const previousId = currentUser ? currentUser.id : null;
         syncAuthState(session);
+        const sameUser = previousId && currentUser && previousId === currentUser.id;
+        // Silent token refreshes / tab-focus re-checks must not redraw the page (it could interrupt a quiz).
+        if (sameUser && ['TOKEN_REFRESHED', 'SIGNED_IN', 'INITIAL_SESSION'].includes(event)) return;
         if (event === 'PASSWORD_RECOVERY') {
           recoveryMode = true;
           mode = 'reset';
@@ -109,12 +130,13 @@
     } catch (error) {
       initializationError = error && error.message ? error.message : 'Could not initialize Supabase Authentication.';
       ready = true;
+      syncAuthState(null);
       rerender();
     }
   }
 
   function renderPanel() {
-    const head = '<div class="vh-auth-head"><div><span class="eyebrow">ACCOUNT &amp; SECURE SIGN-IN</span><h2>VocabHub Account</h2><p class="sub">Create an account or sign in with your email address.</p></div><span class="vh-auth-shield" aria-hidden="true">✦</span></div>';
+    const head = '<div class="vh-auth-head"><div><span class="eyebrow">OPTIONAL ACCOUNT · SECURE SIGN-IN</span><h2>Make VocabHub yours</h2><p class="sub">তুমি guest হিসেবেও VocabHub ব্যবহার করতে পারো। নিজের profile ও সব device-এ progress sync করতে account তৈরি করো বা sign in করো।</p></div><span class="vh-auth-shield" aria-hidden="true">✦</span></div>';
 
     if (initializationError) {
       return `<section class="card vh-auth-card">${head}<div class="vh-auth-message error" role="alert">${escapeHTML(initializationError)}</div><p class="vh-auth-footnote">VocabHub needs a working Supabase connection to load your account profile and learning data.</p></section>`;
@@ -127,7 +149,7 @@
       const confirmed = !!currentUser.email_confirmed_at;
       return `<section class="card vh-auth-card is-connected">${head}
         <div class="vh-auth-connected-row"><span class="vh-auth-avatar">${escapeHTML((getDisplayName(currentUser).trim()[0] || 'V').toUpperCase())}</span><div class="vh-auth-connected-copy"><b>${escapeHTML(getDisplayName(currentUser))}</b><span>${escapeHTML(currentUser.email || '')}</span></div><span class="vh-auth-status">${confirmed ? 'EMAIL VERIFIED' : 'VERIFY EMAIL'}</span></div>
-        ${!confirmed ? '<p class="vh-auth-footnote">Check your inbox and verify your email address to secure your account.</p>' : '<p class="vh-auth-footnote">You are signed in. Your profile and learning data sync to this account on every device.</p>'}
+        ${!confirmed ? '<p class="vh-auth-footnote">Check your inbox and verify your email address to secure your account.</p>' : '<p class="vh-auth-footnote">You stay signed in on this device. Your profile and learning data sync automatically to every device where you use this email.</p>'}
         ${notice ? `<div class="vh-auth-message ${escapeHTML(noticeType)}" role="status">${escapeHTML(notice)}</div>` : ''}
         <div class="vh-auth-actions"><button type="button" class="btn" onclick="VocabAuth.logout()" ${pending ? 'disabled' : ''}>Sign out</button></div>
       </section>`;
@@ -180,7 +202,7 @@
 
     return `<section class="card vh-auth-card">${head}${tabs}${form}
       ${notice ? `<div class="vh-auth-message ${escapeHTML(noticeType)}" role="status">${escapeHTML(notice)}</div>` : ''}
-      <p class="vh-auth-footnote">By creating an account, you agree to use a valid email address. Never share your password with anyone.</p>
+      <p class="vh-auth-footnote">তোমার guest progress account তৈরি বা sign in করার পর account-এ import হবে। By creating an account, use a valid email address and never share your password.</p>
     </section>`;
   }
 
@@ -301,6 +323,7 @@
     setMode,
     resend,
     logout,
+    isReady: () => ready,
     getUser: () => currentUser,
     getSession: () => currentSession,
     getClient: () => client

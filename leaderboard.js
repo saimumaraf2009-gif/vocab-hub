@@ -1,13 +1,14 @@
-/* VocabHub Leaderboard — shared XP ranking powered by Supabase.
-   Loads after script.js and supabase-auth.js. Replaces the placeholder V.leaderboard page
-   and syncs the signed-in learner's XP through the secure submit_xp() database function. */
+/* VocabHub Leaderboard — fair competition XP powered by Supabase.
+   Pre-sign-in XP remains local learning history and is excluded from ranking. */
 (function () {
   'use strict';
 
-  const LB = { rows: [], at: 0, loading: false, error: '' };
+  const LB = { rows: [], at: 0, loading: false, error: '', period: 'week', myScore: 0 };
   let pushing = false;
+  let boardRequest = 0;
   let lastUser = null;
   let lastXP = -1;
+  let competitionDeviceTokenCache = null;
 
   const css = document.createElement('style');
   css.textContent = `
@@ -60,6 +61,7 @@
   .lbx-refresh{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;font:inherit;font-size:.74rem;font-weight:700;color:var(--tx);background:rgba(127,127,127,.12);border:1px solid var(--bd);cursor:pointer;transition:background .2s,transform .2s}
   .lbx-refresh:hover{background:rgba(255,31,45,.14);transform:translateY(-1px)}
   .lbx-refresh.spin span{display:inline-block;animation:lbxSpin .8s linear infinite}
+  .lbx-period-tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:2px}.lbx-period-tabs button{padding:9px 15px;border:1px solid var(--bd);border-radius:999px;background:var(--card);color:var(--tx2);font:inherit;font-size:.78rem;font-weight:800;cursor:pointer}.lbx-period-tabs button.active{background:var(--ac);border-color:var(--ac);color:#fff;box-shadow:0 7px 18px rgba(255,31,45,.18)}
   .lbx-list{display:flex;flex-direction:column;gap:8px}
   .lbx-row{position:relative;display:grid;grid-template-columns:46px 44px 1fr auto;align-items:center;gap:14px;padding:12px 16px;border-radius:16px;background:rgba(127,127,127,.07);border:1px solid var(--bd);overflow:hidden;transition:transform .2s cubic-bezier(.2,.8,.2,1),border-color .2s,background .2s;animation:lbxIn .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*28ms)}
   .lbx-row:hover{transform:translateX(4px);border-color:color-mix(in srgb,var(--ac) 40%,var(--bd));background:rgba(127,127,127,.11)}
@@ -127,6 +129,24 @@
   document.head.appendChild(css);
 
   function auth() { return window.VocabAuth || null; }
+  function competitionDeviceToken() {
+    if (competitionDeviceTokenCache) return competitionDeviceTokenCache;
+    const key = 'vh_leaderboard_device_token_v1';
+    try {
+      let token = localStorage.getItem(key);
+      if (token && token.length >= 32) { competitionDeviceTokenCache = token; return token; }
+      const bytes = new Uint8Array(24);
+      if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(bytes);
+      else for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+      token = Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+      localStorage.setItem(key, token);
+      competitionDeviceTokenCache = token;
+      return token;
+    } catch (e) {
+      competitionDeviceTokenCache = Array.from({ length: 48 }, () => Math.floor(Math.random() * 16).toString(16)).join('');
+      return competitionDeviceTokenCache;
+    }
+  }
 
   async function pushXP(force) {
     const A = auth();
@@ -135,26 +155,37 @@
     const user = A.getUser && A.getUser();
     if (!client || !user) return;
     let xp;
-    try { xp = Math.floor(Number(st().xp) || 0); } catch (e) { return; }
-    if (xp <= 0) return;
+    try { xp = Math.max(0, Math.floor(Number(st().xp) || 0)); } catch (e) { return; }
     if (!force && lastUser === user.id && xp === lastXP) return;
     pushing = true;
     try {
-      let prev = -1;
-      // The server limits each call to +500 XP, so a large first sync takes a few calls.
-      for (let i = 0; i < 60; i++) {
-        const r = await client.rpc('submit_xp', { new_xp: xp });
+      // The first authenticated sync establishes a baseline. It does NOT award
+      // pre-sign-in/local historical XP to the public competition board.
+      const baseline = await client.rpc('initialize_leaderboard_baseline', { initial_local_xp: xp, p_device_token: competitionDeviceToken() });
+      if (baseline.error) throw baseline.error;
+
+      // Each server call accepts at most +500 XP. Loop until the local total is
+      // fully synced, while the database records only post-baseline increments.
+      let fullySynced = false;
+      for (let i = 0; i < 100; i++) {
+        const r = await client.rpc('submit_xp', { new_xp: xp, p_device_token: competitionDeviceToken() });
         if (r.error) throw r.error;
-        const q = await client.from('profiles').select('xp').eq('id', user.id).single();
-        if (q.error) throw q.error;
-        if (q.data.xp >= xp || q.data.xp <= prev) break;
-        prev = q.data.xp;
+        const added = Number(r.data) || 0;
+        if (added <= 0) { fullySynced = true; break; }
       }
-      lastUser = user.id;
-      lastXP = xp;
+      if (fullySynced) {
+        lastUser = user.id;
+        lastXP = xp;
+      } else {
+        // Leave this value eligible for another sync pass instead of marking
+        // a very large backlog as complete.
+        lastUser = null;
+        lastXP = -1;
+      }
       LB.at = 0;
     } catch (e) {
-      console.warn('VocabHub XP sync failed:', e);
+      console.warn('VocabHub competition XP sync failed:', e);
+      LB.error = (e && e.message) || 'Could not sync competition XP. Run the supplied Supabase SQL first.';
     } finally {
       pushing = false;
     }
@@ -163,28 +194,50 @@
   async function loadBoard() {
     const A = auth();
     const client = A && A.getClient && A.getClient();
+    const user = A && A.getUser && A.getUser();
     if (!client) return;
+    const requestId = ++boardRequest;
+    const requestedPeriod = LB.period;
     LB.loading = true;
     LB.error = '';
     try {
-      await pushXP(false);
-      if (window.pubSync) { try { await window.pubSync(false); } catch (e) {} }
-      const cols = 'id,display_name,xp,institution,class_level,avatar_url';
-      let q = await client.from('profiles').select(cols).order('xp', { ascending: false }).limit(100);
-      if (q.error) { // public-profile columns not created yet — fall back to the basic board
-        q = await client.from('profiles').select('id,display_name,xp').order('xp', { ascending: false }).limit(100);
+      if (user) {
+        await pushXP(false);
+        if (LB.error) throw new Error(LB.error);
       }
-      const { data, error } = q;
-      if (error) throw error;
-      LB.rows = (data || []).filter(r => (r.xp || 0) > 0);
+      const q = await client.rpc('get_leaderboard', { p_period: requestedPeriod });
+      if (q.error) throw q.error;
+      if (requestId !== boardRequest) return;
+      const data = q.data || [];
+      LB.rows = data.filter(r => Number(r.xp || 0) > 0 || (user && r.id === user.id));
+      if (user) {
+        const mine = await client.rpc('get_my_leaderboard_score', { p_period: requestedPeriod });
+        if (mine.error) throw mine.error;
+        if (requestId !== boardRequest) return;
+        LB.myScore = Number(mine.data) || 0;
+      } else {
+        LB.myScore = 0;
+      }
     } catch (e) {
-      LB.error = (e && e.message) || 'Could not load the leaderboard.';
+      if (requestId === boardRequest) LB.error = (e && e.message) || 'Could not load the leaderboard. Run the supplied Supabase SQL first.';
     } finally {
-      LB.loading = false;
-      LB.at = Date.now();
-      if (location.hash === '#leaderboard' && typeof render === 'function') render();
+      if (requestId === boardRequest) {
+        LB.loading = false;
+        LB.at = Date.now();
+        if (location.hash === '#leaderboard' && typeof render === 'function') render();
+      }
     }
   }
+
+  window.lbSetPeriod = function (period) {
+    if (!['week', 'month', 'all_time'].includes(period)) return;
+    LB.period = period;
+    LB.at = 0;
+    LB.rows = [];
+    LB.myScore = 0;
+    LB.loading = false;
+    if (typeof render === 'function') render();
+  };
 
   function initials(n) {
     const p = String(n || 'L').trim().split(/\s+/).filter(Boolean);
@@ -207,7 +260,7 @@
     const i = LB.rows.findIndex(r => r.id === id);
     if (i < 0) return;
     const r = LB.rows[i], A = auth(), user = A && A.getUser && A.getUser(), me = user && user.id === r.id;
-    const L = lvl(r.xp || 0);
+    const L = lvl(r.learning_xp ?? r.xp ?? 0);
     lbClose();
     const rows = [['🏫', 'Institution', r.institution], ['🎓', 'Class / level', r.class_level]].filter(x => x[2]);
     const m = document.createElement('div');
@@ -236,7 +289,7 @@
       return '<div class="lbx-pod ' + cls + '" role="button" tabindex="0" onclick="lbOpen(\'' + r.id + '\')" onkeydown="if(event.key===\'Enter\')lbOpen(\'' + r.id + '\')">' +
         '<div class="av"' + (r.avatar_url ? ' data-img' : '') + '>' + (i === 0 ? '<span class="crown">👑</span>' : '') + '<em>' + initials(r.display_name) + '</em>' + avatar(r) + '</div>' +
         '<div class="nm">' + esc(r.display_name || 'Learner') + (me ? '<span class="you">YOU</span>' : '') + '</div>' +
-        '<div class="lv">' + esc(lvName(r.xp)) + '</div>' +
+        '<div class="lv">' + esc(lvName(r.learning_xp ?? r.xp)) + '</div>' +
         '<div class="px">' + fmt(r.xp) + ' <small>XP</small></div>' +
         '<div class="step">' + (i + 1) + '</div></div>';
     };
@@ -252,74 +305,85 @@
     if (client && !LB.loading && Date.now() - LB.at > 20000) loadBoard();
 
     const rows = LB.rows;
-    const myIdx = user ? rows.findIndex(r => r.id === user.id) : -1;
-    const myXP = myIdx >= 0 ? Math.max(rows[myIdx].xp || 0, 0) : s.xp;
-    const L = lvl(Math.max(myXP, s.xp));
-    const top = rows.length ? (rows[0].xp || 1) : 1;
+    const myIdx = user ? rows.findIndex(r => r.id === user.id && Number(r.xp || 0) > 0) : -1;
+    const myXP = user ? LB.myScore : 0;
+    const L = lvl(s.xp);
+    const top = rows.length ? Number(rows[0].xp || 1) : 1;
+    const periodNames = { week: 'WEEKLY COMPETITION XP', month: 'MONTHLY COMPETITION XP', all_time: 'ALL-TIME COMPETITION XP' };
+    const periodText = { week: 'This week · Monday to Sunday', month: 'This month · calendar month', all_time: 'Since each learner’s fair-start baseline' };
 
-    // --- standing card ---
     let rankBlock = '<small>RANK</small><b>—</b>';
     let chips = '';
     if (myIdx >= 0) {
       rankBlock = '<small>RANK</small><b>#' + (myIdx + 1) + '</b>';
       if (myIdx > 0) {
         const ahead = rows[myIdx - 1];
-        chips += '<span class="lbx-chip gold">⬆ ' + fmt(Math.max(1, (ahead.xp || 0) - (rows[myIdx].xp || 0) + 1)) + ' XP to pass ' + esc(ahead.display_name || 'Learner') + '</span>';
+        chips += '<span class="lbx-chip gold">⬆ ' + fmt(Math.max(1, Number(ahead.xp || 0) - myXP + 1)) + ' XP to pass ' + esc(ahead.display_name || 'Learner') + '</span>';
       } else {
-        chips += '<span class="lbx-chip gold">👑 You are leading the board</span>';
+        chips += '<span class="lbx-chip gold">👑 You are leading this board</span>';
       }
     } else if (user) {
-      chips += '<span class="lbx-chip">Earn XP to enter the top 100</span>';
+      chips += '<span class="lbx-chip">' + fmt(myXP) + ' competition XP · outside top 100</span>';
     }
     chips += '<span class="lbx-chip">🔥 ' + s.streak + ' day streak</span>';
-    if (rows.length) chips += '<span class="lbx-chip">' + rows.length + ' learner' + (rows.length > 1 ? 's' : '') + ' ranked</span>';
+    chips += '<span class="lbx-chip">Learning level: ' + esc(L.name) + '</span>';
+    if (rows.length) chips += '<span class="lbx-chip">' + rows.filter(r => Number(r.xp || 0) > 0).length + ' learners ranked</span>';
 
     const prog = L.next
-      ? '<div class="lbx-prog"><div class="lbx-prog-top"><span>' + esc(L.name) + '</span><span>' + fmt(L.next - s.xp) + ' XP to next level</span></div><div class="lbx-bar"><i style="width:' + L.pct + '%"></i></div></div>'
-      : '<div class="lbx-prog"><div class="lbx-prog-top"><span>' + esc(L.name) + '</span><span>Max level reached</span></div><div class="lbx-bar"><i style="width:100%"></i></div></div>';
+      ? '<div class="lbx-prog"><div class="lbx-prog-top"><span>Learning progress · ' + esc(L.name) + '</span><span>' + fmt(L.next - s.xp) + ' XP to next level</span></div><div class="lbx-bar"><i style="width:' + L.pct + '%"></i></div></div>'
+      : '<div class="lbx-prog"><div class="lbx-prog-top"><span>Learning progress · ' + esc(L.name) + '</span><span>Max level reached</span></div><div class="lbx-bar"><i style="width:100%"></i></div></div>';
 
+    const shownXP = user ? myXP : s.xp;
+    const xpCaption = user ? periodNames[LB.period] : 'PRIVATE LEARNING XP';
     const me = '<section class="lbx-me card"><div class="lbx-medal"><div>' + rankBlock + '</div></div>' +
       '<div class="lbx-me-main"><span class="eyebrow">YOUR STANDING</span><h2>' + esc(D.name || 'Learner') + '</h2>' +
-      '<p class="lbx-sub">' + (user ? 'Your XP syncs to the board automatically.' : 'Sign in to claim your place on the board.') + '</p>' +
+      '<p class="lbx-sub">' + (user ? 'Only XP earned after your fair-start baseline counts on the leaderboard. Your learning history is unchanged.' : 'Sign in to establish your fair-start baseline and join the competition.') + '</p>' +
       '<div class="lbx-chips">' + chips + '</div>' + prog +
       (user ? '' : '<a class="btn pri lbx-cta" href="#profile">Sign in or create an account ↗</a>') + '</div>' +
-      '<div class="lbx-xp"><b>' + fmt(Math.max(myXP, s.xp)) + '</b><small>TOTAL XP</small></div></section>';
+      '<div class="lbx-xp"><b>' + fmt(shownXP) + '</b><small>' + xpCaption + '</small></div></section>';
 
-    // --- board ---
+    const periodTabs = '<div class="lbx-period-tabs" role="tablist" aria-label="Leaderboard period">' +
+      [['week','Weekly'],['month','Monthly'],['all_time','All-time']].map(([key,label]) => '<button type="button" role="tab" aria-selected="' + (LB.period === key) + '" class="' + (LB.period === key ? 'active' : '') + '" onclick="lbSetPeriod(\'' + key + '\')">' + label + '</button>').join('') +
+      '</div>';
+
     let body;
     if (!client) {
-      body = '<div class="lbx-list">' + '<div class="lbx-sk"></div>'.repeat(4) + '</div>';
+      body = '<div class="lbx-msg err"><div class="ic">!</div><b>Leaderboard unavailable</b><span>Supabase connection could not be initialized.</span></div>';
     } else if (LB.error) {
       body = '<div class="lbx-msg err"><div class="ic">!</div><b>Couldn’t load the rankings</b><span>' + esc(LB.error) + '</span></div>';
     } else if (LB.loading && !rows.length) {
       body = '<div class="lbx-list">' + '<div class="lbx-sk"></div>'.repeat(5) + '</div>';
-    } else if (!rows.length) {
-      body = '<div class="lbx-msg"><div class="ic">♛</div><b>The throne is empty</b><span>No scores yet. Practice and earn XP to be the first on the board.</span></div>';
+    } else if (!rows.some(r => Number(r.xp || 0) > 0)) {
+      body = '<div class="lbx-msg"><div class="ic">♛</div><b>The fair-start board is ready</b><span>XP earned after signing in will appear here. Earlier learning XP remains in your profile but is not counted.</span></div>';
     } else {
-      const rest = rows.slice(3);
-      body = (rows.length ? podium(rows, user) : '') +
-        '<section class="card lbx-board"><div class="lbx-bh"><div><h3>Full rankings</h3><small>' +
-        (LB.at ? 'Updated ' + ago(LB.at) : 'Live') + ' · ranked by earned XP</small></div>' +
+      const ranked = rows.filter(r => Number(r.xp || 0) > 0);
+      const rest = ranked.slice(3);
+      body = podium(ranked, user) +
+        '<section class="card lbx-board"><div class="lbx-bh"><div><h3>Full rankings</h3><small>' + periodText[LB.period] + (LB.at ? ' · Updated ' + ago(LB.at) : '') + '</small></div>' +
         '<button class="lbx-refresh' + (LB.loading ? ' spin' : '') + '" onclick="lbRefresh()"><span>↻</span> Refresh</button></div>' +
         (rest.length ? '<div class="lbx-list">' + rest.map((r, k) => {
           const i = k + 3, mine = user && r.id === user.id;
-          return '<div class="lbx-row' + (mine ? ' me' : '') + '" role="button" tabindex="0" onclick="lbOpen(\'' + r.id + '\')" onkeydown="if(event.key===\'Enter\')lbOpen(\'' + r.id + '\')" style="--i:' + k + ';--w:' + Math.max(4, Math.round((r.xp || 0) / top * 100)) + '%">' +
-            '<i class="fill"></i><span class="lbx-rk">' + (i + 1) + '</span><span class="av">' + initials(r.display_name) + '</span>' +
-            '<span class="lbx-who"><b>' + esc(r.display_name || 'Learner') + (mine ? '<span class="you">YOU</span>' : '') + '</b><small>' + esc([r.institution, lvName(r.xp)].filter(Boolean).join(' · ')) + '</small></span>' +
+          return '<div class="lbx-row' + (mine ? ' me' : '') + '" role="button" tabindex="0" onclick="lbOpen(\'' + r.id + '\')" onkeydown="if(event.key===\'Enter\')lbOpen(\'' + r.id + '\')" style="--i:' + k + ';--w:' + Math.max(4, Math.round((Number(r.xp || 0)) / top * 100)) + '%">' +
+            '<i class="fill"></i><span class="lbx-rk">' + (i + 1) + '</span><span class="av">' + initials(r.display_name) + avatar(r) + '</span>' +
+            '<span class="lbx-who"><b>' + esc(r.display_name || 'Learner') + (mine ? '<span class="you">YOU</span>' : '') + '</b><small>' + esc([r.institution, 'Competition XP'].filter(Boolean).join(' · ')) + '</small></span>' +
             '<span class="lbx-pts">' + fmt(r.xp) + ' <small>XP</small></span></div>';
-        }).join('') + '</div>' : '<div class="lbx-msg"><span>Everyone ranked so far is on the podium. Keep earning XP to join them.</span></div>') +
+        }).join('') + '</div>' : '<div class="lbx-msg"><span>The top three learners are on the podium. Keep earning XP to join them.</span></div>') +
         '</section>';
     }
-    if (!rows.length || LB.error) body = '<section class="card lbx-board">' + body + '</section>';
 
-    return '<div class="page-heading"><div><span class="eyebrow">COMMUNITY · CONSISTENCY · GROWTH</span><h1>Leaderboard</h1>' +
-      '<p class="sub">Top learners ranked by earned XP.</p></div><span class="count-tile"><b>✦</b><small>TOP 100</small></span></div>' +
-      '<div class="lbx">' + me + body + '</div>';
+    return '<div class="page-heading"><div><span class="eyebrow">COMMUNITY · CONSISTENCY · FAIR PLAY</span><h1>Leaderboard</h1>' +
+      '<p class="sub">A level playing field: only newly earned, post-baseline XP is ranked.</p></div><span class="count-tile"><b>✦</b><small>TOP 100</small></span></div>' +
+      '<div class="lbx">' + periodTabs + me + body + '</div>';
   };
 
   // Keep the signed-in learner's XP in sync in the background.
-  setInterval(() => pushXP(false), 15000);
+  setInterval(async () => {
+    await pushXP(false);
+    if (location.hash === '#leaderboard' && LB.at === 0 && !LB.loading) loadBoard();
+  }, 15000);
   document.addEventListener('visibilitychange', () => { if (document.hidden) pushXP(false); });
   window.addEventListener('pagehide', () => { pushXP(false); });
   window.addEventListener('hashchange', () => { if (location.hash !== '#leaderboard') pushXP(false); });
+  // Ensure a direct #leaderboard URL uses this module's updated renderer.
+  if (location.hash === '#leaderboard' && typeof render === 'function') render();
 })();

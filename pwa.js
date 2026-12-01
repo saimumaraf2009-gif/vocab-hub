@@ -35,11 +35,11 @@
   }
   function dismissedRecently() {
     try {
-      var t = parseInt(localStorage.getItem(DISMISS_KEY) || '0', 10);
+      var t = parseInt(sessionStorage.getItem(DISMISS_KEY) || '0', 10);
       return t && Date.now() - t < 7 * 24 * 3600 * 1000;
     } catch (e) { return false; }
   }
-  function remember() { try { localStorage.setItem(DISMISS_KEY, String(Date.now())); } catch (e) {} }
+  function remember() { try { sessionStorage.setItem(DISMISS_KEY, String(Date.now())); } catch (e) {} }
 
   function removeBar() {
     var el = document.getElementById('pwa-install');

@@ -4882,3 +4882,14 @@ html.nav-collapsed #nav .sidebar-footer{align-items:center}
 .profile-fields .pf-lab{font-size:.83rem;font-weight:700;color:var(--tx2)}
 .pf-dd .dd-menu{z-index:80;background:var(--bg2);box-shadow:0 24px 60px rgba(0,0,0,.55)}
 :root[data-t=paper] .pf-dd .dd-menu{box-shadow:0 18px 44px rgba(40,10,14,.18)}
+
+/* v3.00 — account-first cloud gate and one-time migration */
+.vh-cloud-gate{width:min(680px,calc(100% - 32px));margin:clamp(30px,7vh,72px) auto 50px;display:grid;gap:16px}
+.vh-cloud-gate-card{padding:clamp(22px,4vw,34px);border:1px solid var(--bd);border-radius:22px;background:var(--card);box-shadow:0 18px 60px rgba(0,0,0,.08)}
+.vh-cloud-gate-card h2{margin:7px 0 10px;font-size:clamp(22px,3vw,30px);letter-spacing:-.04em}
+.vh-cloud-gate-card p{line-height:1.7;color:var(--tx2)}
+.vh-cloud-gate-card>small{display:block;margin-top:14px;color:var(--tx2);line-height:1.65}
+.vh-cloud-migration-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.vh-cloud-spinner{width:26px;height:26px;border:3px solid var(--line);border-top-color:var(--ac2,#e34d4d);border-radius:50%;animation:vh-cloud-spin .8s linear infinite;margin-top:18px}
+@keyframes vh-cloud-spin{to{transform:rotate(360deg)}}
+@media(max-width:600px){.vh-cloud-gate{width:calc(100% - 22px);margin-top:24px}.vh-cloud-migration-actions{display:grid}.vh-cloud-migration-actions .btn{width:100%}}

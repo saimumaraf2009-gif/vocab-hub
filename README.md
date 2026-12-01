@@ -1,16 +1,36 @@
 # VocabHub — BCS Vocabulary & separated admission sources
 
+## Latest update — 3.00 · Email-account cloud profile & progress sync
+- Replaced browser-local personal profile/progress storage with Supabase account-owned data. One Supabase user ID (the signed-in email account) owns profile details, XP, word progress, sessions, preferences, custom words and personal feedback across devices.
+- Added explicit one-time import/merge or start-fresh choice for legacy browser data; old local keys are cleared only after the selected migration succeeds.
+- Added RLS-protected `user_app_data`, a revision-checked save RPC, background revision polling and conflict-aware merge for multiple devices.
+- Supabase Auth session uses `sessionStorage`; app learning/profile data is not kept in `localStorage`.
+- See `ACCOUNT_CLOUD_SYNC_BN.md` and `SUPABASE_SETUP_BN.md` for required SQL and deployment steps.
+
+
+## Latest update — 2.67 · Mistakes recovery & clearer Missions
+- Recovery Rate now appears at the top of Mistakes in an animated progress card.
+- Missions are grouped into daily and weekly goals with clear rules, progress, reset periods and XP claiming. Weekly progress now follows the Sunday–Saturday cycle shown in the UI.
+- Refined phone layouts for the two sections and added reduced-motion handling.
+- See `UPDATE_2_67_MISTAKES_MISSIONS_MOBILE.md` for implementation and validation details.
+
+## Latest update — 2.66 · richer learner profile
+- Rebuilt Profile as a learner dashboard with profile completion, level progress, weekly activity, daily target, learning focus, achievement preview and recent sessions.
+- Improved the personal-details and profile-photo editor while with account-based cloud storage in v3.00.
+- Added responsive desktop/mobile layouts and refreshed the PWA cache version.
+- See `UPDATE_2_66_PROFILE_ENHANCED.md` for details and validation.
+
 ## Latest update — 2.27 · mobile-first UI polish & feedback
 - Added an **Admission Questions** shortcut alongside **Start a session** and **Play word arcade** on the homepage, with responsive sizing for narrow screens.
 - Rebuilt the Analytics activity calendar as a date-labelled monthly calendar with weekday headings, active-day/session/study-time summaries, and graded activity intensity.
 - Removed **Score trend** from Exam history while retaining the learning snapshot and individual session list.
 - Increased the size, spacing and visual clarity of the **I know this**, **Need more practice**, **Play again**, **Exam history** and **Back** actions.
-- Added a **Feedback** tab for errors/corrections, suggestions and appreciation. Feedback is saved locally in the current browser and can be copied or downloaded; this static edition does not send it to a server.
+- Added a **Feedback** tab for errors/corrections, suggestions and appreciation. In v3.00, personal feedback notes sync privately with the signed-in account; the page also supports copy and download.
 - Updated mobile layout rules for the homepage actions, feedback form, activity calendar and result controls.
 - See `UPDATE_2_27_BN.md` for implementation and validation details.
 
 
-A local-first English–Bengali vocabulary learning studio. Open `index.html` directly or publish the folder with GitHub Pages, Netlify, or another static host.
+An English–Bengali vocabulary learning studio. Publish the folder with GitHub Pages, Netlify, or another static host, configure Supabase, and sign in to load account-owned learning data. Direct `file://` use cannot complete Supabase Auth reliably.
 
 ## Latest update — 2.24 · Library filtering, BCS practice fix & topic-based archive
 - Fixed the Library unit selector: choosing a unit now immediately refreshes the visible word list; the custom dropdown listener is attached after the selector is rendered.
@@ -88,7 +108,7 @@ A local-first English–Bengali vocabulary learning studio. Open `index.html` di
 - 2,218 vocabulary entries across all integrated sections, including **BCS Vocabulary** and **DU A,B,C,D**; five difficulty levels are available. Multi-word BCS phrase profiles are temporarily excluded from Library display.
 - Practice, revision, XP, achievements, themes, backup and restore.
 - Word profile with pronunciation (where available), Bengali meanings, part of speech, synonyms, antonyms and dictionary references.
-- Practice modes, matching, word games, analytics and local-first progress tracking.
+- Practice modes, matching, word games, analytics and account-based cloud progress tracking.
 - Existing creator and partner branding, photos, design, and learning progress architecture are retained.
 
 ## Files to publish
@@ -108,7 +128,7 @@ If your current host/repository serves the site from a nested folder, place `voc
 Put portraits in `assets/photos/` named `araf.jpg` and `shahed.jpg`. `.jpg`, `.jpeg`, `.png` and `.webp` are accepted; placeholders are used if a portrait is not present.
 
 ## Data and privacy
-Learning progress is stored in this browser on this device. Use Settings → Backup & restore before clearing browser data. The vocabulary can refresh from the local project-root JSON file when hosted, while `file://` and offline sessions use the embedded fallback.
+Personal progress and profile data are stored in the signed-in Supabase account, not in browser localStorage. Use Settings → Backup & restore for a personal backup. The vocabulary can refresh from the project-root JSON file when hosted; the embedded fallback supports offline vocabulary browsing, but personal learning changes require an authenticated connection.
 
 ## Previous updates
 - **2.5:** richer optional profile, learning / arcade separation, updated word-profile cards, improved analytics and responsive styling.

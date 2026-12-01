@@ -1,5 +1,5 @@
 /* VocabHub Supabase Authentication — email/password, confirmation, recovery.
-   Learning records remain local in this release; this module only authenticates users. */
+   Supabase Auth identifies the account; private app data is stored by auth.uid in Supabase. */
 (function () {
   'use strict';
 
@@ -56,6 +56,9 @@
     if (currentUser && currentUser.user_metadata && currentUser.user_metadata.display_name && typeof window.vocabhubSetAccountName === 'function') {
       window.vocabhubSetAccountName(currentUser.user_metadata.display_name);
     }
+    if (window.VocabCloud && typeof window.VocabCloud.handleAuthStateChange === 'function') {
+      window.VocabCloud.handleAuthStateChange(currentSession);
+    }
   }
 
   async function initialize() {
@@ -76,6 +79,7 @@
       client = window.supabase.createClient(config.url, config.publishableKey, {
         auth: {
           persistSession: true,
+          storage: window.sessionStorage,
           autoRefreshToken: true,
           detectSessionInUrl: true,
           flowType: 'pkce'
@@ -113,7 +117,7 @@
     const head = '<div class="vh-auth-head"><div><span class="eyebrow">ACCOUNT &amp; SECURE SIGN-IN</span><h2>VocabHub Account</h2><p class="sub">Create an account or sign in with your email address.</p></div><span class="vh-auth-shield" aria-hidden="true">✦</span></div>';
 
     if (initializationError) {
-      return `<section class="card vh-auth-card">${head}<div class="vh-auth-message error" role="alert">${escapeHTML(initializationError)}</div><p class="vh-auth-footnote">The vocabulary app can still be used locally. Authentication needs the Supabase client to load.</p></section>`;
+      return `<section class="card vh-auth-card">${head}<div class="vh-auth-message error" role="alert">${escapeHTML(initializationError)}</div><p class="vh-auth-footnote">VocabHub needs a working Supabase connection to load your account profile and learning data.</p></section>`;
     }
     if (!ready || !client) {
       return `<section class="card vh-auth-card">${head}<div class="vh-auth-loading" role="status">Connecting securely to Supabase…</div></section>`;
@@ -123,7 +127,7 @@
       const confirmed = !!currentUser.email_confirmed_at;
       return `<section class="card vh-auth-card is-connected">${head}
         <div class="vh-auth-connected-row"><span class="vh-auth-avatar">${escapeHTML((getDisplayName(currentUser).trim()[0] || 'V').toUpperCase())}</span><div class="vh-auth-connected-copy"><b>${escapeHTML(getDisplayName(currentUser))}</b><span>${escapeHTML(currentUser.email || '')}</span></div><span class="vh-auth-status">${confirmed ? 'EMAIL VERIFIED' : 'VERIFY EMAIL'}</span></div>
-        ${!confirmed ? '<p class="vh-auth-footnote">Check your inbox and verify your email address to secure your account.</p>' : '<p class="vh-auth-footnote">You are signed in. Your account profile is stored in Supabase.</p>'}
+        ${!confirmed ? '<p class="vh-auth-footnote">Check your inbox and verify your email address to secure your account.</p>' : '<p class="vh-auth-footnote">You are signed in. Your profile and learning data sync to this account on every device.</p>'}
         ${notice ? `<div class="vh-auth-message ${escapeHTML(noticeType)}" role="status">${escapeHTML(notice)}</div>` : ''}
         <div class="vh-auth-actions"><button type="button" class="btn" onclick="VocabAuth.logout()" ${pending ? 'disabled' : ''}>Sign out</button></div>
       </section>`;

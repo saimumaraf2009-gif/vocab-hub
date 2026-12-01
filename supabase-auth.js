@@ -14,6 +14,18 @@
   let notice = '';
   let noticeType = 'info';
   let initializationError = '';
+  let resendEmail = '';
+
+  function friendlyError(error) {
+    const m = (error && error.message) || '';
+    const c = (error && error.code) || '';
+    if (c === 'invalid_credentials' || /invalid login credentials/i.test(m)) return 'Incorrect email or password, or no account exists for this email. Check both and try again, or create an account.';
+    if (c === 'email_not_confirmed' || /email not confirmed/i.test(m)) return 'Your email is not confirmed yet. Open the confirmation email we sent, or press the resend button below.';
+    if (c === 'over_email_send_rate_limit' || /rate limit/i.test(m)) return 'Too many emails were requested. Please wait a few minutes and try again.';
+    if (c === 'user_already_exists' || /already registered/i.test(m)) return 'An account with this email already exists. Please sign in instead.';
+    if (/database error saving new user/i.test(m)) return 'Account setup failed on the server. Please tell the site owner.';
+    return m || 'Something went wrong. Please try again.';
+  }
 
   const escapeHTML = value => String(value == null ? '' : value).replace(/[&<>"']/g, ch => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -146,9 +158,10 @@
       form = `<div class="vh-auth-mode-title"><h3>Welcome back</h3><p class="sub">Sign in to your VocabHub account.</p></div>
         <form class="vh-auth-form" onsubmit="return VocabAuth.submit(event)">
           <label>Email address<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
-          <label>Password<input name="password" type="password" autocomplete="current-password" minlength="8" required placeholder="Your password"></label>
+          <label>Password<input name="password" type="password" autocomplete="current-password" required placeholder="Your password"></label>
           <button class="btn pri" type="submit" ${pending ? 'disabled' : ''}>${pending ? 'Signing in…' : 'Sign in'}</button>
           <button class="btn vh-auth-text-button" type="button" onclick="VocabAuth.setMode('recovery')">Forgot password?</button>
+          ${resendEmail ? `<button class="btn" type="button" onclick="VocabAuth.resend()" ${pending ? 'disabled' : ''}>Resend confirmation email</button>` : ''}
         </form>`;
     } else {
       form = `<div class="vh-auth-mode-title"><h3>Create your account</h3><p class="sub">Your profile will be created automatically after registration.</p></div>
@@ -165,15 +178,6 @@
       ${notice ? `<div class="vh-auth-message ${escapeHTML(noticeType)}" role="status">${escapeHTML(notice)}</div>` : ''}
       <p class="vh-auth-footnote">By creating an account, you agree to use a valid email address. Never share your password with anyone.</p>
     </section>`;
-  }
-
-  function friendlyError(error) {
-    const msg = (error && error.message) || '';
-    if (/not confirmed/i.test(msg)) return 'Your email is not confirmed yet. Open the confirmation link sent to your inbox (check Spam too), then sign in.';
-    if (/invalid login|not found|invalid credentials/i.test(msg)) return 'Wrong email or password. If you just created the account, confirm your email first. Otherwise use "Forgot password?".';
-    if (/rate limit|too many/i.test(msg)) return 'Too many attempts or emails sent. Please wait a few minutes and try again.';
-    if (/already registered|already been registered/i.test(msg)) return 'This email is already registered. Please sign in.';
-    return msg || 'Something went wrong. Please try again.';
   }
 
   async function submit(event) {
@@ -204,7 +208,11 @@
       } else if (mode === 'login') {
         if (!email || !password) throw new Error('Enter your email address and password.');
         const { error } = await client.auth.signInWithPassword({ email, password });
-        if (error) throw error;
+        if (error) {
+          resendEmail = (error.code === 'email_not_confirmed' || /email not confirmed/i.test(error.message || '')) ? email : '';
+          throw error;
+        }
+        resendEmail = '';
         setNotice('You are signed in successfully.', 'success');
       } else {
         const displayName = String(values.displayName || '').trim();
@@ -222,12 +230,13 @@
         if (error) throw error;
         if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
           mode = 'login';
-          throw new Error('This email is already registered. Please sign in, or use "Forgot password?" if you do not remember the password.');
+          throw new Error('already registered');
         }
         if (data.session) {
           setNotice('Your account has been created and you are signed in.', 'success');
         } else {
           setNotice('Registration received. Check your email and click the confirmation link to activate your account.', 'success');
+          resendEmail = email;
           mode = 'login';
         }
       }
@@ -248,6 +257,22 @@
     rerender();
   }
 
+  async function resend() {
+    if (!client || pending || !resendEmail) return;
+    pending = true;
+    rerender();
+    try {
+      const { error } = await client.auth.resend({ type: 'signup', email: resendEmail, options: { emailRedirectTo: appReturnUrl() } });
+      if (error) throw error;
+      setNotice('Confirmation email sent again. Check your inbox and spam folder.', 'success');
+    } catch (error) {
+      setNotice(friendlyError(error), 'error');
+    } finally {
+      pending = false;
+      rerender();
+    }
+  }
+
   async function logout() {
     if (!client || pending) return;
     pending = true;
@@ -255,9 +280,10 @@
       const { error } = await client.auth.signOut();
       if (error) throw error;
       setNotice('You have signed out.', 'success');
+      resendEmail = '';
       mode = 'login';
     } catch (error) {
-      setNotice(error && error.message ? error.message : 'Could not sign out.', 'error');
+      setNotice(friendlyError(error), 'error');
     } finally {
       pending = false;
       rerender();
@@ -269,6 +295,7 @@
     renderPanel,
     submit,
     setMode,
+    resend,
     logout,
     getUser: () => currentUser,
     getSession: () => currentSession,

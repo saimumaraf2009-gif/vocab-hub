@@ -11,18 +11,92 @@
 
   const css = document.createElement('style');
   css.textContent = `
-  .lb-list{display:flex;flex-direction:column;gap:8px;margin-top:14px}
-  .lb-row{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:12px;padding:12px 16px;border-radius:14px;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.16)}
-  .lb-row.me{border-color:#ffb84d;background:rgba(255,184,77,.14)}
-  .lb-rank{font-weight:800;font-size:1.05rem;text-align:center;opacity:.85}
-  .lb-row.top .lb-rank{font-size:1.4rem;opacity:1}
-  .lb-name{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .lb-name small{font-weight:500;opacity:.6;margin-left:6px}
-  .lb-xp{font-weight:800;white-space:nowrap}
-  .lb-xp small{font-weight:600;opacity:.6}
-  .lb-note{margin-top:14px;font-size:.9rem;opacity:.75}
-  .lb-msg{padding:14px 16px;border-radius:12px;background:rgba(127,127,127,.1);margin-top:14px}
-  .lb-msg.err{background:rgba(255,90,90,.14)}`;
+  .lbx{--gold:#ffc857;--gold2:#ff9d2e;--silver:#d5dae3;--bronze:#e39a66;display:flex;flex-direction:column;gap:18px}
+  /* ---- Your standing ---- */
+  .lbx-me{position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:22px;padding:26px 28px!important;border-radius:22px;border:1px solid rgba(255,200,87,.28);
+    background:radial-gradient(120% 140% at 0% 0%,rgba(255,200,87,.16),transparent 55%),radial-gradient(90% 120% at 100% 100%,rgba(255,31,45,.18),transparent 60%),linear-gradient(135deg,var(--card),var(--card));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 18px 50px rgba(0,0,0,.28)}
+  .lbx-me:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.07) 50%,transparent 60%);transform:translateX(-120%);animation:lbxSheen 6s ease-in-out infinite;pointer-events:none}
+  .lbx-medal{position:relative;width:92px;height:92px;border-radius:26px;display:grid;place-items:center;text-align:center;color:#2a1700;background:linear-gradient(145deg,#ffe29a,#ffb43a 55%,#e8841a);box-shadow:0 12px 30px rgba(255,170,40,.35),inset 0 2px 0 rgba(255,255,255,.55)}
+  .lbx-medal small{display:block;font-size:.58rem;font-weight:800;letter-spacing:.14em;opacity:.7}
+  .lbx-medal b{display:block;font-size:2rem;line-height:1;font-weight:800}
+  .lbx-me-main h2{margin:4px 0 2px;font-size:1.55rem;letter-spacing:-.01em}
+  .lbx-me-main .lbx-sub{margin:0;color:var(--tx2);font-size:.86rem}
+  .lbx-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .lbx-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;font-size:.74rem;font-weight:700;background:rgba(127,127,127,.12);border:1px solid var(--bd)}
+  .lbx-chip.gold{color:var(--gold);background:rgba(255,200,87,.1);border-color:rgba(255,200,87,.3)}
+  .lbx-prog{margin-top:14px;max-width:460px}
+  .lbx-prog-top{display:flex;justify-content:space-between;font-size:.72rem;font-weight:700;color:var(--tx2);margin-bottom:6px}
+  .lbx-bar{height:8px;border-radius:999px;background:rgba(127,127,127,.18);overflow:hidden}
+  .lbx-bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--ac),var(--gold));box-shadow:0 0 14px rgba(255,160,40,.5);transform-origin:left;animation:lbxGrow 1.1s cubic-bezier(.2,.8,.2,1) both}
+  .lbx-xp{text-align:right}
+  .lbx-xp b{display:block;font-size:2.3rem;line-height:1;font-weight:800;letter-spacing:-.02em;background:linear-gradient(180deg,#fff0c4,var(--gold) 55%,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  :root[data-t=paper] .lbx-xp b{background:linear-gradient(180deg,#d98a00,#a85d00);-webkit-background-clip:text;background-clip:text}
+  .lbx-xp small{font-size:.68rem;font-weight:800;letter-spacing:.16em;color:var(--tx2)}
+  .lbx-cta{display:inline-flex;margin-top:10px}
+  /* ---- Podium ---- */
+  .lbx-podium{border-bottom:1px solid var(--bd);margin-bottom:-6px;display:grid;grid-template-columns:1fr 1.14fr 1fr;align-items:end;gap:14px;padding:30px 20px 0;margin-top:4px}
+  .lbx-pod{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+  .lbx-pod .av{position:relative;width:74px;height:74px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:1.5rem;color:#fff;background:linear-gradient(145deg,#3a3a44,#1d1d24);border:3px solid var(--rc);box-shadow:0 0 0 5px color-mix(in srgb,var(--rc) 16%,transparent),0 12px 30px color-mix(in srgb,var(--rc) 35%,transparent)}
+  .lbx-pod.p1 .av{width:94px;height:94px;font-size:1.9rem}
+  .lbx-pod .crown{position:absolute;top:-30px;left:50%;transform:translateX(-50%);font-size:1.7rem;filter:drop-shadow(0 4px 10px rgba(255,180,40,.6));animation:lbxFloat 3s ease-in-out infinite}
+  .lbx-pod .nm{margin-top:12px;font-weight:800;font-size:.98rem;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .lbx-pod .you{display:inline-block;margin-left:6px;padding:2px 7px;border-radius:999px;font-size:.6rem;font-weight:800;letter-spacing:.08em;background:var(--ac);color:#fff;vertical-align:2px}
+  .lbx-pod .lv{font-size:.7rem;color:var(--tx2);margin-top:2px}
+  .lbx-pod .px{margin-top:6px;font-weight:800;font-size:1.05rem;color:var(--rc)}
+  .lbx-pod .px small{font-size:.62rem;letter-spacing:.1em;opacity:.8}
+  .lbx-pod .step{width:100%;margin-top:14px;border-radius:16px 16px 0 0;display:grid;place-items:start center;padding-top:12px;font-weight:800;font-size:2rem;color:color-mix(in srgb,var(--rc) 85%,#fff);
+    background:linear-gradient(180deg,color-mix(in srgb,var(--rc) 30%,transparent),color-mix(in srgb,var(--rc) 4%,transparent));border:1px solid color-mix(in srgb,var(--rc) 40%,transparent);border-bottom:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+  .lbx-pod.p1{--rc:var(--gold)}.lbx-pod.p1 .step{height:128px}
+  .lbx-pod.p2{--rc:var(--silver)}.lbx-pod.p2 .step{height:96px}
+  .lbx-pod.p3{--rc:var(--bronze)}.lbx-pod.p3 .step{height:76px}
+  :root[data-t=paper] .lbx{--gold:#c98400;--gold2:#a85d00;--silver:#7d8594;--bronze:#b8662e}
+  :root[data-t=paper] .lbx-pod .av{background:linear-gradient(145deg,#4a4a55,#2a2a32)}
+  /* ---- Ranked list ---- */
+  .lbx-board{padding:20px 20px 16px!important;border-radius:22px}
+  .lbx-bh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+  .lbx-bh h3{margin:0;font-size:1.05rem}
+  .lbx-bh small{color:var(--tx2);font-size:.74rem}
+  .lbx-refresh{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;font:inherit;font-size:.74rem;font-weight:700;color:var(--tx);background:rgba(127,127,127,.12);border:1px solid var(--bd);cursor:pointer;transition:background .2s,transform .2s}
+  .lbx-refresh:hover{background:rgba(255,31,45,.14);transform:translateY(-1px)}
+  .lbx-refresh.spin span{display:inline-block;animation:lbxSpin .8s linear infinite}
+  .lbx-list{display:flex;flex-direction:column;gap:8px}
+  .lbx-row{position:relative;display:grid;grid-template-columns:46px 44px 1fr auto;align-items:center;gap:14px;padding:12px 16px;border-radius:16px;background:rgba(127,127,127,.07);border:1px solid var(--bd);overflow:hidden;transition:transform .2s cubic-bezier(.2,.8,.2,1),border-color .2s,background .2s;animation:lbxIn .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*28ms)}
+  .lbx-row:hover{transform:translateX(4px);border-color:color-mix(in srgb,var(--ac) 40%,var(--bd));background:rgba(127,127,127,.11)}
+  .lbx-row .fill{position:absolute;left:0;top:0;bottom:0;width:var(--w,0%);background:linear-gradient(90deg,rgba(255,31,45,.16),transparent);pointer-events:none;transform-origin:left;animation:lbxGrow 1s cubic-bezier(.2,.8,.2,1) both}
+  .lbx-row>*{position:relative}
+  .lbx-row.me{border-color:rgba(255,200,87,.6);background:linear-gradient(90deg,rgba(255,200,87,.16),rgba(255,200,87,.05));box-shadow:0 0 0 1px rgba(255,200,87,.15),0 8px 24px rgba(255,170,40,.12)}
+  .lbx-rk{font-weight:800;font-size:1rem;text-align:center;color:var(--tx2);font-variant-numeric:tabular-nums}
+  .lbx-row .av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.95rem;color:#fff;background:linear-gradient(145deg,var(--ac),#7d0a15)}
+  .lbx-row.me .av{background:linear-gradient(145deg,#ffd47a,#e8841a);color:#2a1700}
+  .lbx-who{min-width:0}
+  .lbx-who b{display:block;font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .lbx-who b .you{margin-left:7px;padding:2px 7px;border-radius:999px;font-size:.58rem;font-weight:800;letter-spacing:.08em;background:var(--gold);color:#2a1700;vertical-align:2px}
+  .lbx-who small{color:var(--tx2);font-size:.72rem}
+  .lbx-pts{text-align:right;font-weight:800;font-size:1.02rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .lbx-pts small{font-size:.62rem;letter-spacing:.1em;color:var(--tx2);font-weight:700}
+  .lbx-gap{margin:14px 2px 0;font-size:.82rem;color:var(--tx2)}
+  .lbx-gap a{color:var(--ac2);font-weight:700}
+  /* ---- States ---- */
+  .lbx-msg{display:flex;flex-direction:column;align-items:center;gap:10px;padding:38px 20px;text-align:center;color:var(--tx2)}
+  .lbx-msg .ic{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:1.8rem;background:rgba(255,200,87,.12);color:var(--gold)}
+  .lbx-msg.err .ic{background:rgba(255,90,90,.14);color:var(--er)}
+  .lbx-msg b{color:var(--tx);font-size:1.05rem}
+  .lbx-sk{height:66px;border-radius:16px;background:linear-gradient(100deg,rgba(127,127,127,.08) 30%,rgba(127,127,127,.18) 50%,rgba(127,127,127,.08) 70%);background-size:300% 100%;animation:lbxShimmer 1.3s linear infinite}
+  @keyframes lbxSheen{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+  @keyframes lbxGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  @keyframes lbxFloat{50%{transform:translateX(-50%) translateY(-5px)}}
+  @keyframes lbxIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @keyframes lbxSpin{to{transform:rotate(360deg)}}
+  @keyframes lbxShimmer{to{background-position:-300% 0}}
+  @media(max-width:760px){
+   .lbx-me{grid-template-columns:auto 1fr;padding:20px!important;gap:16px}.lbx-xp{grid-column:1/-1;text-align:left;display:flex;align-items:baseline;gap:8px}.lbx-xp b{font-size:1.9rem}
+   .lbx-medal{width:72px;height:72px;border-radius:20px}.lbx-medal b{font-size:1.5rem}.lbx-me-main h2{font-size:1.25rem}
+   .lbx-podium{gap:8px;padding:28px 0 0}.lbx-pod .av{width:56px;height:56px;font-size:1.15rem}.lbx-pod.p1 .av{width:70px;height:70px;font-size:1.4rem}
+   .lbx-pod .nm{font-size:.8rem}.lbx-pod .px{font-size:.88rem}.lbx-pod .step{font-size:1.5rem}.lbx-pod.p1 .step{height:100px}.lbx-pod.p2 .step{height:76px}.lbx-pod.p3 .step{height:60px}
+   .lbx-board{padding:14px 12px!important}.lbx-row{grid-template-columns:34px 38px 1fr auto;gap:10px;padding:10px 12px}.lbx-row .av{width:36px;height:36px}
+  }
+  @media(prefers-reduced-motion:reduce){.lbx *,.lbx *:before{animation:none!important;transition:none!important}}`;
   document.head.appendChild(css);
 
   function auth() { return window.VocabAuth || null; }
@@ -83,7 +157,35 @@
     }
   }
 
-  function medal(i) { return i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : String(i + 1); }
+  function initials(n) {
+    const p = String(n || 'L').trim().split(/\s+/).filter(Boolean);
+    const t = (p.length > 1 ? p[0][0] + p[p.length - 1][0] : (p[0] || 'L').slice(0, 2));
+    return esc(t.toUpperCase());
+  }
+  function lvName(xp) { try { return lvl(xp).name; } catch (e) { return ''; } }
+  function fmt(n) { return Number(n || 0).toLocaleString(); }
+  function ago(t) {
+    if (!t) return '';
+    const s = Math.max(0, Math.round((Date.now() - t) / 1000));
+    return s < 10 ? 'just now' : s < 60 ? s + 's ago' : Math.round(s / 60) + 'm ago';
+  }
+
+  window.lbRefresh = function () { LB.at = 0; loadBoard(); if (typeof render === 'function') render(); };
+
+  function podium(rows, user) {
+    const slot = (i, cls) => {
+      const r = rows[i];
+      if (!r) return '<div class="lbx-pod ' + cls + '" style="visibility:hidden"><div class="step"></div></div>';
+      const me = user && r.id === user.id;
+      return '<div class="lbx-pod ' + cls + '">' +
+        '<div class="av">' + (i === 0 ? '<span class="crown">👑</span>' : '') + initials(r.display_name) + '</div>' +
+        '<div class="nm">' + esc(r.display_name || 'Learner') + (me ? '<span class="you">YOU</span>' : '') + '</div>' +
+        '<div class="lv">' + esc(lvName(r.xp)) + '</div>' +
+        '<div class="px">' + fmt(r.xp) + ' <small>XP</small></div>' +
+        '<div class="step">' + (i + 1) + '</div></div>';
+    };
+    return '<section class="lbx-podium" aria-label="Top three learners">' + slot(1, 'p2') + slot(0, 'p1') + slot(2, 'p3') + '</section>';
+  }
 
   V.leaderboard = function () {
     const s = st();
@@ -93,34 +195,70 @@
 
     if (client && !LB.loading && Date.now() - LB.at > 20000) loadBoard();
 
+    const rows = LB.rows;
+    const myIdx = user ? rows.findIndex(r => r.id === user.id) : -1;
+    const myXP = myIdx >= 0 ? Math.max(rows[myIdx].xp || 0, 0) : s.xp;
+    const L = lvl(Math.max(myXP, s.xp));
+    const top = rows.length ? (rows[0].xp || 1) : 1;
+
+    // --- standing card ---
+    let rankBlock = '<small>RANK</small><b>—</b>';
+    let chips = '';
+    if (myIdx >= 0) {
+      rankBlock = '<small>RANK</small><b>#' + (myIdx + 1) + '</b>';
+      if (myIdx > 0) {
+        const ahead = rows[myIdx - 1];
+        chips += '<span class="lbx-chip gold">⬆ ' + fmt(Math.max(1, (ahead.xp || 0) - (rows[myIdx].xp || 0) + 1)) + ' XP to pass ' + esc(ahead.display_name || 'Learner') + '</span>';
+      } else {
+        chips += '<span class="lbx-chip gold">👑 You are leading the board</span>';
+      }
+    } else if (user) {
+      chips += '<span class="lbx-chip">Earn XP to enter the top 100</span>';
+    }
+    chips += '<span class="lbx-chip">🔥 ' + s.streak + ' day streak</span>';
+    if (rows.length) chips += '<span class="lbx-chip">' + rows.length + ' learner' + (rows.length > 1 ? 's' : '') + ' ranked</span>';
+
+    const prog = L.next
+      ? '<div class="lbx-prog"><div class="lbx-prog-top"><span>' + esc(L.name) + '</span><span>' + fmt(L.next - s.xp) + ' XP to next level</span></div><div class="lbx-bar"><i style="width:' + L.pct + '%"></i></div></div>'
+      : '<div class="lbx-prog"><div class="lbx-prog-top"><span>' + esc(L.name) + '</span><span>Max level reached</span></div><div class="lbx-bar"><i style="width:100%"></i></div></div>';
+
+    const me = '<section class="lbx-me card"><div class="lbx-medal"><div>' + rankBlock + '</div></div>' +
+      '<div class="lbx-me-main"><span class="eyebrow">YOUR STANDING</span><h2>' + esc(D.name || 'Learner') + '</h2>' +
+      '<p class="lbx-sub">' + (user ? 'Your XP syncs to the board automatically.' : 'Sign in to claim your place on the board.') + '</p>' +
+      '<div class="lbx-chips">' + chips + '</div>' + prog +
+      (user ? '' : '<a class="btn pri lbx-cta" href="#profile">Sign in or create an account ↗</a>') + '</div>' +
+      '<div class="lbx-xp"><b>' + fmt(Math.max(myXP, s.xp)) + '</b><small>TOTAL XP</small></div></section>';
+
+    // --- board ---
     let body;
     if (!client) {
-      body = '<div class="lb-msg">Connecting to the leaderboard…</div>';
+      body = '<div class="lbx-list">' + '<div class="lbx-sk"></div>'.repeat(4) + '</div>';
     } else if (LB.error) {
-      body = '<div class="lb-msg err">' + esc(LB.error) + '</div>';
-    } else if (LB.loading && !LB.rows.length) {
-      body = '<div class="lb-msg">Loading rankings…</div>';
-    } else if (!LB.rows.length) {
-      body = '<div class="lb-msg">No scores yet. Practice and earn XP to be the first on the board.</div>';
+      body = '<div class="lbx-msg err"><div class="ic">!</div><b>Couldn’t load the rankings</b><span>' + esc(LB.error) + '</span></div>';
+    } else if (LB.loading && !rows.length) {
+      body = '<div class="lbx-list">' + '<div class="lbx-sk"></div>'.repeat(5) + '</div>';
+    } else if (!rows.length) {
+      body = '<div class="lbx-msg"><div class="ic">♛</div><b>The throne is empty</b><span>No scores yet. Practice and earn XP to be the first on the board.</span></div>';
     } else {
-      body = '<div class="lb-list">' + LB.rows.map((r, i) => {
-        const me = user && r.id === user.id;
-        return '<div class="lb-row' + (me ? ' me' : '') + (i < 3 ? ' top' : '') + '">' +
-          '<span class="lb-rank">' + medal(i) + '</span>' +
-          '<span class="lb-name">' + esc(r.display_name || 'Learner') + (me ? '<small>You</small>' : '') + '</span>' +
-          '<span class="lb-xp">' + Number(r.xp || 0).toLocaleString() + ' <small>XP</small></span></div>';
-      }).join('') + '</div>';
+      const rest = rows.slice(3);
+      body = (rows.length ? podium(rows, user) : '') +
+        '<section class="card lbx-board"><div class="lbx-bh"><div><h3>Full rankings</h3><small>' +
+        (LB.at ? 'Updated ' + ago(LB.at) : 'Live') + ' · ranked by earned XP</small></div>' +
+        '<button class="lbx-refresh' + (LB.loading ? ' spin' : '') + '" onclick="lbRefresh()"><span>↻</span> Refresh</button></div>' +
+        (rest.length ? '<div class="lbx-list">' + rest.map((r, k) => {
+          const i = k + 3, mine = user && r.id === user.id;
+          return '<div class="lbx-row' + (mine ? ' me' : '') + '" style="--i:' + k + ';--w:' + Math.max(4, Math.round((r.xp || 0) / top * 100)) + '%">' +
+            '<i class="fill"></i><span class="lbx-rk">' + (i + 1) + '</span><span class="av">' + initials(r.display_name) + '</span>' +
+            '<span class="lbx-who"><b>' + esc(r.display_name || 'Learner') + (mine ? '<span class="you">YOU</span>' : '') + '</b><small>' + esc(lvName(r.xp)) + '</small></span>' +
+            '<span class="lbx-pts">' + fmt(r.xp) + ' <small>XP</small></span></div>';
+        }).join('') + '</div>' : '<div class="lbx-msg"><span>Everyone ranked so far is on the podium. Keep earning XP to join them.</span></div>') +
+        '</section>';
     }
-
-    const prompt = user
-      ? '<p class="lb-note">Your XP is saved to your account automatically while you are signed in.</p>'
-      : '<p class="lb-note">Sign in to add your own score to the board. <a href="#profile">Sign in or create an account ↗</a></p>';
+    if (!rows.length || LB.error) body = '<section class="card lbx-board">' + body + '</section>';
 
     return '<div class="page-heading"><div><span class="eyebrow">COMMUNITY · CONSISTENCY · GROWTH</span><h1>Leaderboard</h1>' +
       '<p class="sub">Top learners ranked by earned XP.</p></div><span class="count-tile"><b>✦</b><small>TOP 100</small></span></div>' +
-      '<section class="leaderboard-hero card"><div class="leaderboard-crown">♛</div><div><span class="eyebrow">YOUR CURRENT RECORD</span><h2>' +
-      esc(D.name || 'Learner') + '</h2><p>' + s.xp.toLocaleString() + ' XP · ' + s.streak + ' day streak</p></div></section>' +
-      '<section class="card">' + body + prompt + '</section>';
+      '<div class="lbx">' + me + body + '</div>';
   };
 
   // Keep the signed-in learner's XP in sync in the background.

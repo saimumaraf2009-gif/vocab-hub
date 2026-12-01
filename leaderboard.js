@@ -89,6 +89,33 @@
   @keyframes lbxIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
   @keyframes lbxSpin{to{transform:rotate(360deg)}}
   @keyframes lbxShimmer{to{background-position:-300% 0}}
+  .lbx-pod,.lbx-row{cursor:pointer}.lbx-pod:focus-visible,.lbx-row:focus-visible{outline:2px solid var(--ac2);outline-offset:3px}
+  .lbx-pod .av,.lbx-row .av,.lbx-card-av{position:relative;overflow:visible}
+  .lbx-pod .av img,.lbx-row .av img,.lbx-card-av img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover}
+  .lbx-pod .av em,.lbx-row .av em,.lbx-card-av em{font-style:normal}
+  .lbx-pod .av .crown{z-index:2}
+  .lbx-pod:hover .av{transform:translateY(-3px);transition:transform .2s}
+  .lbx-modal{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:20px}
+  .lbx-modal-bg{position:absolute;inset:0;background:rgba(0,0,0,.62);backdrop-filter:blur(6px);animation:lbxFade .2s both}
+  .lbx-card{position:relative;width:min(400px,100%);overflow:hidden;border-radius:24px;padding:0 24px 24px;text-align:center;background:var(--bg2);border:1px solid rgba(255,200,87,.3);box-shadow:0 30px 80px rgba(0,0,0,.6);animation:lbxPop .35s cubic-bezier(.2,.9,.3,1.2) both}
+  .lbx-card-cover{height:96px;margin:0 -24px;background:radial-gradient(120% 160% at 0% 0%,rgba(255,200,87,.4),transparent 55%),linear-gradient(120deg,#2a0a10,#8c0c1a 60%,#ff3b4a);position:relative;overflow:hidden}
+  .lbx-card-cover i{position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.2)}
+  .lbx-card-cover i:nth-child(1){width:130px;height:130px;right:-20px;top:-50px}.lbx-card-cover i:nth-child(2){width:60px;height:60px;left:30px;top:40px}
+  .lbx-card-av{width:104px;height:104px;margin:-52px auto 0;border-radius:50%;display:grid;place-items:center;font-size:2rem;font-weight:800;color:#fff;background:linear-gradient(145deg,var(--ac),#7d0a15);border:4px solid var(--bg2);box-shadow:0 0 0 3px #ffc857,0 14px 34px rgba(0,0,0,.4)}
+  .lbx-card-lv{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);padding:3px 10px;border-radius:999px;font-size:.62rem;font-weight:800;letter-spacing:.1em;color:#2a1700;background:linear-gradient(145deg,#ffe29a,#ffb43a);z-index:2}
+  .lbx-card h3{margin:18px 0 2px;font-size:1.4rem}
+  .lbx-card h3 .you{margin-left:8px;padding:2px 8px;border-radius:999px;font-size:.6rem;font-weight:800;background:var(--gold,#ffc857);color:#2a1700;vertical-align:3px}
+  .lbx-card-lvn{margin:0;color:var(--gold,#ffc857);font-size:.82rem;font-weight:700}
+  .lbx-card-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}
+  .lbx-card-stats div{padding:12px 6px;border-radius:14px;background:rgba(127,127,127,.1);border:1px solid var(--bd)}
+  .lbx-card-stats b{display:block;font-size:1.15rem}.lbx-card-stats small{font-size:.58rem;letter-spacing:.12em;color:var(--tx2);font-weight:700}
+  .lbx-card-info{list-style:none;margin:0;padding:0;display:grid;gap:8px;text-align:left}
+  .lbx-card-info li{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:14px;background:rgba(127,127,127,.08);border:1px solid var(--bd)}
+  .lbx-card-info li>span{font-size:1.2rem}.lbx-card-info small{display:block;font-size:.6rem;letter-spacing:.1em;color:var(--tx2);font-weight:700;text-transform:uppercase}.lbx-card-info b{font-size:.92rem}
+  .lbx-card-empty{color:var(--tx2);font-size:.82rem;margin:0}
+  .lbx-card-edit{margin-top:16px;display:inline-flex}
+  .lbx-x{position:absolute;right:12px;top:12px;z-index:3;width:32px;height:32px;border-radius:50%;border:0;background:rgba(0,0,0,.35);color:#fff;cursor:pointer}
+  @keyframes lbxFade{from{opacity:0}}@keyframes lbxPop{from{opacity:0;transform:translateY(18px) scale(.94)}}
   @media(max-width:760px){
    .lbx-me{grid-template-columns:auto 1fr;padding:20px!important;gap:16px}.lbx-xp{grid-column:1/-1;text-align:left;display:flex;align-items:baseline;gap:8px}.lbx-xp b{font-size:1.9rem}
    .lbx-medal{width:72px;height:72px;border-radius:20px}.lbx-medal b{font-size:1.5rem}.lbx-me-main h2{font-size:1.25rem}
@@ -141,11 +168,13 @@
     LB.error = '';
     try {
       await pushXP(false);
-      const { data, error } = await client
-        .from('profiles')
-        .select('id,display_name,xp')
-        .order('xp', { ascending: false })
-        .limit(100);
+      if (window.pubSync) { try { await window.pubSync(false); } catch (e) {} }
+      const cols = 'id,display_name,xp,institution,class_level,avatar_url';
+      let q = await client.from('profiles').select(cols).order('xp', { ascending: false }).limit(100);
+      if (q.error) { // public-profile columns not created yet — fall back to the basic board
+        q = await client.from('profiles').select('id,display_name,xp').order('xp', { ascending: false }).limit(100);
+      }
+      const { data, error } = q;
       if (error) throw error;
       LB.rows = (data || []).filter(r => (r.xp || 0) > 0);
     } catch (e) {
@@ -162,6 +191,9 @@
     const t = (p.length > 1 ? p[0][0] + p[p.length - 1][0] : (p[0] || 'L').slice(0, 2));
     return esc(t.toUpperCase());
   }
+  function avatar(r) {
+    return r.avatar_url ? '<img src="' + esc(r.avatar_url) + '" alt="" loading="lazy" onerror="this.remove()">' : '';
+  }
   function lvName(xp) { try { return lvl(xp).name; } catch (e) { return ''; } }
   function fmt(n) { return Number(n || 0).toLocaleString(); }
   function ago(t) {
@@ -170,6 +202,30 @@
     return s < 10 ? 'just now' : s < 60 ? s + 's ago' : Math.round(s / 60) + 'm ago';
   }
 
+  window.lbClose = function () { const m = document.getElementById('lbx-modal'); if (m) m.remove(); };
+  window.lbOpen = function (id) {
+    const i = LB.rows.findIndex(r => r.id === id);
+    if (i < 0) return;
+    const r = LB.rows[i], A = auth(), user = A && A.getUser && A.getUser(), me = user && user.id === r.id;
+    const L = lvl(r.xp || 0);
+    lbClose();
+    const rows = [['🏫', 'Institution', r.institution], ['🎓', 'Class / level', r.class_level]].filter(x => x[2]);
+    const m = document.createElement('div');
+    m.id = 'lbx-modal';
+    m.className = 'lbx-modal';
+    m.setAttribute('role', 'dialog');
+    m.setAttribute('aria-modal', 'true');
+    m.innerHTML = '<div class="lbx-modal-bg" onclick="lbClose()"></div><div class="lbx-card"><button class="lbx-x" onclick="lbClose()" aria-label="Close">✕</button>' +
+      '<div class="lbx-card-cover"><i></i><i></i></div><div class="lbx-card-av"' + (r.avatar_url ? ' data-img' : '') + '><em>' + initials(r.display_name) + '</em>' + avatar(r) + '<span class="lbx-card-lv">LV ' + (L.i + 1) + '</span></div>' +
+      '<h3>' + esc(r.display_name || 'Learner') + (me ? '<span class="you">YOU</span>' : '') + '</h3><p class="lbx-card-lvn">✦ ' + esc(L.name) + '</p>' +
+      '<div class="lbx-card-stats"><div><b>#' + (i + 1) + '</b><small>RANK</small></div><div><b>' + fmt(r.xp) + '</b><small>XP</small></div><div><b>' + (i < 3 ? ['🥇', '🥈', '🥉'][i] : 'TOP ' + (i < 10 ? '10' : i < 50 ? '50' : '100')) + '</b><small>TIER</small></div></div>' +
+      (rows.length ? '<ul class="lbx-card-info">' + rows.map(x => '<li><span>' + x[0] + '</span><div><small>' + x[1] + '</small><b>' + esc(x[2]) + '</b></div></li>').join('') + '</ul>' : '<p class="lbx-card-empty">This learner has not added institution or class yet.</p>') +
+      (me ? '<a class="btn pri lbx-card-edit" href="#profile" onclick="lbClose()">Edit my profile ↗</a>' : '') + '</div>';
+    document.body.appendChild(m);
+  };
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') window.lbClose(); });
+  window.addEventListener('hashchange', () => window.lbClose());
+
   window.lbRefresh = function () { LB.at = 0; loadBoard(); if (typeof render === 'function') render(); };
 
   function podium(rows, user) {
@@ -177,8 +233,8 @@
       const r = rows[i];
       if (!r) return '<div class="lbx-pod ' + cls + '" style="visibility:hidden"><div class="step"></div></div>';
       const me = user && r.id === user.id;
-      return '<div class="lbx-pod ' + cls + '">' +
-        '<div class="av">' + (i === 0 ? '<span class="crown">👑</span>' : '') + initials(r.display_name) + '</div>' +
+      return '<div class="lbx-pod ' + cls + '" role="button" tabindex="0" onclick="lbOpen(\'' + r.id + '\')" onkeydown="if(event.key===\'Enter\')lbOpen(\'' + r.id + '\')">' +
+        '<div class="av"' + (r.avatar_url ? ' data-img' : '') + '>' + (i === 0 ? '<span class="crown">👑</span>' : '') + '<em>' + initials(r.display_name) + '</em>' + avatar(r) + '</div>' +
         '<div class="nm">' + esc(r.display_name || 'Learner') + (me ? '<span class="you">YOU</span>' : '') + '</div>' +
         '<div class="lv">' + esc(lvName(r.xp)) + '</div>' +
         '<div class="px">' + fmt(r.xp) + ' <small>XP</small></div>' +
@@ -247,9 +303,9 @@
         '<button class="lbx-refresh' + (LB.loading ? ' spin' : '') + '" onclick="lbRefresh()"><span>↻</span> Refresh</button></div>' +
         (rest.length ? '<div class="lbx-list">' + rest.map((r, k) => {
           const i = k + 3, mine = user && r.id === user.id;
-          return '<div class="lbx-row' + (mine ? ' me' : '') + '" style="--i:' + k + ';--w:' + Math.max(4, Math.round((r.xp || 0) / top * 100)) + '%">' +
+          return '<div class="lbx-row' + (mine ? ' me' : '') + '" role="button" tabindex="0" onclick="lbOpen(\'' + r.id + '\')" onkeydown="if(event.key===\'Enter\')lbOpen(\'' + r.id + '\')" style="--i:' + k + ';--w:' + Math.max(4, Math.round((r.xp || 0) / top * 100)) + '%">' +
             '<i class="fill"></i><span class="lbx-rk">' + (i + 1) + '</span><span class="av">' + initials(r.display_name) + '</span>' +
-            '<span class="lbx-who"><b>' + esc(r.display_name || 'Learner') + (mine ? '<span class="you">YOU</span>' : '') + '</b><small>' + esc(lvName(r.xp)) + '</small></span>' +
+            '<span class="lbx-who"><b>' + esc(r.display_name || 'Learner') + (mine ? '<span class="you">YOU</span>' : '') + '</b><small>' + esc([r.institution, lvName(r.xp)].filter(Boolean).join(' · ')) + '</small></span>' +
             '<span class="lbx-pts">' + fmt(r.xp) + ' <small>XP</small></span></div>';
         }).join('') + '</div>' : '<div class="lbx-msg"><span>Everyone ranked so far is on the podium. Keep earning XP to join them.</span></div>') +
         '</section>';

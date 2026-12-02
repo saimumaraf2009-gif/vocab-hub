@@ -1,13 +1,12 @@
 /* VocabHub Leaderboard — shared XP ranking powered by Supabase.
-   Loads after script.js and supabase-auth.js. Replaces the placeholder V.leaderboard page
-   and syncs the signed-in learner's XP through the secure submit_xp() database function. */
+   Loads after script.js and supabase-auth.js.
+   v3.03: names and XP shown here come ONLY from the server (public.profiles). The server computes XP from
+   sessions completed after the account was created (see supabase-leaderboard-xp.sql), so nothing on this
+   page reads localStorage / guest data and pre-sign-up XP is never counted. */
 (function () {
   'use strict';
 
-  const LB = { rows: [], at: 0, loading: false, error: '' };
-  let pushing = false;
-  let lastUser = null;
-  let lastXP = -1;
+  const LB = { rows: [], me: null, meFor: null, at: 0, loading: false, error: '' };
 
   const css = document.createElement('style');
   css.textContent = `
@@ -128,46 +127,15 @@
 
   function auth() { return window.VocabAuth || null; }
 
-  async function pushXP(force) {
-    const A = auth();
-    if (!A || pushing) return;
-    const client = A.getClient && A.getClient();
-    const user = A.getUser && A.getUser();
-    if (!client || !user) return;
-    let xp;
-    try { xp = Math.floor(Number(st().xp) || 0); } catch (e) { return; }
-    if (xp <= 0) return;
-    if (!force && lastUser === user.id && xp === lastXP) return;
-    pushing = true;
-    try {
-      let prev = -1;
-      // The server limits each call to +500 XP, so a large first sync takes a few calls.
-      for (let i = 0; i < 60; i++) {
-        const r = await client.rpc('submit_xp', { new_xp: xp });
-        if (r.error) throw r.error;
-        const q = await client.from('profiles').select('xp').eq('id', user.id).single();
-        if (q.error) throw q.error;
-        if (q.data.xp >= xp || q.data.xp <= prev) break;
-        prev = q.data.xp;
-      }
-      lastUser = user.id;
-      lastXP = xp;
-      LB.at = 0;
-    } catch (e) {
-      console.warn('VocabHub XP sync failed:', e);
-    } finally {
-      pushing = false;
-    }
-  }
-
   async function loadBoard() {
     const A = auth();
     const client = A && A.getClient && A.getClient();
     if (!client) return;
+    const user = A.getUser && A.getUser();
+    if (LB.meFor !== (user ? user.id : null)) { LB.me = null; LB.meFor = user ? user.id : null; }
     LB.loading = true;
     LB.error = '';
     try {
-      await pushXP(false);
       if (window.pubSync) { try { await window.pubSync(false); } catch (e) {} }
       const cols = 'id,display_name,xp,institution,class_level,avatar_url';
       let q = await client.from('profiles').select(cols).order('xp', { ascending: false }).limit(100);
@@ -177,6 +145,16 @@
       const { data, error } = q;
       if (error) throw error;
       LB.rows = (data || []).filter(r => (r.xp || 0) > 0);
+      // The signed-in learner's own server row (also needed when they are outside the top 100 or at 0 XP).
+      LB.me = null;
+      if (user) {
+        const mine = LB.rows.find(r => r.id === user.id);
+        if (mine) LB.me = mine;
+        else {
+          const m = await client.from('profiles').select('id,display_name,xp').eq('id', user.id).maybeSingle();
+          if (!m.error && m.data) LB.me = m.data;
+        }
+      }
     } catch (e) {
       LB.error = (e && e.message) || 'Could not load the leaderboard.';
     } finally {
@@ -226,7 +204,10 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape') window.lbClose(); });
   window.addEventListener('hashchange', () => window.lbClose());
 
-  window.lbRefresh = function () { LB.at = 0; loadBoard(); if (typeof render === 'function') render(); };
+  window.lbRefresh = function () {
+    try { if (window.VocabCloud && window.VocabCloud.isReady()) window.VocabCloud.scheduleSave(); } catch (e) {}
+    LB.at = 0; loadBoard(); if (typeof render === 'function') render();
+  };
 
   function podium(rows, user) {
     const slot = (i, cls) => {
@@ -244,7 +225,6 @@
   }
 
   V.leaderboard = function () {
-    const s = st();
     const A = auth();
     const client = A && A.getClient && A.getClient();
     const user = A && A.getUser && A.getUser();
@@ -253,8 +233,14 @@
 
     const rows = LB.rows;
     const myIdx = user ? rows.findIndex(r => r.id === user.id) : -1;
-    const myXP = myIdx >= 0 ? Math.max(rows[myIdx].xp || 0, 0) : s.xp;
-    const L = lvl(Math.max(myXP, s.xp));
+    // Everything below comes from the server row. Local/guest data is never used here.
+    const meRow = user && LB.meFor === user.id ? (myIdx >= 0 ? rows[myIdx] : LB.me) : null;
+    const myXP = meRow ? Math.max(Number(meRow.xp) || 0, 0) : 0;
+    const myName = (meRow && meRow.display_name) ||
+      (user && user.user_metadata && user.user_metadata.display_name) ||
+      (user && user.email ? String(user.email).split('@')[0] : '') ||
+      (user ? 'Learner' : 'Guest');
+    const L = lvl(myXP);
     const top = rows.length ? (rows[0].xp || 1) : 1;
 
     // --- standing card ---
@@ -271,19 +257,19 @@
     } else if (user) {
       chips += '<span class="lbx-chip">Earn XP to enter the top 100</span>';
     }
-    chips += '<span class="lbx-chip">🔥 ' + s.streak + ' day streak</span>';
+    if (user) chips += '<span class="lbx-chip">✦ XP counts from your sign-up</span>';
     if (rows.length) chips += '<span class="lbx-chip">' + rows.length + ' learner' + (rows.length > 1 ? 's' : '') + ' ranked</span>';
 
     const prog = L.next
-      ? '<div class="lbx-prog"><div class="lbx-prog-top"><span>' + esc(L.name) + '</span><span>' + fmt(L.next - s.xp) + ' XP to next level</span></div><div class="lbx-bar"><i style="width:' + L.pct + '%"></i></div></div>'
+      ? '<div class="lbx-prog"><div class="lbx-prog-top"><span>' + esc(L.name) + '</span><span>' + fmt(L.next - myXP) + ' XP to next level</span></div><div class="lbx-bar"><i style="width:' + L.pct + '%"></i></div></div>'
       : '<div class="lbx-prog"><div class="lbx-prog-top"><span>' + esc(L.name) + '</span><span>Max level reached</span></div><div class="lbx-bar"><i style="width:100%"></i></div></div>';
 
     const me = '<section class="lbx-me card"><div class="lbx-medal"><div>' + rankBlock + '</div></div>' +
-      '<div class="lbx-me-main"><span class="eyebrow">YOUR STANDING</span><h2>' + esc(D.name || 'Learner') + '</h2>' +
-      '<p class="lbx-sub">' + (user ? 'Your XP syncs to the board automatically.' : 'Sign in to claim your place on the board.') + '</p>' +
-      '<div class="lbx-chips">' + chips + '</div>' + prog +
+      '<div class="lbx-me-main"><span class="eyebrow">YOUR STANDING</span><h2>' + esc(myName) + '</h2>' +
+      '<p class="lbx-sub">' + (user ? 'Your XP is counted on the server for activity after you signed up.' : 'Sign in to claim your place on the board.') + '</p>' +
+      '<div class="lbx-chips">' + chips + '</div>' + (user ? prog : '') +
       (user ? '' : '<a class="btn pri lbx-cta" href="#profile">Sign in or create an account ↗</a>') + '</div>' +
-      '<div class="lbx-xp"><b>' + fmt(Math.max(myXP, s.xp)) + '</b><small>TOTAL XP</small></div></section>';
+      '<div class="lbx-xp"><b>' + fmt(myXP) + '</b><small>TOTAL XP</small></div></section>';
 
     // --- board ---
     let body;
@@ -317,9 +303,6 @@
       '<div class="lbx">' + me + body + '</div>';
   };
 
-  // Keep the signed-in learner's XP in sync in the background.
-  setInterval(() => pushXP(false), 15000);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) pushXP(false); });
-  window.addEventListener('pagehide', () => { pushXP(false); });
-  window.addEventListener('hashchange', () => { if (location.hash !== '#leaderboard') pushXP(false); });
+  // XP reaches the server through the normal account-data save (a database trigger recomputes it),
+  // so there is nothing to push from this page.
 })();

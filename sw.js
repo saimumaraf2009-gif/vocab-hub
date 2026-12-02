@@ -1,21 +1,21 @@
-/* VocabHub service worker — v3.04-profile
+/* VocabHub service worker — v3.05-auth
    - Precaches the app shell so the app opens instantly and works offline.
    - Pages: network-first (new versions arrive automatically), cache fallback offline.
    - Static files: stale-while-revalidate.
    - vocabulary.json: network-first with cache fallback (script.js also embeds an offline copy).
    - Google Fonts: runtime cached. */
-const VERSION = 'v3.04-profile';
+const VERSION = 'v3.05-auth';
 const SHELL_CACHE = 'vocabhub-shell-' + VERSION;
 const RUNTIME_CACHE = 'vocabhub-runtime-' + VERSION;
 
 const SHELL = [
   './',
   'index.html',
-  'style.css?v=3.04-profile',
+  'style.css?v=3.05-auth',
   'supabase-config.js',
-  'supabase-auth.js?v=3.04',
+  'supabase-auth.js?v=3.05',
   'cloud-data.js?v=3.02',
-  'script.js?v=3.04',
+  'script.js?v=3.05',
   'public-profile.js?v=3.01',
   'leaderboard.js?v=3.03',
   'iba-data.js',

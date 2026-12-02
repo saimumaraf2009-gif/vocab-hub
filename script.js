@@ -317,7 +317,18 @@ function launchConfiguredGame(mode){
  D.gameLevels[mode]=level;D.gameSections=D.gameSections||{};D.gameUnits=D.gameUnits||{};D.gameSections[mode]=section;D.gameUnits[mode]=unit;save();$('#game-setup').remove();N=T(mode)?N:count===999?count:count;
  start(mode,{section,level,unit,n:count===999?999:count,dur:T(mode)?count:undefined});
 }
-function saveProfileField(key,value){if(!['name','institution','klass','location','learnGoal','favCat','bio'].includes(key))return;D[key]=String(value??'').trim();if(key==='name'&&!D.name)D.name='Learner';save();if(location.hash==='#profile'&&$('#pf2-name')){$('#pf2-name').textContent=D.name||'Learner';$('#pf2-meta').textContent=[D.institution,D.klass,D.location].filter(Boolean).join(' · ')||'Your personal vocabulary journey';const bioEl=$('#pf2-bio');bioEl.textContent=D.bio||'';bioEl.hidden=!D.bio}else render();toast('Profile updated');}
+function setProfileGender(v){if(v!=='male'&&v!=='female')return;D.gender=v;save();toast('Profile updated')}
+/* Details typed on the sign-up form travel in the account's user_metadata; fill any empty profile field from them. */
+function fillFromAccountMeta(meta){
+ if(!meta||typeof meta!=='object')return false;
+ let changed=false;
+ [['institution','institution'],['klass','class_level'],['gender','gender']].forEach(([key,mk])=>{
+  const v=String(meta[mk]==null?'':meta[mk]).trim().slice(0,90);
+  if(v&&!D[key]){if(key==='gender'&&v!=='male'&&v!=='female')return;D[key]=v;changed=true}
+ });
+ return changed;
+}
+function saveProfileField(key,value){if(!['name','institution','klass','location','learnGoal','favCat','bio','gender'].includes(key))return;D[key]=String(value??'').trim();if(key==='name'&&!D.name)D.name='Learner';save();if(location.hash==='#profile'&&$('#pf2-name')){$('#pf2-name').textContent=D.name||'Learner';$('#pf2-meta').textContent=[D.institution,D.klass,D.location].filter(Boolean).join(' · ')||'Your personal vocabulary journey';const bioEl=$('#pf2-bio');bioEl.textContent=D.bio||'';bioEl.hidden=!D.bio}else render();toast('Profile updated');}
 const FAV_HSC='HSC',FAV_HSC_LABEL='ENGLISH FOR TODAY HSC';
 const favLabel=c=>c===FAV_HSC?FAV_HSC_LABEL:(c||'');
 const favFilter=c=>c===FAV_HSC?(w=>(w.cat&&/HSC/i.test(w.cat))||(w.sections||[]).some(x=>/HSC/i.test(x))):(w=>w.cat===c);
@@ -1169,6 +1180,7 @@ V.profile=()=>{
     ${field('নাম','name',70,'তোমার নাম',D.name||'Learner')}
     ${field('স্কুল / কলেজ','institution',90,'School or College',D.institution)}
     ${field('ক্লাস / স্তর','klass',50,'Class / Academic level',D.klass)}
+    <div class="pf2-gender-field"><span class="pf-lab">ছাত্র / ছাত্রী</span><div class="vh2-gender" role="radiogroup" aria-label="Student gender"><label class="vh2-gopt"><input type="radio" name="pf-gender" value="male" ${D.gender==='male'?'checked':''} onchange="setProfileGender(this.value)"><span><b>ছাত্র</b><small>Male</small></span></label><label class="vh2-gopt"><input type="radio" name="pf-gender" value="female" ${D.gender==='female'?'checked':''} onchange="setProfileGender(this.value)"><span><b>ছাত্রী</b><small>Female</small></span></label></div></div>
     ${field('অবস্থান','location',70,'City or area',D.location)}
     ${field('শেখার লক্ষ্য','learnGoal',120,'যেমন: Build a 1,000-word vocabulary',D.learnGoal)}
     <div class="pf-dd"><span class="pf-lab">প্রিয় শব্দ-ক্যাটাগরি</span>${ddHTML('prof-fav',favCatOptions(),D.favCat||'')}</div>
@@ -1540,6 +1552,7 @@ window.vocabhubApplyCloudData=function(remote){
  const accountDisplayName=signedInUser&&signedInUser.user_metadata&&signedInUser.user_metadata.display_name?String(signedInUser.user_metadata.display_name).trim().slice(0,70):'Learner';
  D=Object.assign({dataVersion:3,words:[],wordOverrides:{},deletedWordIds:[],p:{},ses:[],fav:{},claims:{},ach:{},ownExamples:{},theme:'midnight',goal:20,name:accountDisplayName||'Learner',sound:true},data);
  if((!D.name||D.name==='Learner')&&accountDisplayName)D.name=accountDisplayName;
+ if(signedInUser&&fillFromAccountMeta(signedInUser.user_metadata))setTimeout(()=>{try{save()}catch(e){}},0);
  D.words=Array.isArray(data.words)?data.words.filter(Boolean):[];
  D.wordOverrides=data.wordOverrides&&typeof data.wordOverrides==='object'?data.wordOverrides:{};
  D.deletedWordIds=Array.isArray(data.deletedWordIds)?data.deletedWordIds:[];

@@ -1,6 +1,6 @@
 # IBA Preparation Zone
 
-The IBA zone is an additive module in VocabHub. It uses a separate `localStorage` key (`vocabhub.iba.v1`) and does not overwrite general vocabulary progress (`vocabhub.v2`).
+The IBA zone is an additive module in VocabHub. Its learner-specific preferences and progress are part of the authenticated account data stored in Supabase; it is no longer kept in a separate browser-local key.
 
 ## Included source data
 - `data/iba-questions.json` contains 345 numbered records parsed from the user-provided `DU_IBA_English_MCQ_Only.txt`.

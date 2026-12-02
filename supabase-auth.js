@@ -138,7 +138,7 @@
   }
 
   function renderPanel() {
-    const head = '<div class="vh-auth-head"><div><span class="eyebrow">OPTIONAL ACCOUNT · SECURE SIGN-IN</span><h2>Make VocabHub yours</h2><p class="sub">তুমি guest হিসেবেও VocabHub ব্যবহার করতে পারো। নিজের profile ও সব device-এ progress sync করতে account তৈরি করো বা sign in করো।</p></div><span class="vh-auth-shield" aria-hidden="true">✦</span></div>';
+    const head = '<div class="vh-auth-head"><div><span class="eyebrow">OPTIONAL ACCOUNT · SECURE SIGN-IN</span><h2>Make VocabHub yours</h2><p class="sub">You can use VocabHub as a guest. Create an account or sign in to keep your profile and sync your progress across every device.</p></div><span class="vh-auth-shield" aria-hidden="true">✦</span></div>';
 
     if (initializationError) {
       return `<section class="card vh-auth-card">${head}<div class="vh-auth-message error" role="alert">${escapeHTML(initializationError)}</div><p class="vh-auth-footnote">VocabHub needs a working Supabase connection to load your account profile and learning data.</p></section>`;
@@ -167,15 +167,15 @@
     const msg = notice ? `<div class="vh2-msg ${escapeHTML(noticeType)}" role="${noticeType === 'error' ? 'alert' : 'status'}"><i aria-hidden="true">${noticeType === 'error' ? '!' : noticeType === 'success' ? '✓' : 'i'}</i><span>${escapeHTML(notice)}</span></div>` : '';
 
     const perks = [
-      ['☁', 'সব device-এ sync', 'XP, শেখা শব্দ ও history এক account-এ'],
-      ['🏆', 'Leaderboard-এ জায়গা', 'নিজের নাম ও institution-সহ র‍্যাঙ্কিং'],
-      ['🎯', 'Guest progress সুরক্ষিত', 'আগের অগ্রগতি account-এ যোগ হবে']
+      ['☁', 'Sync on every device', 'XP, learned words and history in one account'],
+      ['🏆', 'Join the leaderboard', 'Rank with your name and institution'],
+      ['🎯', 'Guest progress kept safe', 'Your earlier progress is added to your account']
     ];
     const brand = `<aside class="vh2-brand" aria-hidden="false">
       <div class="vh2-orbs" aria-hidden="true"><span>ephemeral</span><span>resilient</span><span>eloquent</span><span>tenacious</span><span>lucid</span></div>
       <div class="vh2-brand-top"><img src="assets/logo.png" alt="" onerror="this.remove()"><b>Vocab<span>Hub</span></b></div>
       <h2>Your vocabulary,<br>on <em>every</em> device.</h2>
-      <p>একটি account — তোমার profile, XP আর অগ্রগতি সবসময় তোমার সঙ্গে।</p>
+      <p>One account — your profile, XP and progress, always with you.</p>
       <ul class="vh2-perks">${perks.map(p => `<li><span>${p[0]}</span><div><b>${p[1]}</b><small>${p[2]}</small></div></li>`).join('')}</ul>
     </aside>`;
 
@@ -204,12 +204,12 @@
         <div class="vh2-row"><button class="vh2-link" type="button" onclick="VocabAuth.setMode('recovery')">Forgot password?</button>${resendEmail ? `<button class="vh2-link" type="button" onclick="VocabAuth.resend()" ${busy}>Resend confirmation email</button>` : ''}</div>
       </form>`;
     } else {
-      title = 'Create your account'; sub = 'এক মিনিটেই শেষ — তোমার পরিচয় দিয়ে শুরু করো।';
+      title = 'Create your account'; sub = 'It takes under a minute — tell us a little about yourself.';
       form = `<form class="vh2-form" onsubmit="return VocabAuth.submit(event)">
         ${field('displayName', 'Full name', 'text', 'name', 'maxlength="70" required')}
-        <fieldset class="vh2-fs"><legend>তুমি কে?</legend><div class="vh2-gender" role="radiogroup" aria-label="Student gender">
-          <label class="vh2-gopt"><input type="radio" name="gender" value="male" required ${draft.gender === 'male' ? 'checked' : ''} onchange="VocabAuth.draft(this)"><span><b>ছাত্র</b><small>Male student</small></span></label>
-          <label class="vh2-gopt"><input type="radio" name="gender" value="female" ${draft.gender === 'female' ? 'checked' : ''} onchange="VocabAuth.draft(this)"><span><b>ছাত্রী</b><small>Female student</small></span></label>
+        <fieldset class="vh2-fs"><legend>I am a…</legend><div class="vh2-gender" role="radiogroup" aria-label="Student gender">
+          <label class="vh2-gopt"><input type="radio" name="gender" value="male" required ${draft.gender === 'male' ? 'checked' : ''} onchange="VocabAuth.draft(this)"><span><b>Male</b><small>Student</small></span></label>
+          <label class="vh2-gopt"><input type="radio" name="gender" value="female" ${draft.gender === 'female' ? 'checked' : ''} onchange="VocabAuth.draft(this)"><span><b>Female</b><small>Student</small></span></label>
         </div></fieldset>
         <div class="vh2-two">
           ${field('institution', 'School / College', 'text', 'organization', 'maxlength="90" required')}
@@ -223,7 +223,7 @@
         </div>
         <div class="vh2-meter" data-level="0"><i></i><i></i><i></i><i></i><small>Use at least 8 characters</small></div>
         ${submitBtn('Create account', 'Creating account…')}
-        <p class="vh2-fine">Account তৈরি করলে তোমার guest progress নতুন account-এ import হবে। নাম, institution ও class leaderboard-এ দেখা যাবে; ছাত্র/ছাত্রী তথ্য private থাকবে।</p>
+        <p class="vh2-fine">Creating an account imports your guest progress. Your name, institution and class appear on the leaderboard; your gender stays private.</p>
       </form>`;
     }
     if (!recoveryMode && mode !== 'recovery') {
@@ -303,7 +303,7 @@
         const classLevel = String(values.classLevel || '').trim();
         const gender = String(values.gender || '');
         if (!displayName) throw new Error('Enter your full name.');
-        if (gender !== 'male' && gender !== 'female') throw new Error('Please choose ছাত্র or ছাত্রী.');
+        if (gender !== 'male' && gender !== 'female') throw new Error('Please select Male or Female.');
         if (!institution) throw new Error('Enter your school or college.');
         if (!classLevel) throw new Error('Enter your class or level.');
         if (password.length < 8) throw new Error('Password must contain at least 8 characters.');

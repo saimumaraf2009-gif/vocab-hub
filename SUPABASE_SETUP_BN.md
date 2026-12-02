@@ -1,15 +1,10 @@
-# VocabHub — Supabase Authentication Setup
+# VocabHub — Supabase Account & Cloud Sync Setup (v3.02)
 
-এই সংস্করণে Email/Password account registration, login, email confirmation redirect, password reset এবং logout যোগ করা হয়েছে। VocabHub-এর vocabulary, XP, streak, exam history ও অন্যান্য learning records এখনো LocalStorage-এ থাকে; এগুলো Supabase-এ sync হয় না।
+VocabHub এখন guest-first: সাইটে ঢুকলেই Dashboard খুলবে, account ছাড়াই learning sections ব্যবহার করা যাবে। Guest progress ঐ browser-এ সাময়িকভাবে থাকবে; Create account বা Sign in করলে সেটি Supabase account-এ import হবে। এরপর একই account দিয়ে অন্য device-এ sign in করলে একই profile, XP, শেখা শব্দের progress, exam/practice history, achievement ও preferences পাওয়া যাবে।
 
 ## ১. Supabase configuration
 
-`supabase-config.js`-এ এই Project URL ও Publishable Key রাখা হয়েছে:
-
-- Project URL: `https://jjohaptxyevipbmgmszl.supabase.co`
-- Publishable Key: `sb_publishable_...`
-
-Publishable Key browser code-এ থাকা স্বাভাবিক। `service_role` বা `sb_secret_...` key কখনো এই ফাইলে, HTML/JavaScript-এ, বা GitHub repository-তে যোগ করবে না। `profiles` এবং অন্য database table-এ Row Level Security (RLS) ও সঠিক policy চালু রাখতে হবে।
+`supabase-config.js`-এ এই Project URL ও Publishable Key রাখা আছে। Publishable key browser-এ থাকা স্বাভাবিক। `service_role` বা `sb_secret_...` key কখনো HTML/JavaScript বা GitHub repository-তে যোগ করবে না।
 
 ## ২. Supabase URL Configuration
 
@@ -19,42 +14,58 @@ Supabase Dashboard → Authentication → URL Configuration:
 
 `https://saimumaraf2009-gif.github.io/vocab-hub/`
 
-**Redirect URLs**-এ দুটো entry যোগ করো:
+**Redirect URLs**-এ যোগ করো:
 
 `https://saimumaraf2009-gif.github.io/vocab-hub/`
 
 `https://saimumaraf2009-gif.github.io/vocab-hub/**`
 
-এই path-ই Email Confirmation এবং Password Reset callback হিসেবে ব্যবহৃত হয়।
+এই path Email Confirmation এবং Password Reset callback হিসেবে ব্যবহৃত হয়। নিজের hosting URL বদলালে দুটো URL-ই সেই অনুযায়ী বদলাবে।
 
 ## ৩. Email Provider
 
 Authentication → Sign In / Providers → Email:
 
 - Email provider enabled থাকতে হবে।
-- Minimum password length: 8
-- Email confirmation চালু থাকলে ব্যবহারকারীকে inbox থেকে email confirm করতে হবে।
+- Minimum password length: 8।
+- Email confirmation চালু থাকলে ব্যবহারকারীকে confirmation link খুলতে হবে।
 
-## ৪. Automatic Profile Trigger
+## ৪. Profile table ও public profile setup
 
-নতুন User-এর metadata-তে `display_name` পাঠানো হয়। Database trigger-টি `NEW.raw_user_meta_data ->> 'display_name'` থেকে নাম নিয়ে `public.profiles`-এ row তৈরি করবে। তাই `public.profiles` table-এ অন্তত `id` ও `display_name` column এবং `id`-তে `auth.users.id`-এর উপযুক্ত reference/constraint থাকতে হবে। Trigger SQL সফলভাবে একবার execute করা থাকতে হবে।
+আগের Auth setup-এ `public.profiles` table এবং নতুন account-এর জন্য profile row তৈরির trigger চালু থাকতে হবে। `supabase-public-profile.sql` এই ZIP-এ আছে; public name, institution, class ও avatar sync করতে সেটি একবার চালাও (আগে সফলভাবে চালানো থাকলে আবার জরুরি নয়)। Private bio, location, learning goal, personal progress ও preferences সেখানে রাখা হয় না; সেগুলো private `user_app_data` table-এ থাকে।
 
-## ৫. GitHub Pages-এ Update
+## ৫. Account data table তৈরি — বাধ্যতামূলক
 
-ZIP extract করে repository-এর root-এ থাকা ফাইলগুলোর সঙ্গে এই ZIP-এর ফাইলগুলো update করতে হবে। বিশেষভাবে নতুন `supabase-config.js` ও `supabase-auth.js` ফাইলও upload করতে হবে। তারপর GitHub Pages deployment শেষ হলে live site reload করবে।
+Supabase Dashboard → SQL Editor-এ `supabase-account-sync.sql` ফাইলের সম্পূর্ণ SQL চালাও। এটি:
 
-Browser cache বা PWA service worker পুরোনো file ধরে রাখলে hard refresh (Ctrl+Shift+R) বা কিছুক্ষণ পর আবার reload করো।
+- `public.user_app_data` table তৈরি করবে; প্রতি Supabase account-এর জন্য একটি row থাকবে।
+- Row-এর owner হবে `auth.uid()`; এটি email account-এর স্থায়ী ID, তাই email পরে বদলালেও data একই account-এ থাকবে।
+- RLS দিয়ে প্রত্যেক account-কে শুধু নিজের row পড়তে দেবে।
+- Revision-checked `save_vh_account_data` RPC দিয়ে data save করবে; একাধিক device থেকে একসঙ্গে update হলে conflict ধরে merge/retry করবে।
 
-## ৬. Test flow
+এই SQL না চালালে app sign-in করলেও ব্যক্তিগত data load/save করতে পারবে না।
 
-1. VocabHub → Profile → Create account।
-2. Display name, email ও কমপক্ষে 8-character password দাও।
-3. Email confirmation চালু থাকলে inbox থেকে confirm link খোলো।
-4. Profile page-এ ফিরে account signed-in status দেখো।
-5. Sign out করে একই email/password দিয়ে Sign in করো।
-6. Forgot password দিয়ে reset email flow পরীক্ষা করো।
-7. Supabase → Authentication → Users-এ নতুন user আছে এবং Table Editor → `profiles`-এ একই user ID-এর row তৈরি হয়েছে কি না দেখো।
+## ৬. GitHub Pages-এ deploy
 
-## ৭. গুরুত্বপূর্ণ সীমাবদ্ধতা
+ZIP extract করে repository root-এ সব ফাইল upload/replace করো। বিশেষভাবে `cloud-data.js`, `supabase-account-sync.sql`, `supabase-auth.js`, `supabase-public-profile.sql`, `public-profile.js`, `index.html`, `script.js`, `style.css` ও `sw.js` যেন deploy হয়। Deployment শেষ হলে `Ctrl + Shift + R` দিয়ে hard refresh করো।
 
-এই release শুধু authentication ও automatic profile creation flow যুক্ত করে। Learning data migration/cloud sync, cross-device progress, cloud leaderboard, এবং user-specific progress isolation পরবর্তী কাজ। একাধিক account একই browser-এ ব্যবহার করলে বর্তমান LocalStorage progress এখনো shared browser data হিসেবেই থাকবে; তাই public/shared device-এ ব্যক্তিগত progress ধরে নেওয়া যাবে না।
+## ৭. Guest progress ও পুরোনো browser data import
+
+Guest হিসেবে ব্যবহারের সময় progress এই browser-এর `vocabhub.guest.v1` key-তে সেভ হয়। পুরোনো `vocabhub.v2` / `vocabhub.v1` data থাকলেও সেটি guest view-তে পড়া হয়। Visitor যখন Create account বা Sign in করে এবং Supabase account session তৈরি হয়, তখন guest ও legacy data cloud row-এর সঙ্গে merge করে save করা হয়। Save সফল হলে guest/legacy keys মুছে যায়; failure হলে browser copy রেখে দেওয়া হয়, যাতে পরে retry করা যায়.
+
+## ৮. অন্য device-এ ব্যবহার ও পরীক্ষা
+
+1. প্রতিটি device/browser-এ একই email/password দিয়ে sign in করো।
+2. Profile name বা daily goal বদলে save হওয়া পর্যন্ত অপেক্ষা করো।
+3. দ্বিতীয় device-এ একই account খুললে একই profile ও learning data দেখা উচিত।
+4. Supabase → Table Editor → `user_app_data`-এ নিজের `user_id`, `account_email`, `revision`, `updated_at` দেখতে পারবে। অন্য user-এর row RLS-এ বন্ধ থাকবে।
+
+## Storage & limitations
+
+- পুরোনো `assets/script.js` একটি অব্যবহৃত local-first কপি ছিল; নতুন app এটি ব্যবহার করত না। ভুল করে সেটি deploy না হয়, সে জন্য release থেকে বাদ দেওয়া হয়েছে।
+
+- Personal profile, XP, learning progress, session history, settings, custom words, শব্দের edit/delete পরিবর্তন এবং নিজের saved feedback Supabase account data-তে থাকে।
+- Signed-in personal data Supabase-এ থাকে। Guest progress শুধু এই browser-এর `vocabhub.guest.v1` key-তে থাকে; sign up/sign in করে account data load হলে তা account-এ import হয় এবং guest/legacy keys মুছে যায়.
+- Supabase Auth session token browser storage-এ থাকে; নতুন device-এ cloud progress পেতে একই account দিয়ে sign in করতে হবে।
+- Vocabulary ও question-bank-এর মূল static files project-এর সঙ্গে deploy হয়; এগুলো user profile data নয়।
+- Live Supabase-এ SQL execute ও GitHub Pages deploy এই ZIP থেকে স্বয়ংক্রিয় হয় না; Dashboard-এ SQL চালিয়ে এবং site deploy করে তারপর পরীক্ষা করতে হবে।

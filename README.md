@@ -1,10 +1,16 @@
 # VocabHub — BCS Vocabulary & separated admission sources
 
-## Latest update — 3.00 · Email-account cloud profile & progress sync
+## Latest update — 3.02 · Guest-first access & optional account sync
+- The site now opens directly to the Dashboard; login or sign-up is no longer required to enter or use the learning sections.
+- Visitors can practise as guests. Guest profile/progress is saved only in that browser and is imported into the Supabase account when the visitor creates an account or signs in.
+- The topbar **Create profile** action opens the account page, where visitors can choose **Create account** or **Sign in**.
+- Signing out clears the previous account's private data from the guest view. The guest learning experience remains available.
+
+## Update 3.00 · Email-account cloud profile & progress sync
 - Replaced browser-local personal profile/progress storage with Supabase account-owned data. One Supabase user ID (the signed-in email account) owns profile details, XP, word progress, sessions, preferences, custom words and personal feedback across devices.
-- Added explicit one-time import/merge or start-fresh choice for legacy browser data; old local keys are cleared only after the selected migration succeeds.
+- Guest and legacy browser progress is merged into the signed-in account after account authentication; guest/legacy keys are cleared only after the cloud save succeeds.
 - Added RLS-protected `user_app_data`, a revision-checked save RPC, background revision polling and conflict-aware merge for multiple devices.
-- Supabase Auth session uses `sessionStorage`; app learning/profile data is not kept in `localStorage`.
+- Supabase Auth session uses browser storage for the auth token. Signed-in learning/profile data is stored in Supabase; guest progress is kept separately in `vocabhub.guest.v1` on that browser and is removed after it is imported into an account.
 - See `ACCOUNT_CLOUD_SYNC_BN.md` and `SUPABASE_SETUP_BN.md` for required SQL and deployment steps.
 
 
@@ -30,7 +36,7 @@
 - See `UPDATE_2_27_BN.md` for implementation and validation details.
 
 
-An English–Bengali vocabulary learning studio. Publish the folder with GitHub Pages, Netlify, or another static host, configure Supabase, and sign in to load account-owned learning data. Direct `file://` use cannot complete Supabase Auth reliably.
+An English–Bengali vocabulary learning studio. Publish the folder with GitHub Pages, Netlify, or another static host. Visitors can start as guests; configure Supabase for optional account profiles and cross-device cloud sync. Direct `file://` use cannot complete Supabase Auth reliably.
 
 ## Latest update — 2.24 · Library filtering, BCS practice fix & topic-based archive
 - Fixed the Library unit selector: choosing a unit now immediately refreshes the visible word list; the custom dropdown listener is attached after the selector is rendered.
@@ -128,7 +134,7 @@ If your current host/repository serves the site from a nested folder, place `voc
 Put portraits in `assets/photos/` named `araf.jpg` and `shahed.jpg`. `.jpg`, `.jpeg`, `.png` and `.webp` are accepted; placeholders are used if a portrait is not present.
 
 ## Data and privacy
-Personal progress and profile data are stored in the signed-in Supabase account, not in browser localStorage. Use Settings → Backup & restore for a personal backup. The vocabulary can refresh from the project-root JSON file when hosted; the embedded fallback supports offline vocabulary browsing, but personal learning changes require an authenticated connection.
+Signed-in personal progress and profile data are stored in the Supabase account. Guest progress is saved locally in that browser until the visitor signs up or signs in, at which point it is imported into the account. Use Settings → Backup & restore for a personal backup. The vocabulary can refresh from the project-root JSON file when hosted; the embedded fallback supports offline vocabulary browsing.
 
 ## Previous updates
 - **2.5:** richer optional profile, learning / arcade separation, updated word-profile cards, improved analytics and responsive styling.

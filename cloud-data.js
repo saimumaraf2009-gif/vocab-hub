@@ -213,13 +213,13 @@
       if (activeUserId !== id) return;
       cleanLegacyKeys();
       applyData(merged, nextRevision, new Date().toISOString());
-      say('এই ডিভাইসের আগের progress তোমার account-এ যোগ হয়েছে।');
+      say('Your earlier progress from this device has been added to your account.');
     } catch (error) {
       if (activeUserId !== id) return;
       // Never block the learner: use the cloud data now and keep the old copy to retry on the next visit.
       if (row) applyData(base, row.revision, row.updated_at);
       else applyData({}, 0, null);
-      say('পুরোনো data এখন import করা যায়নি; পরের বার আবার চেষ্টা হবে।');
+      say('Your earlier data could not be imported right now; we will try again next time.');
     }
   }
 
@@ -274,7 +274,7 @@
           }
           if (nextRevision != null && activeUserId === userId) {
             applyData(merged, nextRevision, new Date().toISOString());
-            say('একাধিক ডিভাইসের পরিবর্তন account-এ মিলিয়ে sync করা হয়েছে।');
+            say('Changes from multiple devices have been merged into your account.');
           } else {
             const newest = await fetchRow(userId);
             if (newest && activeUserId === userId) applyData(newest.data || {}, newest.revision, newest.updated_at);
@@ -288,7 +288,7 @@
         dirty = true;
         lastError = message;
         timer = setTimeout(flush, 5000);
-        say('Cloud sync হয়নি—ইন্টারনেট ফিরলে আবার চেষ্টা হবে।');
+        say('Cloud sync failed — we will retry when you are back online.');
       }
     } finally {
       inFlight = false;
@@ -304,7 +304,7 @@
       const row = await fetchRow(activeUserId);
       if (row && Number(row.revision) !== revision) {
         applyData(row.data || {}, row.revision, row.updated_at);
-        say('তোমার account-এর সর্বশেষ data sync হয়েছে।');
+        say('Your latest account data has been synced.');
       }
     } catch (e) { /* transient polling failures are retried on the next interval */ }
   }
@@ -360,13 +360,13 @@
 
   function gateMarkup() {
     if (state === 'loading' || state === 'applying' || state === 'saving' || state === 'checking') {
-      return '<section class="card vh-cloud-gate-card"><span class="eyebrow">SECURE ACCOUNT SYNC</span><h2>' + (state === 'saving' ? 'Syncing your previous data…' : 'Connecting your learning profile…') + '</h2><p class="sub">তোমার account-এর cloud profile, XP ও learning history লোড করা হচ্ছে।</p><div class="vh-cloud-spinner" role="status" aria-label="Loading"></div></section>';
+      return '<section class="card vh-cloud-gate-card"><span class="eyebrow">SECURE ACCOUNT SYNC</span><h2>' + (state === 'saving' ? 'Syncing your previous data…' : 'Connecting your learning profile…') + '</h2><p class="sub">Loading your cloud profile, XP and learning history.</p><div class="vh-cloud-spinner" role="status" aria-label="Loading"></div></section>';
     }
     if (state === 'error') {
-      return '<section class="card vh-cloud-gate-card"><span class="eyebrow">ACCOUNT SYNC NEEDS SETUP</span><h2>Cloud profile লোড করা যায়নি</h2><p class="sub">' + escape(lastError || 'Supabase setup incomplete.') + '</p><p class="sub">প্রজেক্টের <code>supabase-account-sync.sql</code> ফাইলটি Supabase SQL Editor-এ চালানো হয়েছে কি না যাচাই করো।</p><button class="btn pri" type="button" onclick="VocabCloud.retry()">Retry connection</button></section>';
+      return '<section class="card vh-cloud-gate-card"><span class="eyebrow">ACCOUNT SYNC NEEDS SETUP</span><h2>Could not load your cloud profile</h2><p class="sub">' + escape(lastError || 'Supabase setup incomplete.') + '</p><p class="sub">Check that the project\'s <code>supabase-account-sync.sql</code> file has been run in the Supabase SQL Editor.</p><button class="btn pri" type="button" onclick="VocabCloud.retry()">Retry connection</button></section>';
     }
     if (state === 'guest') {
-      return '<section class="card vh-cloud-gate-card"><span class="eyebrow">GUEST MODE</span><h2>Explore VocabHub freely</h2><p class="sub">সব learning section account ছাড়াই ব্যবহার করা যাবে। Profile ও cross-device sync চাইলে Create profile থেকে account তৈরি করো।</p></section>';
+      return '<section class="card vh-cloud-gate-card"><span class="eyebrow">GUEST MODE</span><h2>Explore VocabHub freely</h2><p class="sub">Every learning section works without an account. Create an account to get a profile and cross-device sync.</p></section>';
     }
     return '';
   }

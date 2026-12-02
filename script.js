@@ -1531,8 +1531,24 @@ const prcStrip=t=>{const k=t.startsWith('bcs_')?'bcs':(PRC_TYPE[t]?t:'def'),[c,h
 (()=>{
  const main=document.getElementById('main');if(!main)return;
  const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
- const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('in-view',e.isIntersecting)),{rootMargin:'60px'}):null;
- const scan=()=>{document.querySelectorAll('.arc-card:not([data-io]),.prc-type-card:not([data-io]),.hero:not([data-io]),.promo-tile.has-art:not([data-io]),.revision-queue:not([data-io]),.mist-tile:not([data-io]),.mist-rate:not([data-io])').forEach(c=>{c.dataset.io='1';io?io.observe(c):c.classList.add('in-view')});hmScan();mstScan();snapScan()};
+ const animatedSelector='.arc-card,.prc-type-card,.hero,.promo-tile.has-art,.revision-queue,.mist-tile,.mist-rate';
+ const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('in-view',e.isIntersecting)),{root:null,rootMargin:'60px',threshold:0}):null;
+ // Keep the CSS animation pause/resume class in sync with the actual viewport.
+ // This geometry fallback also covers desktop layout changes (e.g. sidebar → top nav)
+ // and browsers where IntersectionObserver callbacks are delayed during first paint.
+ const syncVisibleAnimationState=()=>{
+  const vw=window.innerWidth||document.documentElement.clientWidth,vh=window.innerHeight||document.documentElement.clientHeight;
+  document.querySelectorAll(animatedSelector).forEach(c=>{
+   const r=c.getBoundingClientRect();
+   const visible=r.bottom>-60&&r.top<vh+60&&r.right>0&&r.left<vw;
+   c.classList.toggle('in-view',visible);
+  });
+ };
+ let animationSyncFrame=0;
+ const queueAnimationSync=()=>{if(animationSyncFrame)return;animationSyncFrame=requestAnimationFrame(()=>{animationSyncFrame=0;syncVisibleAnimationState()})};
+ const scan=()=>{document.querySelectorAll(animatedSelector).forEach(c=>{if(c.dataset.io)return;c.dataset.io='1';if(io)io.observe(c);else c.classList.add('in-view')});hmScan();mstScan();snapScan();queueAnimationSync()};
+ window.addEventListener('scroll',queueAnimationSync,{passive:true});
+ window.addEventListener('resize',queueAnimationSync,{passive:true});
  const snapScan=()=>{if(reduce)return;main.querySelectorAll('.snap-anim:not([data-sc])').forEach(sec=>{sec.dataset.sc='1';sec.querySelectorAll('.profile-stats .stat>b,.profile-overview-animated .profile-overview-card>b').forEach((b,i)=>{const t=b.textContent.trim(),m=/^(\D*)([\d,]+)(.*)$/.exec(t);if(!m)return;const pre=m[1],n=Number(m[2].replace(/,/g,'')),suf=m[3];if(!Number.isFinite(n)||n<1)return;const t0=performance.now()+300+i*75,d=850;b.textContent=pre+'0'+suf;const f=now=>{if(!b.isConnected)return;const k=Math.max(0,Math.min(1,(now-t0)/d));b.textContent=pre+Math.round(n*(1-Math.pow(1-k,3))).toLocaleString()+suf;if(k<1)requestAnimationFrame(f);else b.textContent=t};requestAnimationFrame(f)})})};
  const mstScan=()=>{if(reduce)return;main.querySelectorAll('.mist-tile:not([data-ct])').forEach(el=>{el.dataset.ct='1';if(typeof hmCount==='function')hmCount(el)})};
  /* Homepage: one-time staggered reveal (opacity/transform only); skipped for reduced motion or no IntersectionObserver */
@@ -1759,31 +1775,3 @@ syncRemoteVocabulary({silent:true});
 /* v3.04 · keep the answer panel in view: bring fresh feedback on screen on narrow layouts (desktop shows it beside the question). */
 (function(){const m=document.getElementById('main');if(!m||!window.MutationObserver)return;
  new MutationObserver(l=>{for(const r of l)for(const n of r.addedNodes){if(n.nodeType===1&&n.classList&&n.classList.contains('fb')){const b=n.getBoundingClientRect();if(b.bottom>innerHeight||b.top<0)n.scrollIntoView({block:'nearest',behavior:'smooth'})}}}).observe(m,{childList:true,subtree:true})})();
-
-
-/* v3.06.2 · global animation recovery: every section, not only Practice Studio.
-   Re-scan nested/asynchronously rendered sections and release one-time reveal
-   classes. CSS below keeps loops moving when an observer fails to report a card. */
-(function(){
-  var media = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
-  if (media && media.matches) return; // keep the learner's accessibility preference
-  var root = document.getElementById('main') || document.body;
-  if (!root) return;
-  var viewTargets = '.arc-card,.prc-type-card,.hero,.promo-tile.has-art,.revision-queue,.mist-tile,.mist-rate';
-  var revealTargets = '.hm-rv,.level-card,.goal-card,.word-spotlight,.home-leaderboard,.snap-stats .stat';
-  function restore(){
-    root.querySelectorAll(viewTargets).forEach(function(el){ el.classList.add('in-view'); });
-    root.querySelectorAll(revealTargets).forEach(function(el){ el.classList.add('hm-in'); });
-  }
-  restore();
-  var queued = false;
-  var observer = new MutationObserver(function(){
-    if (queued) return;
-    queued = true;
-    requestAnimationFrame(function(){ queued = false; restore(); });
-  });
-  observer.observe(root, {childList:true, subtree:true});
-  window.addEventListener('hashchange', function(){ requestAnimationFrame(restore); }, {passive:true});
-  window.addEventListener('resize', function(){ requestAnimationFrame(restore); }, {passive:true});
-  if (media && media.addEventListener) media.addEventListener('change', function(e){ if (!e.matches) restore(); });
-})();

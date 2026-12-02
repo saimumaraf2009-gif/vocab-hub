@@ -5486,47 +5486,12 @@ h1.exam-title .exam-q{font-size:16px;font-weight:800;letter-spacing:0;padding:5p
 @media(min-width:801px) and (prefers-reduced-motion:reduce){#nav .nav-dd-panel,#nav .nav-dd-chev{transition:none}}
 
 
-/* v3.06.2 · global animation recovery
-   All original animations from v3.05 remain in place. This prevents any page
-   from looking static when IntersectionObserver visibility updates are missed.
-   Reduced-motion users keep the original reduced-motion behavior. */
-@media (prefers-reduced-motion: no-preference) {
-  .arc-card:not(.in-view) *,
-  .arc-card:not(.in-view) *::before,
-  .arc-card:not(.in-view) *::after,
-  .prc-type-card:not(.in-view) .prc-strip *,
-  .prc-type-card:not(.in-view) .prc-strip::after,
-  .hero:not(.in-view) *,
-  .hero:not(.in-view) *::before,
-  .hero:not(.in-view) *::after,
-  .promo-tile.has-art:not(.in-view) .arc-art *,
-  .promo-tile.has-art:not(.in-view) .arc-art *::before,
-  .promo-tile.has-art:not(.in-view) .arc-art *::after,
-  .level-card:not(.hm-in) *,
-  .goal-card:not(.hm-in) *,
-  .word-spotlight:not(.hm-in) *,
-  .home-leaderboard:not(.hm-in) *,
-  .revision-queue:not(.in-view) .arc-art *,
-  .revision-queue:not(.in-view) .arc-art *::before,
-  .revision-queue:not(.in-view) .arc-art *::after,
-  .hero:not(.in-view) .hero-sweep,
-  .stats-grid > .stat.hm-rv:not(.hm-in) *,
-  .level-card.hm-rv:not(.hm-in) *::after,
-  .goal-card.hm-rv:not(.hm-in) *::after,
-  .hero:not(.in-view) h1 em,
-  .goal-card:not(.hm-in) .goal-ring::after,
-  .mist-tile:not(.in-view) *,
-  .mist-tile:not(.in-view) *::before,
-  .mist-tile:not(.in-view) *::after,
-  .mist-rate:not(.in-view) *,
-  .mist-rate:not(.in-view) .mr-ring::after,
-  .mist-rate:not(.in-view) .mr-bar i::after,
-  .snap-stats .stat:not(.hm-in) .stat-icon,
-  .snap-stats .stat:not(.hm-in) .sn-ic * {
-    animation-play-state: running !important;
-  }
-  .hm-rv:not(.hm-in) {
-    opacity: 1 !important;
-    animation: hmIn .55s cubic-bezier(.2,.8,.2,1) both !important;
-  }
+/* ===== v3.06.1 · restore visible animated card artwork after desktop top-nav layout =====
+   The JS viewport sync adds .in-view to visible cards. Keep their artwork loops
+   explicitly running; off-screen cards remain paused and reduced-motion stays respected. */
+@media(prefers-reduced-motion:no-preference){
+ .arc-card.in-view .arc-art,.arc-card.in-view .arc-art *,
+ .arc-card.in-view .arc-art *:before,.arc-card.in-view .arc-art *:after,
+ .promo-tile.has-art.in-view .arc-art,.promo-tile.has-art.in-view .arc-art *,
+ .promo-tile.has-art.in-view .arc-art *:before,.promo-tile.has-art.in-view .arc-art *:after{animation-play-state:running!important}
 }

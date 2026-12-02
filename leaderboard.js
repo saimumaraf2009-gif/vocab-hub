@@ -160,7 +160,7 @@
     } finally {
       LB.loading = false;
       LB.at = Date.now();
-      if (location.hash === '#leaderboard' && typeof render === 'function') render();
+      if (/^#(leaderboard|practice|arcade)$/.test(location.hash) && typeof render === 'function') render();
     }
   }
 
@@ -223,6 +223,82 @@
     };
     return '<section class="lbx-podium" aria-label="Top three learners">' + slot(1, 'p2') + slot(0, 'p1') + slot(2, 'p3') + '</section>';
   }
+
+
+  /* ---- Compact standing strip for Practice / Arcade / results (v3.04) ---- */
+  const mcss = document.createElement('style');
+  mcss.textContent = `
+  .lbm{--gold:#ffc857;position:relative;overflow:hidden;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:20px;margin:0 0 18px;padding:16px 20px;border-radius:20px;text-decoration:none;color:var(--tx);
+   background:radial-gradient(120% 160% at 0% 0%,rgba(255,200,87,.15),transparent 55%),linear-gradient(135deg,var(--card),var(--bg2));border:1px solid rgba(255,200,87,.28);box-shadow:0 14px 36px rgba(0,0,0,.22);transition:transform .3s,border-color .3s;animation:lbmIn .6s cubic-bezier(.2,.8,.2,1) both}
+  .lbm:hover{transform:translateY(-3px);border-color:var(--gold)}
+  .lbm:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.07) 50%,transparent 58%);transform:translateX(-120%);animation:lbmSheen 6s ease-in-out 1s infinite;pointer-events:none}
+  .lbm-rank{width:70px;height:70px;border-radius:20px;display:grid;place-items:center;text-align:center;color:#2a1700;background:linear-gradient(145deg,#ffe29a,#ffb43a 55%,#e8841a);box-shadow:0 8px 22px rgba(255,160,40,.35)}
+  .lbm-rank small{display:block;font-size:10px;font-weight:900;letter-spacing:.14em;opacity:.7}
+  .lbm-rank b{display:block;font-size:26px;line-height:1;letter-spacing:-.03em}
+  .lbm-main{min-width:0;display:flex;flex-direction:column;gap:5px}
+  .lbm-eye{font-size:11px;font-weight:900;letter-spacing:.14em;color:var(--gold)}
+  .lbm-line{font-size:18px;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lbm-line em{font-style:normal;color:var(--gold)}
+  .lbm-bar{height:8px;border-radius:99px;background:rgba(127,127,127,.2);overflow:hidden;max-width:420px}
+  .lbm-bar i{display:block;height:100%;width:var(--w);border-radius:inherit;background:linear-gradient(90deg,var(--ac),var(--gold));transform-origin:left;animation:lbmGrow 1.2s cubic-bezier(.2,.8,.2,1) .3s both}
+  .lbm-sub{font-size:13px;color:var(--tx2)}
+  .lbm-top{display:flex;gap:8px}
+  .lbm-t{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:54px;padding:8px 8px;border-radius:14px;background:rgba(127,127,127,.1);border:1px solid var(--bd)}
+  .lbm-t em{font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:900;color:#fff;background:linear-gradient(145deg,#3a3a44,#1d1d24)}
+  .lbm-t.t1{border-color:rgba(255,200,87,.5)}.lbm-t.t1 em{background:linear-gradient(145deg,#ffc857,#ff9d2e);color:#2a1700}
+  .lbm-t b{font-size:12px;font-variant-numeric:tabular-nums}
+  .lbm-go{font-size:13px;font-weight:800;color:var(--gold);white-space:nowrap}
+  .lbm-sk{height:70px;border-radius:14px;background:linear-gradient(90deg,rgba(127,127,127,.1),rgba(127,127,127,.2),rgba(127,127,127,.1));background-size:200% 100%;animation:lbmSk 1.2s linear infinite}
+  .lbm.compact{margin:14px 0}
+  :root[data-t=paper] .lbm{--gold:#b87400}
+  @keyframes lbmIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  @keyframes lbmGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  @keyframes lbmSheen{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+  @keyframes lbmSk{to{background-position:-200% 0}}
+  @media(max-width:900px){.lbm{grid-template-columns:auto minmax(0,1fr);gap:12px;padding:12px 14px}.lbm-top,.lbm-go{display:none}.lbm-rank{width:54px;height:54px;border-radius:16px}.lbm-rank b{font-size:20px}.lbm-line{font-size:15px}.lbm-sub{font-size:12px}}
+  @media(prefers-reduced-motion:reduce){.lbm,.lbm *,.lbm:before{animation:none!important}}`;
+  document.head.appendChild(mcss);
+
+  window.lbMini = function (compact) {
+    const A = auth();
+    const client = A && A.getClient && A.getClient();
+    const user = A && A.getUser && A.getUser();
+    const cls = 'lbm' + (compact ? ' compact' : '');
+    if (!A) return '<div class="' + cls + '" aria-hidden="true"><div class="lbm-sk" style="grid-column:1/-1"></div></div>';
+    if (!client) return '';
+    if (!LB.loading && Date.now() - LB.at > 60000) loadBoard();
+    if (LB.error) return '';
+    if (!LB.at) return '<div class="' + cls + '" aria-hidden="true"><div class="lbm-sk" style="grid-column:1/-1"></div></div>';
+    const rows = LB.rows;
+    const idx = user ? rows.findIndex(r => r.id === user.id) : -1;
+    const meRow = user && LB.meFor === user.id ? (idx >= 0 ? rows[idx] : LB.me) : null;
+    const xp = meRow ? Math.max(Number(meRow.xp) || 0, 0) : 0;
+    const L = lvl(xp);
+    const top = rows.slice(0, 3).map((r, i) => '<span class="lbm-t t' + (i + 1) + '" title="' + esc(r.display_name || 'Learner') + '"><em>' + initials(r.display_name) + '</em><b>' + fmt(r.xp) + '</b></span>').join('');
+    let rank, line, sub, pct;
+    if (!user) {
+      rank = '<small>RANK</small><b>—</b>';
+      line = 'Join the leaderboard';
+      sub = 'Sign in to earn XP and claim your place.';
+      pct = 0;
+    } else if (idx >= 0) {
+      rank = '<small>RANK</small><b>#' + (idx + 1) + '</b>';
+      line = 'You are <em>#' + (idx + 1) + '</em> · ' + fmt(xp) + ' XP';
+      if (idx > 0) {
+        const ah = rows[idx - 1], gap = Math.max(1, (ah.xp || 0) - xp + 1);
+        sub = '⬆ ' + fmt(gap) + ' XP to pass ' + esc(ah.display_name || 'Learner');
+        pct = Math.min(100, Math.round(xp / Math.max(1, ah.xp) * 100));
+      } else { sub = '👑 You are leading the board'; pct = 100; }
+    } else {
+      rank = '<small>RANK</small><b>—</b>';
+      line = fmt(xp) + ' XP earned';
+      sub = 'Keep practising to enter the top 100 · ' + esc(L.name);
+      pct = L.pct || 0;
+    }
+    return '<a class="' + cls + '" href="#leaderboard" aria-label="Open leaderboard"><div class="lbm-rank"><div>' + rank + '</div></div>' +
+      '<div class="lbm-main"><span class="lbm-eye">LEADERBOARD</span><b class="lbm-line">' + line + '</b><div class="lbm-bar"><i style="--w:' + pct + '%"></i></div><span class="lbm-sub">' + sub + '</span></div>' +
+      '<div class="lbm-top" aria-hidden="true">' + top + '</div><span class="lbm-go">View ↗</span></a>';
+  };
 
   V.leaderboard = function () {
     const A = auth();

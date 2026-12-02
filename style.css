@@ -5310,3 +5310,27 @@ html.nav-collapsed #nav .sidebar-footer{align-items:center}
  .ph-chip{padding:6px 9px}.ph-chip b{font-size:13px}
  .ph-foot{flex-direction:column;align-items:flex-start;gap:6px;padding-top:10px}.ph-foot p{font-size:12px}.ph-cta{font-size:12px}
 }
+
+/* ==========================================================================
+   Update 3.04 — Practice / game question screen: question and answer side by side on laptops
+   The feedback / word-profile panel sits next to the question, so nothing needs scrolling.
+   ========================================================================== */
+.q-split{display:block}
+.q-side:empty{display:none}
+@media (min-width:1101px){
+  .q-split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:26px;align-items:start}
+  .q-split .q-main{min-width:0}
+  .q-split .q-side{position:sticky;top:14px;min-width:0;align-self:start;max-height:calc((100vh - 40px) / .75);overflow:auto;border-radius:18px}
+  /* placeholder before the learner answers */
+  .q-split .q-side:not(:has(.fb)){min-height:200px;display:flex;align-items:center;justify-content:center;text-align:center;padding:22px;border:1.5px dashed var(--bd);color:var(--tx2);font-size:14px;line-height:1.6;background:rgba(127,127,127,.04)}
+  .q-split .q-side:not(:has(.fb)):before{content:"Choose an answer — the result and word profile appear right here.";max-width:30ch}
+  .q-split .q-side:has(.fb){animation:qSideIn .45s cubic-bezier(.2,.8,.2,1) both}
+  .q-split .q-side .next-bar{position:sticky;bottom:0;padding:10px 0 2px;background:linear-gradient(180deg,transparent,var(--card) 40%)}
+  .q-split .q-side .next-btn{width:100%;margin-top:0}
+  /* tighter heading + progress so the whole question fits one screen */
+  .v-play h1,#main>h1{font-size:24px;margin-bottom:2px}
+}
+@keyframes qSideIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+/* narrow screens: stacked, but the answer panel gets room above the sticky nav */
+@media (max-width:1100px){.q-split .q-side{scroll-margin-bottom:90px}}
+@media(prefers-reduced-motion:reduce){.q-split .q-side{animation:none!important}}

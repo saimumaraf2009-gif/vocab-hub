@@ -4893,3 +4893,186 @@ html.nav-collapsed #nav .sidebar-footer{align-items:center}
 .vh-cloud-spinner{width:26px;height:26px;border:3px solid var(--line);border-top-color:var(--ac2,#e34d4d);border-radius:50%;animation:vh-cloud-spin .8s linear infinite;margin-top:18px}
 @keyframes vh-cloud-spin{to{transform:rotate(360deg)}}
 @media(max-width:600px){.vh-cloud-gate{width:calc(100% - 22px);margin-top:24px}.vh-cloud-migration-actions{display:grid}.vh-cloud-migration-actions .btn{width:100%}}
+
+/* v3.02 — compact, single-card learner profile */
+.v-profile .profile-page-heading{margin:0 0 9px;padding:0;min-height:0}
+.v-profile .profile-page-heading .eyebrow{font-size:8px;letter-spacing:.12em}
+.v-profile .profile-page-heading h1{margin:2px 0;font-size:clamp(22px,2.8vw,29px)}
+.v-profile .vh-auth-card{margin:0 0 10px;padding:12px 15px!important;border-radius:14px}
+.v-profile .vh-auth-card.is-connected .vh-auth-head{display:none}
+.v-profile .vh-auth-card.is-connected .vh-auth-connected-row{padding:8px 10px;border-radius:10px;gap:9px}
+.v-profile .vh-auth-card.is-connected .vh-auth-avatar{width:30px;height:30px;border-radius:9px;font-size:12px}
+.v-profile .vh-auth-card.is-connected .vh-auth-connected-copy b{font-size:11px}
+.v-profile .vh-auth-card.is-connected .vh-auth-connected-copy span{font-size:9px}
+.v-profile .vh-auth-card.is-connected .vh-auth-status{font-size:7px;padding:5px 7px}
+.v-profile .vh-auth-card.is-connected .vh-auth-footnote{display:none}
+.v-profile .vh-auth-card.is-connected .vh-auth-actions{margin:5px 0 0}
+.v-profile .vh-auth-card.is-connected .vh-auth-actions .btn{min-height:27px;padding:4px 9px;font-size:9px}
+.v-profile .profile-hero-v266{margin:0 0 10px;padding:15px 18px;border-radius:16px;box-shadow:0 8px 22px rgba(0,0,0,.06)}
+.v-profile .profile-hero-v266 .profile-hero-main{grid-template-columns:68px minmax(0,1fr);gap:12px}
+.v-profile .profile-avatar-stack,.v-profile .profile-hero-v266 .profile-hero-avatar{width:68px;height:68px}
+.v-profile .profile-hero-v266 .profile-hero-avatar{border-radius:17px;border-width:2px}
+.v-profile .profile-hero-copy h1{font-size:23px;line-height:1.12;margin:2px 0 3px}
+.v-profile .profile-hero-copy>p{font-size:10px;line-height:1.4}
+.v-profile .profile-hero-bio{margin:5px 0 0;padding-left:8px;font-size:9px;line-height:1.4}
+.v-profile .profile-hero-tags{gap:5px;margin-top:7px}
+.v-profile .profile-hero-tags span{padding:4px 7px;font-size:8px}
+.v-profile .profile-photo-actions{gap:5px;margin-top:8px}
+.v-profile .profile-photo-actions .btn{min-height:27px;padding:4px 8px;border-radius:8px;font-size:8px}
+.v-profile .profile-photo-actions .profile-upload{margin:0}
+.v-profile .profile-hero-footer{grid-template-columns:auto minmax(50px,1fr) auto;gap:10px;margin-top:10px;padding-top:9px}
+.v-profile .profile-hero-footer>div:first-child>small{font-size:7px}
+.v-profile .profile-hero-footer>div:first-child>b{font-size:12px}
+.v-profile .profile-hero-footer>div:first-child>b>span{font-size:8px}
+.v-profile .profile-hero-footer .profile-level-track{height:6px}
+.v-profile .profile-level-percent{font-size:8px}
+.v-profile .profile-overview-grid.profile-overview-v266{gap:7px;margin:9px 0 11px}
+.v-profile .profile-overview-grid.profile-overview-v266 .profile-overview-card{min-height:0;padding:10px 12px;gap:3px;border-radius:12px;box-shadow:none}
+.v-profile .profile-overview-card>span{font-size:14px;margin:0}
+.v-profile .profile-overview-card>b{font-size:19px;line-height:1.05}
+.v-profile .profile-overview-card>strong{font-size:9px;line-height:1.2}
+.v-profile .profile-insights-grid{gap:9px;margin:9px 0}
+.v-profile .profile-insights-grid.profile-insights-lower{margin:9px 0}
+.v-profile .profile-panel{padding:14px!important;border-radius:13px}
+.v-profile .profile-panel-head{gap:8px;margin-bottom:9px}
+.v-profile .profile-panel-head h2{font-size:14px;margin:2px 0}
+.v-profile .profile-panel-head .eyebrow{font-size:7px}
+.v-profile .profile-panel-head .sub{font-size:9px;margin:0}
+.v-profile .profile-panel-mark{width:28px;height:28px;font-size:14px}
+.v-profile .profile-week-summary{margin:0 0 8px}
+.v-profile .profile-week-summary>b{font-size:20px}
+.v-profile .profile-week-summary>b small,.v-profile .profile-week-summary>span{font-size:9px}
+.v-profile .profile-week-bars{min-height:55px;gap:6px}
+.v-profile .profile-week-day{gap:3px}
+.v-profile .profile-week-day>b{font-size:9px}
+.v-profile .profile-week-bar{height:34px}
+.v-profile .profile-week-day>small{font-size:8px}
+.v-profile .profile-week-foot{margin-top:8px;padding-top:7px}
+.v-profile .profile-week-foot>span,.v-profile .profile-week-foot>a{font-size:8px}
+.v-profile .profile-goal-main{gap:11px;margin:2px 0 9px}
+.v-profile .profile-goal-ring{width:62px;height:62px}
+.v-profile .profile-goal-ring:before{inset:5px}
+.v-profile .profile-goal-ring>b{font-size:15px}
+.v-profile .profile-goal-main>div:last-child>strong{font-size:19px}
+.v-profile .profile-goal-main>div:last-child>strong small{font-size:11px}
+.v-profile .profile-goal-main>div:last-child>span{font-size:9px;margin-top:2px}
+.v-profile .profile-goal-main>div:last-child>p{font-size:8px;margin-top:4px}
+.v-profile .profile-goal-track{height:5px}
+.v-profile .profile-goal-panel>.text-link{margin-top:7px;font-size:8px}
+.v-profile .profile-focus-item{gap:8px;padding:7px 0}
+.v-profile .profile-focus-icon{width:27px;height:27px;border-radius:8px;font-size:13px}
+.v-profile .profile-focus-item>div>small{font-size:7px}
+.v-profile .profile-focus-item>div>b{font-size:10px}
+.v-profile .profile-focus-item>div>span{font-size:8px}
+.v-profile .profile-earned-list{gap:7px}
+.v-profile .profile-earned-item{grid-template-columns:27px minmax(0,1fr) auto;gap:7px}
+.v-profile .profile-earned-item>span{width:27px;height:27px;border-radius:8px}
+.v-profile .profile-earned-item>div>b{font-size:9px}
+.v-profile .profile-earned-item>div>small{font-size:7px}
+.v-profile .profile-next-achievement{margin-top:9px;padding:9px;border-radius:10px}
+.v-profile .profile-empty-inline{min-height:65px;padding:8px;gap:3px}
+.v-profile .profile-empty-inline>span{font-size:18px}
+.v-profile .profile-empty-inline>b{font-size:9px}
+.v-profile .profile-empty-inline>small{font-size:8px}
+.v-profile .profile-recent-panel{margin:9px 0}
+.v-profile .profile-recent-row{grid-template-columns:28px minmax(0,1fr) auto;gap:8px;padding:7px 0}
+.v-profile .profile-recent-icon{width:28px;height:28px;border-radius:8px;font-size:13px}
+.v-profile .profile-recent-copy>b{font-size:9px}
+.v-profile .profile-recent-copy>small,.v-profile .profile-recent-score>small{font-size:7px}
+.v-profile .profile-recent-score>b{font-size:11px}
+.v-profile .profile-details-compact{margin:10px 0 16px;border:1px solid var(--bd);border-radius:13px;background:var(--card);overflow:visible}
+.v-profile .profile-details-compact>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;padding:10px 14px;cursor:pointer;list-style:none}
+.v-profile .profile-details-compact>summary::-webkit-details-marker{display:none}
+.v-profile .profile-details-compact>summary>span:first-child{display:grid;gap:3px;min-width:0}
+.v-profile .profile-details-compact>summary b{font-size:11px}
+.v-profile .profile-details-compact>summary small{font-size:8px;color:var(--tx2)}
+.v-profile .profile-details-toggle{width:25px;height:25px;display:grid;place-items:center;flex:none;border-radius:8px;background:var(--glow);color:var(--ac2);font-size:15px;transition:transform .2s ease}
+.v-profile .profile-details-compact[open] .profile-details-toggle{transform:rotate(45deg)}
+.v-profile .profile-editor.profile-editor-v266{margin:0;padding:13px!important;border:0;border-top:1px solid var(--bd);border-radius:0 0 13px 13px;box-shadow:none}
+.v-profile .profile-editor-v266 .profile-fields{gap:10px}
+.v-profile .profile-editor-v266 .profile-fields input,.v-profile .profile-editor-v266 .profile-fields select{min-height:39px;padding:8px 10px;border-radius:9px}
+.v-profile .profile-editor-v266 .profile-fields textarea{min-height:65px;padding:8px 10px;border-radius:9px}
+.v-profile .profile-editor-v266 .profile-fields label{gap:5px;font-size:10px}
+.v-profile .profile-storage-note{margin:9px 0 0;font-size:8px;line-height:1.45}
+@media(max-width:650px){
+ .v-profile .profile-hero-v266{padding:13px 12px}
+ .v-profile .profile-hero-v266 .profile-hero-main{grid-template-columns:58px minmax(0,1fr);gap:10px}
+ .v-profile .profile-avatar-stack,.v-profile .profile-hero-v266 .profile-hero-avatar{width:58px;height:58px}
+ .v-profile .profile-hero-copy h1{font-size:20px}
+ .v-profile .profile-photo-actions .btn{min-height:26px;padding:4px 7px}
+ .v-profile .profile-hero-footer{grid-template-columns:1fr auto;gap:7px 10px}
+ .v-profile .profile-hero-footer .profile-level-track{grid-column:1/-1;grid-row:2}
+ .v-profile .profile-level-percent{grid-column:2;grid-row:1}
+ .v-profile .profile-overview-grid.profile-overview-v266{gap:5px;margin:7px 0 8px}
+ .v-profile .profile-overview-grid.profile-overview-v266 .profile-overview-card{padding:8px 7px}
+ .v-profile .profile-overview-card>b{font-size:17px}
+ .v-profile .profile-overview-card>strong{font-size:8px}
+ .v-profile .profile-insights-grid,.v-profile .profile-insights-grid.profile-insights-lower{grid-template-columns:1fr;gap:7px;margin:7px 0}
+ .v-profile .profile-panel{padding:12px!important}
+ .v-profile .profile-week-bars{min-height:49px}
+ .v-profile .profile-week-bar{height:30px}
+ .v-profile .profile-details-compact>summary{min-height:49px;padding:9px 11px}
+ .v-profile .profile-editor-v266 .profile-fields{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.v-profile .profile-details-toggle{transition:none}}
+.v-profile .vh-auth-card.is-connected .vh-auth-connected-row{padding:0;border:0;background:transparent}
+.v-profile .vh-auth-card.is-connected .vh-auth-avatar,.v-profile .vh-auth-card.is-connected .vh-auth-connected-copy>b{display:none}
+.v-profile .vh-auth-card.is-connected .vh-auth-connected-copy{gap:0}
+
+/* ===== v3.04 · Profile: one card, inline editor, fewer repeated stats ===== */
+.pf2{position:relative;padding:24px 26px 18px!important;margin:14px 0 16px;border-radius:22px;border:1px solid color-mix(in srgb,var(--ac) 28%,var(--bd));background:linear-gradient(115deg,color-mix(in srgb,var(--ac) 12%,var(--card)),var(--card) 60%);box-shadow:0 14px 38px rgba(0,0,0,.14)}
+.pf2-top{display:flex;align-items:center;gap:20px}
+.pf2-avatar{position:relative;flex:0 0 auto;width:92px;height:92px;border-radius:50%;cursor:pointer;display:block}
+.pf2-avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid color-mix(in srgb,var(--ac) 60%,var(--bd));background:var(--el);display:block}
+.pf2-lv{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);padding:2px 9px;border-radius:999px;font-size:.62rem;font-weight:800;letter-spacing:.08em;color:#fff;background:var(--ac);white-space:nowrap}
+.pf2-cam{position:absolute;right:-2px;top:-2px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;background:var(--bg2);border:1px solid var(--bd);opacity:.95;transition:transform .2s}
+.pf2-avatar:hover .pf2-cam{transform:scale(1.12)}
+.pf2-id{flex:1 1 auto;min-width:0}
+.pf2-id h2{margin:0;font-size:1.5rem;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pf2-meta{margin:4px 0 0;color:var(--tx2);font-size:.88rem}
+.pf2-bio{margin:8px 0 0;padding:0 0 0 12px;border-left:3px solid var(--ac);color:var(--tx2);font-size:.86rem;font-style:italic;max-width:62ch}
+.pf2-bio[hidden]{display:none}
+.pf2-edit-btn{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.pf2-edit-btn i{font-style:normal}
+/* inline editor — sits directly under the header, inside the same card */
+.pf2-edit{display:none;margin-top:18px;padding:16px;border-radius:16px;background:rgba(127,127,127,.08);border:1px solid var(--bd)}
+.pf2-edit.is-open{display:block;animation:pf2In .25s ease both}
+@keyframes pf2In{from{opacity:0;transform:translateY(-6px)}}
+.pf2-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
+.pf2-fields label,.pf2-fields .pf-dd{display:flex;flex-direction:column;gap:6px;font-size:.74rem;font-weight:700;color:var(--tx2);min-width:0}
+.pf2-fields .pf-lab{font-size:.74rem;font-weight:700;color:var(--tx2)}
+.pf2-fields input,.pf2-fields textarea{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:12px;border:1px solid var(--bd);background:var(--bg2);color:var(--tx);font:inherit;font-size:.9rem;font-weight:500}
+.pf2-fields input:focus,.pf2-fields textarea:focus{outline:2px solid color-mix(in srgb,var(--ac) 55%,transparent);outline-offset:1px}
+.pf2-fields textarea{resize:vertical;min-height:64px}
+.pf2-bio-field{grid-column:1/-1}
+.pf2-edit-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;font-size:.74rem;color:var(--tx2)}
+.pf2-remove{padding:6px 12px;font-size:.74rem}
+/* level + compact stats */
+.pf2-level{margin-top:20px}
+.pf2-level-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.8rem;margin-bottom:7px}
+.pf2-level-top span{color:var(--tx2);font-weight:600}
+.pf2-level .profile-level-track{height:8px;border-radius:999px;background:rgba(127,127,127,.2);overflow:hidden}
+.pf2-level .profile-level-track i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--ac),var(--ac2))}
+.pf2-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.pf2-stats div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px;border-radius:14px;background:rgba(127,127,127,.08);border:1px solid var(--bd);text-align:center}
+.pf2-stats span{font-size:1rem}
+.pf2-stats b{font-size:1.25rem;line-height:1.1}
+.pf2-stats small{font-size:.66rem;color:var(--tx2);font-weight:700;letter-spacing:.04em}
+/* account footer line (replaces the second big account card once signed in) */
+.pf2-acct{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;padding-top:12px;border-top:1px solid var(--bd);font-size:.8rem}
+.pf2-acct-dot{width:8px;height:8px;border-radius:50%;background:var(--wa)}.pf2-acct-dot.ok{background:var(--ok)}
+.pf2-acct-mail{font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.pf2-acct small{color:var(--tx2);flex:1 1 auto}
+.pf2-signout{padding:6px 12px;font-size:.76rem}
+@media(max-width:700px){
+ .pf2{padding:18px 16px 14px!important}
+ .pf2-top{flex-wrap:wrap;gap:14px}
+ .pf2-avatar{width:76px;height:76px}
+ .pf2-id{flex:1 1 calc(100% - 100px)}
+ .pf2-id h2{font-size:1.25rem}
+ .pf2-edit-btn{width:100%;justify-content:center}
+ .pf2-fields{grid-template-columns:1fr}
+ .pf2-stats{grid-template-columns:repeat(2,1fr)}
+ .pf2-edit-foot{flex-direction:column;align-items:flex-start}
+}
+@media(prefers-reduced-motion:reduce){.pf2-edit.is-open{animation:none}}

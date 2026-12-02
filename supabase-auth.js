@@ -324,6 +324,7 @@
     resend,
     logout,
     isReady: () => ready,
+    isRecovery: () => recoveryMode,
     getUser: () => currentUser,
     getSession: () => currentSession,
     getClient: () => client

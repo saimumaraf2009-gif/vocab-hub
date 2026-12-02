@@ -5334,3 +5334,17 @@ html.nav-collapsed #nav .sidebar-footer{align-items:center}
 /* narrow screens: stacked, but the answer panel gets room above the sticky nav */
 @media (max-width:1100px){.q-split .q-side{scroll-margin-bottom:90px}}
 @media(prefers-reduced-motion:reduce){.q-split .q-side{animation:none!important}}
+
+/* ==========================================================================
+   Update 3.05 — Session result: snapshot merged into the hero card · Mistakes Exam headline
+   ========================================================================== */
+.res-chips{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}
+.res-chip{display:flex;flex-direction:column;gap:2px;min-width:92px;padding:10px 14px;border-radius:14px;background:rgba(127,127,127,.1);border:1px solid var(--bd);text-decoration:none;color:var(--tx)}
+.res-chip b{font-size:20px;line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.res-chip small{font-size:12px;font-weight:700;color:var(--tx2)}
+.res-chip.res-link{border-color:color-mix(in srgb,var(--ac) 40%,transparent)}.res-chip.res-link b{color:var(--ac2);font-size:16px}
+.res-chip.res-link:hover{border-color:var(--ac)}
+@media(max-width:600px){.res-chips{gap:7px}.res-chip{min-width:0;flex:1 1 calc(33% - 7px);padding:8px 10px}.res-chip b{font-size:16px}.res-chip small{font-size:11px}}
+.exam-eyebrow{display:inline-block;margin-bottom:4px;font-size:12px;font-weight:900;letter-spacing:.16em;color:var(--ac2)}
+h1.exam-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;font-size:34px!important;letter-spacing:-.04em;margin-bottom:4px}
+h1.exam-title .exam-q{font-size:16px;font-weight:800;letter-spacing:0;padding:5px 13px;border-radius:999px;color:var(--ac2);background:var(--glow);border:1px solid color-mix(in srgb,var(--ac) 35%,transparent)}

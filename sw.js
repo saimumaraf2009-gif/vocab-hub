@@ -1,21 +1,21 @@
-/* VocabHub service worker — v3.06.1-motion-sync
+/* VocabHub service worker — v3.06.2-all-animations
    - Precaches the app shell so the app opens instantly and works offline.
    - Pages: network-first (new versions arrive automatically), cache fallback offline.
    - Static files: stale-while-revalidate.
    - vocabulary.json: network-first with cache fallback (script.js also embeds an offline copy).
    - Google Fonts: runtime cached. */
-const VERSION = 'v3.06.1-motion-sync';
+const VERSION = 'v3.06.2-all-animations';
 const SHELL_CACHE = 'vocabhub-shell-' + VERSION;
 const RUNTIME_CACHE = 'vocabhub-runtime-' + VERSION;
 
 const SHELL = [
   './',
   'index.html',
-  'style.css?v=3.06.1-motion-sync',
+  'style.css?v=3.06.2',
   'supabase-config.js',
   'supabase-auth.js?v=3.05',
   'cloud-data.js?v=3.02',
-  'script.js?v=3.06.1-motion-sync',
+  'script.js?v=3.06.2',
   'public-profile.js?v=3.01',
   'leaderboard.js?v=3.03',
   'iba-data.js',

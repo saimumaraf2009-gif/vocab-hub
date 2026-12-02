@@ -1759,3 +1759,31 @@ syncRemoteVocabulary({silent:true});
 /* v3.04 · keep the answer panel in view: bring fresh feedback on screen on narrow layouts (desktop shows it beside the question). */
 (function(){const m=document.getElementById('main');if(!m||!window.MutationObserver)return;
  new MutationObserver(l=>{for(const r of l)for(const n of r.addedNodes){if(n.nodeType===1&&n.classList&&n.classList.contains('fb')){const b=n.getBoundingClientRect();if(b.bottom>innerHeight||b.top<0)n.scrollIntoView({block:'nearest',behavior:'smooth'})}}}).observe(m,{childList:true,subtree:true})})();
+
+
+/* v3.06.2 · global animation recovery: every section, not only Practice Studio.
+   Re-scan nested/asynchronously rendered sections and release one-time reveal
+   classes. CSS below keeps loops moving when an observer fails to report a card. */
+(function(){
+  var media = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  if (media && media.matches) return; // keep the learner's accessibility preference
+  var root = document.getElementById('main') || document.body;
+  if (!root) return;
+  var viewTargets = '.arc-card,.prc-type-card,.hero,.promo-tile.has-art,.revision-queue,.mist-tile,.mist-rate';
+  var revealTargets = '.hm-rv,.level-card,.goal-card,.word-spotlight,.home-leaderboard,.snap-stats .stat';
+  function restore(){
+    root.querySelectorAll(viewTargets).forEach(function(el){ el.classList.add('in-view'); });
+    root.querySelectorAll(revealTargets).forEach(function(el){ el.classList.add('hm-in'); });
+  }
+  restore();
+  var queued = false;
+  var observer = new MutationObserver(function(){
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(function(){ queued = false; restore(); });
+  });
+  observer.observe(root, {childList:true, subtree:true});
+  window.addEventListener('hashchange', function(){ requestAnimationFrame(restore); }, {passive:true});
+  window.addEventListener('resize', function(){ requestAnimationFrame(restore); }, {passive:true});
+  if (media && media.addEventListener) media.addEventListener('change', function(e){ if (!e.matches) restore(); });
+})();

@@ -5997,3 +5997,10 @@ h1.exam-title .exam-q{font-size:16px;font-weight:800;letter-spacing:0;padding:5p
 /* v3.18 home hero: nudge the copy away from the left edge (desktop) */
 @media(min-width:901px){.hero2{padding-left:clamp(20px,2.4vw,36px)!important}}
 @media(min-width:1101px){.hero2{padding-left:56px!important}}
+
+/* v3.19 Admission QB header: description stays on one line (desktop/tablet; wraps only on phones) */
+@media(min-width:801px){
+ .aqb-head{max-width:none}
+ .aqb-head p{max-width:none;white-space:nowrap}
+}
+@media(min-width:801px) and (max-width:1100px){.aqb-head p{font-size:12px}}

@@ -5960,16 +5960,40 @@ h1.exam-title .exam-q{font-size:16px;font-weight:800;letter-spacing:0;padding:5p
 @media(max-width:380px){.eft-copy .row .pbtn{letter-spacing:.07em}}
 @media(prefers-reduced-motion:reduce){.pbtn svg{animation:none!important}.pbtn{transition:none}}
 
-/* v3.17 desktop top-nav: bigger tab text (only >=1181px, where all tabs have room) */
+/* v3.18 desktop top-nav (>=1101px, where body is zoomed to .75): bigger tab text + brand name beside the logo.
+   Sizes step up with the viewport so tabs never collide with the profile/XP chips. */
+@media(min-width:1101px){
+ .topbar-brand>span{display:inline!important}
+ .topbar-brand{gap:8px;font-size:20px}
+ .topbar-brand img{width:34px;height:34px}
+ .topnav-link,.topnav-trigger{font-size:14px;font-weight:650;gap:6px;padding:0 8px;min-height:44px;letter-spacing:-.015em}
+ .topnav-dropdown--label .topnav-trigger{font-size:12px;letter-spacing:.06em;padding:0 8px}
+ .topnav-link .topnav-ic,.topnav-link .topnav-ic .ic{width:17px;height:17px}
+ .topnav-menu .topnav-link{font-size:14px;min-height:44px}
+ .topnav-main{gap:0}
+}
 @media(min-width:1181px){
- .topnav-link,.topnav-trigger{font-size:13.5px;font-weight:650;gap:8px;padding:0 13px;min-height:42px}
- .topnav-dropdown--label .topnav-trigger{font-size:12px;letter-spacing:.08em;padding:0 14px}
- .topnav-link .topnav-ic,.topnav-link .topnav-ic .ic{width:18px;height:18px}
- .topnav-menu .topnav-link{font-size:13px;min-height:42px}
+ .topnav-link,.topnav-trigger{font-size:15px;padding:0 10px}
+ .topnav-dropdown--label .topnav-trigger{font-size:12.5px;padding:0 10px}
+}
+@media(min-width:1280px){
+ .topbar-brand{gap:10px;font-size:23px}
+ .topbar-brand img{width:38px;height:38px}
+ .topnav-link,.topnav-trigger{font-size:16.5px;gap:8px;padding:0 13px;min-height:46px}
+ .topnav-dropdown--label .topnav-trigger{font-size:14px;padding:0 13px}
+ .topnav-link .topnav-ic,.topnav-link .topnav-ic .ic{width:20px;height:20px}
+ .topnav-menu .topnav-link{font-size:15px;min-height:46px}
  .topnav-main{gap:2px}
 }
-@media(min-width:1500px){
- .topnav-link,.topnav-trigger{font-size:14.5px;padding:0 16px}
- .topnav-dropdown--label .topnav-trigger{font-size:12.5px;padding:0 16px}
- .topnav-menu .topnav-link{font-size:13.5px}
+@media(min-width:1400px){
+ .topnav-link,.topnav-trigger{font-size:17.5px;padding:0 15px}
+ .topnav-dropdown--label .topnav-trigger{font-size:14.5px;padding:0 15px}
 }
+@media(min-width:1700px){
+ .topnav-link,.topnav-trigger{font-size:19px;padding:0 17px}
+ .topnav-dropdown--label .topnav-trigger{font-size:15.5px;padding:0 17px}
+}
+
+/* v3.18 home hero: nudge the copy away from the left edge (desktop) */
+@media(min-width:901px){.hero2{padding-left:clamp(20px,2.4vw,36px)!important}}
+@media(min-width:1101px){.hero2{padding-left:56px!important}}

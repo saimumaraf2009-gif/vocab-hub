@@ -6124,3 +6124,227 @@ body{font-family:var(--font)}
  font-weight:600;
  letter-spacing:0;
 }
+
+
+/* ===== v3.27 · Home hero polish + centered learning snapshot =====
+   Keep the four hero action colours identical on phone and laptop.
+   Soften the primary red fill so it feels lighter over the dark hero.
+   Remove the two lower snapshot panel shells and separate them with one
+   centered, gently curved red divider (vertical on desktop, horizontal on mobile). */
+.hero2 .h2-actions .h2-start{
+  color:#fff!important;
+  border:1px solid rgba(255,112,122,.52)!important;
+  background:linear-gradient(135deg,rgba(255,42,58,.70),rgba(195,16,31,.70))!important;
+  box-shadow:0 8px 22px rgba(255,31,45,.20)!important;
+}
+.hero2 .h2-actions .h2-start .h2-bic{
+  color:#fff!important;
+  background:rgba(255,255,255,.20)!important;
+}
+.hero2 .h2-actions .h2-lib{--bc:#60a5fa}
+.hero2 .h2-actions .h2-prac{--bc:#4fe0a0}
+.hero2 .h2-actions .h2-arc{--bc:#ffb84d}
+.hero2 .h2-actions .h2-sec{
+  color:#fff!important;
+  border:1px solid color-mix(in srgb,var(--bc) 45%,transparent)!important;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--bc) 22%,transparent),color-mix(in srgb,var(--bc) 6%,transparent))!important;
+  box-shadow:none!important;
+}
+.hero2 .h2-actions .h2-sec .h2-bic{
+  color:var(--bc)!important;
+  background:color-mix(in srgb,var(--bc) 20%,transparent)!important;
+}
+.hero2 .h2-actions .h2-sec .h2-bic .ic{
+  color:var(--bc)!important;
+  stroke:currentColor!important;
+}
+@media(hover:hover){
+ .hero2 .h2-actions .h2-lib:hover{border-color:#60a5fa!important;background:linear-gradient(135deg,rgba(96,165,250,.28),rgba(96,165,250,.09))!important;box-shadow:0 8px 20px rgba(96,165,250,.16)!important}
+ .hero2 .h2-actions .h2-prac:hover{border-color:#4fe0a0!important;background:linear-gradient(135deg,rgba(79,224,160,.28),rgba(79,224,160,.09))!important;box-shadow:0 8px 20px rgba(79,224,160,.16)!important}
+ .hero2 .h2-actions .h2-arc:hover{border-color:#ffb84d!important;background:linear-gradient(135deg,rgba(255,184,77,.28),rgba(255,184,77,.09))!important;box-shadow:0 8px 20px rgba(255,184,77,.16)!important}
+}
+
+/* Snapshot heading: center the kicker and main title as one unit. */
+.home-snap>.section-head{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  text-align:center;
+  margin-left:auto;
+  margin-right:auto;
+}
+.home-snap>.section-head>div{width:100%;text-align:center}
+.home-snap>.section-head .eyebrow{display:block;text-align:center}
+.home-snap>.section-head h2{margin:0;text-align:center}
+.home-snap>.section-head>.soft-pill{align-self:center}
+
+/* Two lower panels become open content; only one red separator sits between them. */
+.home-snap .dashboard-columns{
+  position:relative;
+  grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);
+  column-gap:clamp(34px,5vw,72px);
+  row-gap:22px;
+  align-items:stretch;
+}
+.home-snap .dashboard-columns>.card{
+  min-width:0;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+.home-snap .dashboard-columns:before{
+  content:"";
+  position:absolute;
+  z-index:2;
+  pointer-events:none;
+  left:50%;
+  top:16%;
+  bottom:16%;
+  width:16px;
+  transform:translateX(-50%);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='160' viewBox='0 0 16 160'%3E%3Cpath d='M8 2 C2 18 13 32 8 48 S3 78 8 94 S13 126 8 142 S4 154 8 158' fill='none' stroke='%23ef5967' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+  filter:drop-shadow(0 0 5px rgba(239,89,103,.24));
+}
+@media(max-width:800px){
+ .home-snap .dashboard-columns{
+  grid-template-columns:minmax(0,1fr)!important;
+  row-gap:34px;
+  column-gap:0;
+ }
+ .home-snap .dashboard-columns:before{
+  left:18%;
+  right:18%;
+  top:50%;
+  bottom:auto;
+  width:auto;
+  height:14px;
+  transform:translateY(-50%);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='14' viewBox='0 0 220 14'%3E%3Cpath d='M2 7 C30 1 48 13 76 7 S122 1 150 7 S190 13 218 7' fill='none' stroke='%23ef5967' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+ }
+ .home-snap .dashboard-columns>.card{padding:12px 8px!important}
+}
+
+
+/* ===== v3.28 · Learning snapshot dividers (desktop + mobile) =====
+   Replace decorative card shells with open metrics, using slim curved dividers.
+   The lower divider is a real grid item so it always sits in the actual column gap. */
+#main .home-snap .snap-stats{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) 12px minmax(0,1fr) 12px minmax(0,1fr) 12px minmax(0,1fr)!important;
+  gap:0!important;
+  align-items:stretch;
+  background:transparent!important;
+}
+#main .home-snap .snap-stats .snap-stat{
+  position:relative;
+  min-width:0;
+  overflow:visible!important;
+  background:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  transform:none!important;
+}
+#main .home-snap .snap-stats .snap-stat:before,
+#main .home-snap .snap-stats .snap-stat:after{
+  display:none!important;
+  content:none!important;
+}
+#main .home-snap .snap-stats .snap-stat:hover{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  transform:none!important;
+}
+#main .home-snap .snap-stats .snap-metric-divider{
+  display:block;
+  align-self:stretch;
+  min-width:12px;
+  min-height:100%;
+  pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='160' viewBox='0 0 12 160'%3E%3Cpath d='M6 3 C5 28 7 52 6 78 S5 130 6 157' fill='none' stroke='%23ef5967' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-position:center;
+  background-repeat:no-repeat;
+  background-size:100% 68%;
+  filter:drop-shadow(0 0 3px rgba(239,89,103,.20));
+}
+@media(min-width:801px){
+  #main .home-snap .snap-stats .snap-stat{padding:17px 14px 16px!important}
+}
+@media(max-width:800px){
+  #main .home-snap .snap-stats{
+    grid-template-columns:minmax(0,1fr) 9px minmax(0,1fr) 9px minmax(0,1fr) 9px minmax(0,1fr)!important;
+  }
+  #main .home-snap .snap-stats .snap-metric-divider{min-width:9px;background-size:100% 62%}
+  #main .home-snap .snap-stats .snap-stat{padding:10px 3px 9px!important}
+}
+
+/* Exact centre between the open Journey and Daily Target sections. */
+#main .home-snap .dashboard-columns{
+  display:grid!important;
+  position:relative;
+  grid-template-columns:minmax(0,1.3fr) 12px minmax(0,1fr)!important;
+  column-gap:clamp(10px,1.2vw,18px)!important;
+  row-gap:0!important;
+  align-items:stretch;
+}
+#main .home-snap .dashboard-columns>.level-card{grid-column:1;grid-row:1}
+#main .home-snap .dashboard-columns>.snapshot-divider{
+  display:block;
+  grid-column:2;
+  grid-row:1;
+  width:12px;
+  min-height:190px;
+  align-self:stretch;
+  justify-self:center;
+  pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='220' viewBox='0 0 12 220'%3E%3Cpath d='M6 3 C5 42 7 78 6 112 S5 180 6 217' fill='none' stroke='%23ef5967' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-position:center;
+  background-repeat:no-repeat;
+  background-size:100% 78%;
+  filter:drop-shadow(0 0 4px rgba(239,89,103,.22));
+}
+#main .home-snap .dashboard-columns>.goal-card{grid-column:3;grid-row:1}
+/* Disable the old approximate pseudo-divider; the real element above replaces it. */
+#main .home-snap .dashboard-columns:before{content:none!important;display:none!important}
+#main .home-snap .dashboard-columns>.card{
+  min-width:0;
+  background:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+@media(max-width:800px){
+  #main .home-snap .dashboard-columns{
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:auto 12px auto;
+    column-gap:0!important;
+    row-gap:14px!important;
+  }
+  #main .home-snap .dashboard-columns>.level-card{grid-column:1;grid-row:1}
+  #main .home-snap .dashboard-columns>.snapshot-divider{
+    grid-column:1;
+    grid-row:2;
+    width:min(54%,240px);
+    min-width:0;
+    min-height:0;
+    height:12px;
+    justify-self:center;
+    align-self:center;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='12' viewBox='0 0 220 12'%3E%3Cpath d='M3 6 C46 5 80 7 112 6 S176 5 217 6' fill='none' stroke='%23ef5967' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-size:100% 100%;
+  }
+  #main .home-snap .dashboard-columns>.goal-card{grid-column:1;grid-row:3}
+  #main .home-snap .dashboard-columns>.card{padding:12px 8px!important}
+}

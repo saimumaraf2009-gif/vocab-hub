@@ -821,7 +821,8 @@ V.dash=()=>{const s=st(),l=lvl(s.xp),g=Math.min(100,Math.round(s.todayC/D.goal*1
    <div class="h2-actions"><button class="h2-btn h2-pri h2-start" onclick="configureGame('mixed',0)"><i class="h2-bic" aria-hidden="true">${ico('spark')}</i>Start learning</button><button class="h2-btn h2-sec h2-lib" onclick="go('lib')"><i class="h2-bic" aria-hidden="true">${ico('lib')}</i>Explore library</button><button class="h2-btn h2-sec h2-prac" onclick="go('practice')"><i class="h2-bic" aria-hidden="true">${ico('practice')}</i>Practice studio</button><button class="h2-btn h2-sec h2-arc" onclick="go('arcade')"><i class="h2-bic" aria-hidden="true">${ico('arcade')}</i>Arcade</button></div></div>
    <div class="h2-side">${heroOrbit(s,l,g)}</div>
    </section>
- ${eftBanner()}${sscBanner()}${admissionBanner()}
+ <div class="eft-duo"><div class="eft-cell">${eftBanner()}</div><div class="eft-cell">${sscBanner()}</div></div>
+ ${admissionBanner()}
  <div class="home-snap">
  <div class="section-head"><div><span class="eyebrow">YOUR LEARNING SNAPSHOT</span><h2>Progress, at a glance</h2></div><span class="soft-pill">${W.length} words in your library</span></div>
  <div class="grid stats-grid snap-stats">${snapStat(s.streak,'Day streak','streak')}${snapStat(s.learned,'Words explored','explored')}${snapStat(s.cnt.mastered,'Mastered','mastered')}${snapStat(s.due,'Ready to revise','revise')}</div>

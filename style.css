@@ -5698,3 +5698,17 @@ h1.exam-title .exam-q{font-size:16px;font-weight:800;letter-spacing:0;padding:5p
  .mist-banner-v2{grid-template-columns:auto minmax(0,1fr)}
  .mist-banner-v2 .mb-cta{grid-column:1/-1;justify-content:center}
 }
+
+/* ===== v3.12 · HSC + SSC books side by side, no card shape ===== */
+.eft-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 34px;align-items:start;margin:0 0 26px}
+.eft-cell{container:eftd/inline-size;min-width:0}
+.eft-cell:empty{display:none}
+.eft-duo .eft-banner{display:block;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible}
+.eft-duo .eft-copy{margin-bottom:16px}
+.eft-duo .eft-copy p{max-width:none;margin-bottom:14px}
+.eft-duo .eft-copy .row{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.eft-duo .eft-units{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+@container eftd (max-width:520px){.eft-duo .eft-units{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container eftd (max-width:300px){.eft-duo .eft-units{grid-template-columns:1fr}}
+@media(max-width:900px){.eft-duo{grid-template-columns:1fr;gap:26px}}
+@media(max-width:800px){.eft-duo .eft-banner{padding:0}}

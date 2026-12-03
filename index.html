@@ -21,9 +21,61 @@
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3.07-sampan">
+<link rel="stylesheet" href="style.css?v=3.08-ambient">
 </head>
 <body>
+<!-- Shared Chattogram-inspired atmosphere. Decorative only; stays behind all app content. -->
+<div class="vh-ambient" aria-hidden="true">
+<svg class="vh-ambient__art" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" focusable="false">
+  <g class="vh-ambient__river">
+    <g class="vh-river-flow">
+      <path d="M-90 604 C80 552 156 590 254 642 S436 724 562 683 S746 591 882 626 S1112 719 1268 678 S1456 604 1540 630"/>
+      <path d="M-100 642 C70 590 162 629 258 678 S435 755 570 720 S754 626 890 663 S1118 755 1277 716 S1454 644 1545 666"/>
+      <path d="M-110 680 C66 631 162 667 264 714 S445 790 580 758 S762 665 900 700 S1122 792 1285 753 S1464 682 1550 704"/>
+      <path d="M-100 722 C72 675 176 708 278 753 S454 827 594 798 S778 706 914 740 S1134 829 1296 792 S1466 724 1545 745"/>
+      <path d="M-100 764 C75 721 182 750 291 792 S466 864 608 838 S792 748 930 781 S1144 867 1305 833 S1460 768 1548 786"/>
+    </g>
+    <path class="vh-river-accent" d="M-70 699 C108 650 184 682 286 731 S458 802 600 771 S781 679 919 714 S1141 803 1298 765 S1450 694 1530 715"/>
+    <path class="vh-river-bank" d="M-80 818 C138 770 236 810 356 844 S580 897 722 867 S946 784 1090 814 S1330 892 1510 834"/>
+  </g>
+
+  <!-- Minimal port-side roofline and gantry geometry, not a literal landmark rendering. -->
+  <g class="vh-port-scene">
+    <path d="M1002 774 H1390 M1022 774 V735 H1096 V774 M1034 735 L1058 716 L1084 735 M1110 774 V748 H1188 V774 M1122 748 V735 H1176 V748"/>
+    <path d="M1040 752 V765 M1058 752 V765 M1076 752 V765 M1128 758 V768 M1146 758 V768 M1164 758 V768"/>
+    <path d="M1210 774 V674 H1285 V774 M1210 674 L1247 650 L1285 674 M1247 650 V774 M1247 650 H1324 V675 H1285"/>
+    <path d="M1324 675 V704 M1314 704 H1334 M1210 692 H1285 M1198 774 V788 M1370 774 V788"/>
+    <path d="M989 790 H1410" class="vh-port-waterline"/>
+  </g>
+
+  <!-- Small Sampan silhouette, deliberately quieter than the Dashboard hero boat. -->
+  <g class="vh-sampan-scene" transform="translate(682 735)">
+    <g class="vh-sampan-drift">
+      <path class="vh-sampan-hull" d="M0 34 Q61 47 139 31 L126 43 Q63 55 15 43 Z"/>
+      <path d="M25 29 Q68 -4 112 28 M34 28 Q68 5 102 28 M43 27 V31 M95 27 V31"/>
+      <path d="M70 6 V-18 M70 -18 L91 7" class="vh-sampan-mast"/>
+      <circle cx="65" cy="13" r="3.1" class="vh-sampan-person"/>
+      <path d="M65 17 L63 28 M63 20 L53 26 M63 20 L73 25"/>
+      <path d="M17 49 Q47 54 77 50 M86 50 Q110 48 133 45" class="vh-sampan-ripple"/>
+      <path d="M7 58 Q68 65 144 54" class="vh-sampan-reflection"/>
+    </g>
+  </g>
+
+  <g class="vh-compass" transform="translate(1170 244)">
+    <circle r="31"/><circle r="22"/><path d="M0 -42 V-28 M0 28 V42 M-42 0 H-28 M28 0 H42"/>
+    <path d="M0 -15 L4 0 L0 15 L-4 0 Z" class="vh-compass-needle"/>
+    <path d="M0 -49 V-44" class="vh-compass-needle"/>
+  </g>
+
+  <g class="vh-ambient__particles">
+    <circle class="vh-particle vh-particle-a" cx="245" cy="390" r="1.8"/>
+    <circle class="vh-particle vh-particle-b" cx="510" cy="525" r="1.35"/>
+    <circle class="vh-particle vh-particle-c" cx="1024" cy="420" r="1.7"/>
+    <circle class="vh-particle vh-particle-d" cx="1325" cy="535" r="1.25"/>
+    <circle class="vh-particle vh-particle-e" cx="875" cy="315" r="1.1"/>
+  </g>
+</svg>
+</div>
 <div id="vh-splash" role="presentation">
 <div class="vs-words" aria-hidden="true"></div>
 <div class="vs-glow" aria-hidden="true"></div>

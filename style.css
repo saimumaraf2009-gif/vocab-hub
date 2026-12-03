@@ -5497,3 +5497,69 @@ h1.exam-title .exam-q{font-size:16px;font-weight:800;letter-spacing:0;padding:5p
  .cg-sampan{left:7%;bottom:9px;width:clamp(112px,17vw,160px);--cg-travel:clamp(90px,34vw,300px)}
 }
 @media(max-width:480px){.hero2{--cg-r:60px}.cg-sampan{left:6%;bottom:8px;width:116px;--cg-travel:clamp(90px,42vw,170px)}}
+
+/* ===== v3.08 · Shared ambient background — Chattogram identity, decorative only ===== */
+.vh-ambient{
+ position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;user-select:none;
+ color:var(--tx2);isolation:isolate;contain:paint;
+}
+.vh-ambient:before{
+ content:"";position:absolute;inset:-8%;pointer-events:none;
+ background:
+  radial-gradient(ellipse at 73% 12%,var(--glow),transparent 33%),
+  radial-gradient(ellipse at 15% 78%,var(--glow),transparent 38%),
+  radial-gradient(ellipse at 53% 52%,rgba(255,255,255,.018),transparent 48%);
+ opacity:.72;
+}
+.vh-ambient:after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(180deg,transparent 48%,color-mix(in srgb,var(--bg) 18%,transparent) 100%);
+ opacity:.58;
+}
+.vh-ambient__art{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:.68;overflow:visible}
+.vh-ambient__river path{fill:none;stroke:currentColor;stroke-width:1.12;stroke-linecap:round;opacity:.17}
+.vh-ambient__river .vh-river-flow{animation:vhRiverDrift 54s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+.vh-ambient__river .vh-river-accent{stroke:var(--ac2);stroke-width:1.05;stroke-dasharray:5 19;opacity:.19;animation:vhRiverTrace 86s linear infinite}
+.vh-ambient__river .vh-river-bank{stroke-width:.8;opacity:.105}
+@keyframes vhRiverDrift{from{transform:translate3d(-4px,0,0)}to{transform:translate3d(5px,-3px,0)}}
+@keyframes vhRiverTrace{to{stroke-dashoffset:-480}}
+.vh-port-scene{fill:none;stroke:currentColor;stroke-width:1.05;stroke-linecap:round;stroke-linejoin:round;opacity:.14}
+.vh-port-scene .vh-port-waterline{stroke:var(--ac2);stroke-width:1;stroke-dasharray:2 12;opacity:.52}
+.vh-sampan-scene{fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round;opacity:.2}
+.vh-sampan-drift{animation:vhSampanDrift 31s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+.vh-sampan-hull{fill:color-mix(in srgb,var(--bg2) 38%,transparent);stroke:var(--ac2);stroke-width:1.5;opacity:.82}
+.vh-sampan-mast{stroke:var(--ac2);stroke-width:1.2;opacity:.64}
+.vh-sampan-person{fill:currentColor;stroke:none;opacity:.72}
+.vh-sampan-ripple{stroke:var(--ac2);stroke-width:1;stroke-dasharray:3 8;opacity:.48}
+.vh-sampan-reflection{stroke-width:.8;opacity:.16}
+@keyframes vhSampanDrift{0%{transform:translate3d(-2px,0,0) rotate(-.35deg)}100%{transform:translate3d(5px,-1.5px,0) rotate(.35deg)}}
+.vh-compass{fill:none;stroke:currentColor;stroke-width:.85;opacity:.13;transform-box:fill-box;transform-origin:center;animation:vhCompassTurn 110s linear infinite}
+.vh-compass-needle{stroke:var(--ac2);stroke-width:1.1;opacity:.68}
+@keyframes vhCompassTurn{to{transform:rotate(360deg)}}
+.vh-ambient__particles{fill:var(--tx);opacity:.22}
+.vh-particle{animation:vhParticlePulse 9s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.vh-particle-b{animation-delay:-2.4s;animation-duration:11s}
+.vh-particle-c{animation-delay:-5.1s;animation-duration:10s}
+.vh-particle-d{animation-delay:-3.6s;animation-duration:12s}
+.vh-particle-e{animation-delay:-7s;animation-duration:13s}
+@keyframes vhParticlePulse{0%,100%{opacity:.1;transform:translateY(0) scale(.8)}50%{opacity:.42;transform:translateY(-5px) scale(1.15)}}
+@media(max-width:800px){
+ .vh-ambient:before{opacity:.52}
+ .vh-ambient__art{opacity:.48}
+ .vh-port-scene{opacity:.1}
+ .vh-compass{opacity:.09}
+ .vh-ambient__particles{opacity:.15}
+}
+@media(max-width:420px){
+ .vh-ambient__art{opacity:.4}
+ .vh-port-scene{opacity:.075}
+ .vh-compass{opacity:.07}
+}
+@media(prefers-reduced-motion:reduce){
+ .vh-ambient:before,.vh-ambient:after,.vh-ambient *{animation:none!important;scroll-behavior:auto!important}
+ body:after{animation:none!important;transform:none!important}
+ .h2-b1,.h2-b2,.h2-dot,.h2-fw{animation:none!important}
+ .vh-ambient__river .vh-river-accent{stroke-dashoffset:0}
+ .vh-particle{opacity:.18;transform:none}
+}
+

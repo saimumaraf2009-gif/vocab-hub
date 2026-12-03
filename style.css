@@ -5720,3 +5720,20 @@ h1.exam-title .exam-q{font-size:16px;font-weight:800;letter-spacing:0;padding:5p
 .eft-duo{margin-top:34px}
 @media(max-width:800px){.eft-duo{margin-top:26px}}
 .v-dash>.lbm{margin:0 0 26px}
+
+/* ===== v3.12 · Navigation: Dashboard … Profile + two label dropdowns ===== */
+.topnav-dropdown--label .topnav-trigger{font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;padding:0 12px}
+.topnav-dropdown--label .topnav-caret{opacity:.7}
+.topnav-menu:before{content:"";position:absolute;left:0;right:0;top:-16px;height:16px}
+.topnav-menu{transition:opacity .16s,transform .16s,visibility 0s linear .22s}
+.topnav-dropdown:hover .topnav-menu,.topnav-dropdown:focus-within .topnav-menu,.topnav-dropdown.open .topnav-menu{transition-delay:0s}
+.topnav-dropdown--tools .topnav-menu,.topnav-dropdown--progress .topnav-menu{left:50%;margin-left:-107px}
+.topnav-dropdown--tools .topnav-menu{left:auto;right:0;margin-left:0}
+@media(min-width:801px){.topbar .top-user-link{display:none}}
+@media(max-width:1180px) and (min-width:801px){
+ .topnav-link-admission,.topnav-link-leaderboard{display:inline-flex}
+ .topnav-main .topnav-link>.topnav-ic,.topnav-main>.topnav-dropdown .topnav-ic{display:none}
+ .topnav-link,.topnav-trigger{padding-left:7px;padding-right:7px;font-size:10.5px}
+ .topnav-dropdown--label .topnav-trigger{font-size:9.5px;letter-spacing:.06em;padding:0 7px}
+ .topnav-menu .topnav-link>.topnav-ic{display:grid}
+}

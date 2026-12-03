@@ -1418,7 +1418,7 @@ const TOP_TOOLS=['settings','admin','feedback','about'].map(navPage);
 const TOP_EXPLORE=['admission','leaderboard'].map(navPage);
 function topNavDropdown(id,label,icon,items,v,extra=''){
  const active=items.some(p=>p&&p[0]===v);
- return `<div class="topnav-dropdown ${active?'is-active':''} ${extra}" data-menu="${id}"><button type="button" class="topnav-trigger" onclick="toggleTopMenu('${id}',event)" aria-expanded="false" aria-controls="topnav-${id}-menu"><span class="topnav-ic">${ico(icon)}</span><span>${label}</span><span class="topnav-caret">${ico('chev')}</span></button><div class="topnav-menu" id="topnav-${id}-menu">${items.filter(Boolean).map(p=>topNavLink(p,v)).join('')}</div></div>`;
+ return `<div class="topnav-dropdown ${active?'is-active':''} ${extra}" data-menu="${id}"><button type="button" class="topnav-trigger" onclick="toggleTopMenu('${id}',event)" aria-expanded="false" aria-controls="topnav-${id}-menu">${icon?`<span class="topnav-ic">${ico(icon)}</span>`:''}<span>${label}</span><span class="topnav-caret">${ico('chev')}</span></button><div class="topnav-menu" id="topnav-${id}-menu">${items.filter(Boolean).map(p=>topNavLink(p,v)).join('')}</div></div>`;
 }
 function closeTopMenus(restoreFocus=false){document.querySelectorAll('.topnav-dropdown.open').forEach(el=>{el.classList.remove('open');const b=el.querySelector('.topnav-trigger');if(b){b.setAttribute('aria-expanded','false');if(restoreFocus)b.focus()}})}
 function toggleTopMenu(id,e){if(e)e.stopPropagation();const target=document.querySelector(`.topnav-dropdown[data-menu="${id}"]`);if(!target)return;const wasOpen=target.classList.contains('open');closeTopMenus();if(!wasOpen){target.classList.add('open');const b=target.querySelector('.topnav-trigger');if(b)b.setAttribute('aria-expanded','true')}}
@@ -1435,11 +1435,9 @@ function topbar(v){
  return `<header class="topbar glass-bar topnav-bar">
   <a class="topbar-brand" href="#dash" aria-label="VocabHub Dashboard"><img src="assets/logo.png" alt=""><span>Vocab<span>Hub</span></span></a>
   <nav class="topnav-main" aria-label="Main navigation">
-   ${topNavLink(navPage('lib'),route)}${topNavLink(navPage('practice'),route)}${topNavLink(navPage('arcade'),route)}
-   ${topNavLink(navPage('admission'),route,'topnav-link-admission')}${topNavLink(navPage('leaderboard'),route,'topnav-link-leaderboard')}
-   ${topNavDropdown('explore','Explore','trophy',TOP_EXPLORE,route,'topnav-dropdown--explore')}
-   ${topNavDropdown('progress','Progress','levels',TOP_PROGRESS,route,'topnav-dropdown--progress')}
-   ${topNavDropdown('tools','Tools','settings',TOP_TOOLS,route,'topnav-dropdown--tools')}
+   ${['dash','lib','practice','arcade','admission','leaderboard','profile'].map(k=>topNavLink(navPage(k),route)).join('')}
+   ${topNavDropdown('progress','Your Progress','',TOP_PROGRESS,route,'topnav-dropdown--progress topnav-dropdown--label')}
+   ${topNavDropdown('tools','Tools','',TOP_TOOLS,route,'topnav-dropdown--tools topnav-dropdown--label')}
   </nav>
   <div class="topbar-actions">
    <a class="top-user-link ${v==='profile'?'is-current':''}" href="#profile" title="Open profile" aria-label="${esc(profileName)} — open profile">${ico('profile')}<span>${esc(userLabel)}</span></a>

@@ -5930,3 +5930,10 @@ h1.exam-title .exam-q{font-size:16px;font-weight:800;letter-spacing:0;padding:5p
  .goal-card .goal-ring:before{inset:0;background:conic-gradient(var(--ac) var(--goal),color-mix(in srgb,var(--tx) 11%,transparent) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 10px),#000 calc(100% - 9px));mask:radial-gradient(farthest-side,transparent calc(100% - 10px),#000 calc(100% - 9px))}
 }
 @media(prefers-reduced-motion:reduce){.sn-bar i,.sn-week .on i{animation:none!important}.sn-cta{transition:none}}
+
+/* v3.15 Chattogram heritage art (decorative, low opacity, behind content) */
+.vh-ctg{fill:none;stroke:currentColor;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;opacity:.3;pointer-events:none}
+.vh-ctg .ctg-sun{fill:var(--ac);stroke:none;opacity:.34}
+.vh-ctg .ctg-ray{stroke:var(--ac2);stroke-dasharray:2 7;opacity:.7}
+@media(max-width:800px){.vh-ctg{opacity:.2}}
+@media(forced-colors:active){.vh-ctg{display:none}}

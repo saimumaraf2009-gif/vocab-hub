@@ -5754,3 +5754,56 @@ h1.exam-title .exam-q{font-size:16px;font-weight:800;letter-spacing:0;padding:5p
 @media(max-width:390px){.topbar .top-user-link{max-width:56px}.topbar .top-user-link span{display:none}.topbar .top-user-link .top-user-av{width:22px;height:22px}}
 .v-dash>.lbh{margin-bottom:28px}
 .lbh .btn{text-decoration:none}
+
+/* ===== v3.12 · Profile card — calm premium finish ===== */
+.pf2{--gold:#ffc857;padding:30px 32px 24px!important;border-radius:26px;border:1px solid color-mix(in srgb,var(--gold) 22%,var(--bd));
+ background:radial-gradient(90% 140% at 0% 0%,color-mix(in srgb,var(--ac) 20%,transparent),transparent 60%),radial-gradient(60% 100% at 100% 0%,color-mix(in srgb,var(--gold) 9%,transparent),transparent 65%),linear-gradient(180deg,var(--card),color-mix(in srgb,var(--bg2) 70%,var(--card)));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 22px 54px rgba(0,0,0,.28);overflow:hidden}
+.pf2:before{content:"";position:absolute;left:12%;right:12%;top:0;height:1px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--gold) 70%,transparent),transparent);pointer-events:none}
+:root[data-t=paper] .pf2{--gold:#b87400;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 16px 40px rgba(60,20,20,.12)}
+.pf2-top{gap:26px}
+.pf2-avatar{width:112px;height:112px}
+.pf2-avatar:before{content:"";position:absolute;inset:-9px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--ac) 38%,transparent),transparent 68%);filter:blur(7px);z-index:0}
+.pf2-avatar img{position:relative;z-index:1;box-sizing:border-box;padding:4px;border:0;background:conic-gradient(from 150deg,var(--gold),var(--ac),#7d0a15,var(--gold));box-shadow:0 10px 28px rgba(0,0,0,.4)}
+.pf2-lv{z-index:2;bottom:-9px;padding:3px 11px;font-size:.64rem;color:#2a1700;background:linear-gradient(145deg,#ffe29a,#ffb43a 60%,#e8841a);box-shadow:0 4px 12px rgba(255,160,40,.35)}
+.pf2-cam{z-index:2;width:30px;height:30px;right:0;top:0;background:var(--bg2);border-color:color-mix(in srgb,var(--gold) 35%,var(--bd))}
+.pf2-id h2{font-size:clamp(1.6rem,2.6vw,2.15rem);letter-spacing:-.04em;line-height:1.1}
+.pf2-meta{margin-top:7px;font-size:.92rem;letter-spacing:.01em}
+.pf2-bio{border-left:0;padding:0;margin-top:10px;font-style:normal;position:relative}
+.pf2-edit-btn{height:42px;padding:0 18px;border-radius:99px;border-color:color-mix(in srgb,var(--gold) 30%,var(--bd));background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02));font-weight:800}
+.pf2-edit-btn:hover{border-color:var(--gold);box-shadow:0 8px 22px color-mix(in srgb,var(--gold) 22%,transparent)}
+.pf2-level{margin-top:26px}
+.pf2-level-top{font-size:.84rem}
+.pf2-level-top b{letter-spacing:-.01em}
+.pf2-level .profile-level-track{height:10px;background:rgba(127,127,127,.18);box-shadow:inset 0 1px 2px rgba(0,0,0,.3)}
+.pf2-level .profile-level-track i{background:linear-gradient(90deg,var(--ac),var(--gold));box-shadow:0 0 14px color-mix(in srgb,var(--gold) 55%,transparent)}
+.pf2-stats{gap:12px;margin-top:20px}
+.pf2-stats div{position:relative;gap:4px;padding:18px 8px 15px;border-radius:18px;border:1px solid color-mix(in srgb,var(--gold) 14%,var(--bd));background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.01));transition:transform .2s,border-color .2s,box-shadow .2s}
+.pf2-stats div:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--gold) 45%,var(--bd));box-shadow:0 12px 28px rgba(0,0,0,.25)}
+.pf2-stats span{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;margin-bottom:4px;font-size:1rem;color:var(--gold);background:color-mix(in srgb,var(--gold) 13%,transparent)}
+.pf2-stats b{font-size:1.65rem;letter-spacing:-.03em}
+.pf2-stats small{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase}
+.pf2-acct{margin-top:20px}
+@media(max-width:640px){
+ .pf2{padding:22px 18px 18px!important;border-radius:22px}
+ .pf2-avatar{width:88px;height:88px}
+ .pf2-top{gap:16px}
+ .pf2-stats b{font-size:1.4rem}
+ .pf2-stats div{padding:14px 6px 12px}
+}
+
+/* ===== v3.12 · Mobile: profile lives in the bottom bar; profile stats on one row ===== */
+@media(max-width:800px){
+ .topbar .top-user-link{display:none}
+ #nav .mobile-dock{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #nav .mobile-dock a,#nav .mobile-dock button{font-size:7.5px;letter-spacing:-.02em}
+ #nav .mobile-dock a>span:last-child,#nav .mobile-dock button>span:last-child{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+@media(max-width:640px){
+ .pf2-stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+ .pf2-stats div{padding:11px 3px 10px;border-radius:14px;gap:2px}
+ .pf2-stats span{width:26px;height:26px;border-radius:9px;font-size:.8rem;margin-bottom:2px}
+ .pf2-stats b{font-size:1.1rem}
+ .pf2-stats small{font-size:.54rem;letter-spacing:0;line-height:1.25;text-transform:none;white-space:normal}
+}
+@media(max-width:800px){#nav .mobile-dock{gap:0;padding:0}#nav .mobile-dock a,#nav .mobile-dock button{padding:2px 0;font-size:7.2px}#nav .mobile-dock a>span:last-child,#nav .mobile-dock button>span:last-child{text-overflow:clip}}

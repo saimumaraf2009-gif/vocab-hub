@@ -6087,3 +6087,40 @@ h1.exam-title .exam-q{font-size:16px;font-weight:800;letter-spacing:0;padding:5p
  /* The showcase sits too close to the right edge on laptop-width layouts. */
  .hero2 .h2-side{transform:translateX(clamp(-24px,-1.6vw,-14px))}
 }
+
+
+/* v3.26 · Signature typography system
+   Display: DM Serif Display | English UI: Plus Jakarta Sans
+   Bangla body: Hind Siliguri | Bangla display: Noto Serif Bengali. */
+:root{
+ --font:'Plus Jakarta Sans','Hind Siliguri',system-ui,sans-serif;
+ --display-font:'DM Serif Display','Noto Serif Bengali',Georgia,serif;
+}
+body{font-family:var(--font)}
+.bn{font-family:'Hind Siliguri',var(--font),sans-serif}
+/* Give real page and card headings a distinctive editorial voice. */
+#main h1,#main h2,#main h3,.word-profile-title,.word-row-title b{
+ font-family:var(--display-font);
+ font-weight:400;
+ letter-spacing:-.018em;
+}
+/* These two headings are numerical progress values, not editorial titles. */
+#main .goal-card h2,#main .progress-head h2{
+ font-family:var(--font);
+ font-weight:800;
+ letter-spacing:-.055em;
+}
+/* Signature hero title: keep the highlighted word expressive, not heavy. */
+#main .hero2 h1{
+ font-family:'DM Serif Display',Georgia,serif;
+ font-weight:400;
+ letter-spacing:-.028em;
+}
+#main .hero2 h1 em{font-style:italic}
+/* Bengali headings use a serif display face; regular Bengali text stays highly legible. */
+#main h1 .bn,#main h2 .bn,#main h3 .bn,
+#main h1.bn,#main h2.bn,#main h3.bn,.bn-heading{
+ font-family:'Noto Serif Bengali','Hind Siliguri',serif;
+ font-weight:600;
+ letter-spacing:0;
+}

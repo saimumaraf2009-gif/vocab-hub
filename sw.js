@@ -1,21 +1,21 @@
-/* VocabHub service worker — v3.08-ambient
+/* VocabHub service worker — v3.09-heritage-icons
    - Precaches the app shell so the app opens instantly and works offline.
    - Pages: network-first (new versions arrive automatically), cache fallback offline.
    - Static files: stale-while-revalidate.
    - vocabulary.json: network-first with cache fallback (script.js also embeds an offline copy).
    - Google Fonts: runtime cached. */
-const VERSION = 'v3.08-ambient';
+const VERSION = 'v3.09-heritage-icons';
 const SHELL_CACHE = 'vocabhub-shell-' + VERSION;
 const RUNTIME_CACHE = 'vocabhub-runtime-' + VERSION;
 
 const SHELL = [
   './',
   'index.html',
-  'style.css?v=3.08-ambient',
+  'style.css?v=3.09-heritage-icons',
   'supabase-config.js',
   'supabase-auth.js?v=3.05',
   'cloud-data.js?v=3.02',
-  'script.js?v=3.07',
+  'script.js?v=3.09',
   'public-profile.js?v=3.01',
   'leaderboard.js?v=3.03',
   'iba-data.js',

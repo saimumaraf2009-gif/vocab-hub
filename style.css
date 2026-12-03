@@ -5563,3 +5563,18 @@ h1.exam-title .exam-q{font-size:16px;font-weight:800;letter-spacing:0;padding:5p
  .vh-particle{opacity:.18;transform:none}
 }
 
+
+
+/* ===== v3.09 · Custom Chattogram Heritage SVG icon system ===== */
+/* Shared inline symbol definitions are in index.html; these rules only style their instances. */
+.vh-heritage-icon{display:inline-block;width:1.35em;height:1.35em;flex:0 0 auto;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.vh-heritage-kicker{display:inline-flex!important;align-items:center;gap:8px}
+.vh-heritage-kicker .vh-heritage-icon{width:22px;height:22px;color:var(--ac2);opacity:.96}
+.vh-heritage-kicker>span{min-width:0}
+.vh-heritage-label{display:inline-flex!important;align-items:center;gap:6px}
+.vh-heritage-label .vh-heritage-icon{width:15px;height:15px;color:var(--ac2);opacity:.88}
+.vh-heritage-label>span{min-width:0}
+.level-mark .vh-heritage-icon{display:block;width:20px;height:20px;color:var(--ac2)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.level-mark .vh-heritage-icon{transition:transform .32s ease}.level-card:hover .level-mark .vh-heritage-icon{transform:rotate(7deg)}}
+@media(max-width:800px){.vh-heritage-kicker .vh-heritage-icon{width:19px;height:19px}.vh-heritage-label .vh-heritage-icon{width:13px;height:13px}.level-mark .vh-heritage-icon{width:17px;height:17px}}
+@media(prefers-reduced-motion:reduce){.vh-heritage-icon{transition:none!important;animation:none!important}}

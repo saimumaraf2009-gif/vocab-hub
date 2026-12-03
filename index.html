@@ -21,12 +21,47 @@
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3.08-ambient">
+<link rel="stylesheet" href="style.css?v=3.09-heritage-icons">
 </head>
 <body>
 <!-- Shared Chattogram-inspired atmosphere. Decorative only; stays behind all app content. -->
 <div class="vh-ambient" aria-hidden="true">
 <svg class="vh-ambient__art" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" focusable="false">
+  <!-- Reusable Chattogram heritage motifs. Definitions only: the ambient artwork below is unchanged. -->
+  <defs>
+    <symbol id="vh-heritage-sampan" viewBox="0 0 64 64">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 37c11 5 40 5 52-3l-6 11c-11 6-29 7-40 0L6 37Z"/>
+        <path d="M17 33c3-8 9-12 15-12s12 4 15 12M32 9v25"/>
+        <path d="M31 12c-8 2-13 8-14 17h15V12ZM33 14l12 15H33V14Z"/>
+        <path d="M10 51c8-3 14-3 22 0s14 3 22 0"/>
+      </g>
+    </symbol>
+    <symbol id="vh-heritage-waves" viewBox="0 0 64 64">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 19c7-7 13-7 20 0s13 7 20 0 11-7 16-2"/>
+        <path d="M4 32c7-7 13-7 20 0s13 7 20 0 11-7 16-2"/>
+        <path d="M8 45c6-6 11-6 17 0s11 6 17 0 10-6 14-2"/>
+      </g>
+    </symbol>
+    <symbol id="vh-heritage-compass" viewBox="0 0 64 64">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="32" cy="32" r="22"/>
+        <circle cx="32" cy="32" r="16" opacity=".58"/>
+        <path d="M32 4v7M32 53v7M4 32h7M53 32h7M12.2 12.2l5 5M46.8 46.8l5 5M51.8 12.2l-5 5M17.2 46.8l-5 5"/>
+        <path d="m32 15 5 17-5 17-5-17 5-17Z"/>
+        <path d="M32 15v34" opacity=".52"/>
+      </g>
+    </symbol>
+    <symbol id="vh-heritage-arch" viewBox="0 0 64 64">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 55V29C9 16 19 7 32 7s23 9 23 22v26"/>
+        <path d="M17 55V30c0-9 6-16 15-16s15 7 15 16v25"/>
+        <path d="M6 55h52M13 60h38M9 24h8M47 24h8"/>
+        <path d="M24 55V34c0-5 3-9 8-9s8 4 8 9v21" opacity=".62"/>
+      </g>
+    </symbol>
+  </defs>
   <g class="vh-ambient__river">
     <g class="vh-river-flow">
       <path d="M-90 604 C80 552 156 590 254 642 S436 724 562 683 S746 591 882 626 S1112 719 1268 678 S1456 604 1540 630"/>
@@ -121,7 +156,7 @@ document.addEventListener("keydown",function(e){if(done)return;if(e.key==="Escap
 <script src="supabase-config.js"></script>
 <script src="supabase-auth.js?v=3.05"></script>
 <script src="cloud-data.js?v=3.02"></script>
-<script src="script.js?v=3.07"></script>
+<script src="script.js?v=3.09"></script>
 <script src="public-profile.js?v=3.01"></script>
 <script src="leaderboard.js?v=3.03"></script>
 <script src="pwa.js"></script>

@@ -5459,16 +5459,41 @@ h1.exam-title .exam-q{font-size:16px;font-weight:800;letter-spacing:0;padding:5p
  #nav .mobile-dock a,#nav .mobile-dock button{font-size:7px}
 }
 
-/* Karnaphuli river wave divider (beneath Hero) — static, theme colours only */
-.v-dash>.vh-river{order:-2;position:relative;width:100%;height:clamp(16px,2vw,24px);margin:2px 0 4px;pointer-events:none;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent)}
-.vh-river svg{display:block;width:100%;height:100%}
-.vh-river path{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}
-.vh-river-a{stroke:var(--ac);stroke-width:1.4;opacity:.5}
-.vh-river-b{stroke:var(--ac2);stroke-width:1;opacity:.28}
-.vh-river-c{stroke:var(--tx2);stroke-width:1;opacity:.2}
-@media(max-width:600px){.v-dash>.vh-river{height:14px;margin:0 0 2px}}
-
-/* Nautical compass icon beside the hero eyebrow — line art, inherits the eyebrow accent colour */
-.h2-compass{display:inline-block;width:22px;height:22px;margin:-7px 8px -7px 0;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
-.h2-compass .h2-compass-dot{fill:currentColor;stroke:none}
-@media(max-width:600px){.h2-compass{width:19px;height:19px;margin:-5px 6px -5px 0}}
+/* ===== v3.07 · Chattogram heritage hero — Karnaphuli river + Sampan (decorative only) ===== */
+.hero2{--cg-r:64px}
+.cg-river,.cg-sampan{position:absolute;z-index:-1;pointer-events:none;user-select:none}
+.cg-river{left:0;right:0;bottom:0;height:var(--cg-r);overflow:hidden;-webkit-mask-image:linear-gradient(to top,#000 35%,transparent);mask-image:linear-gradient(to top,#000 35%,transparent)}
+.cg-wv{position:absolute;left:0;width:calc(100% + var(--t));height:64px;fill:none;overflow:hidden;will-change:transform;animation:cgFlow var(--d,48s) linear infinite}
+.cg-wv path{fill:none;stroke-linecap:round}
+.cg-wv1{bottom:0;--d:52s}.cg-wv1 path{stroke:rgba(255,255,255,.15);stroke-width:1.1}
+.cg-wv2{bottom:-8px;--d:38s}.cg-wv2 path{stroke:rgba(255,121,131,.22);stroke-width:1}
+.cg-wv3{bottom:6px;--d:66s}.cg-wv3 path{stroke:rgba(255,255,255,.09);stroke-width:1}
+@keyframes cgFlow{from{transform:translate3d(calc(var(--t)*-1),0,0)}to{transform:translate3d(0,0,0)}}
+.cg-sampan{left:30%;bottom:10px;width:clamp(190px,21vw,300px);--cg-travel:64px}
+.cg-sail{animation:cgSail 34s ease-in-out infinite;will-change:transform,opacity}
+.cg-boat{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 6px 14px rgba(255,31,45,.22))}
+@keyframes cgSail{0%{transform:translate3d(0,0,0);opacity:0}14%{opacity:1}86%{opacity:1}100%{transform:translate3d(var(--cg-travel),0,0);opacity:0}}
+.cg-bob{transform-origin:133px 98px;animation:cgBob 6.4s ease-in-out infinite alternate}
+.cg-refl{opacity:.2;transform-origin:133px 100px;animation:cgShim 6.4s ease-in-out infinite alternate}
+@keyframes cgBob{from{transform:translateY(-1.2px) rotate(-.9deg)}to{transform:translateY(1px) rotate(.9deg)}}
+@keyframes cgShim{from{transform:scaleX(1)}to{transform:scaleX(1.015)}}
+.cg-pole{transform-origin:70.6px 56px;animation:cgPole 5.2s ease-in-out infinite alternate}
+@keyframes cgPole{from{transform:rotate(-2.4deg)}to{transform:rotate(2.6deg)}}
+.cg-rip{transform-origin:133px 100px;animation:cgRip 6s ease-out infinite;opacity:0}
+.cg-rip2{animation-delay:-3s}
+@keyframes cgRip{0%{transform:scale(.8,.8);opacity:.7}100%{transform:scale(1.14,1.5);opacity:0}}
+.cg-wl{animation:cgWl 9s linear infinite}
+.cg-wl2{animation-duration:12s}.cg-wl3{animation-duration:15s}
+@keyframes cgWl{from{transform:translateX(0)}to{transform:translateX(var(--p))}}
+.hero2.cg-off .cg-river *,.hero2.cg-off .cg-sampan *,.hero2.cg-off .cg-sail{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){
+ .cg-wv,.cg-sail,.cg-bob,.cg-refl,.cg-pole,.cg-wl{animation:none!important}
+ .cg-rip{animation:none!important;opacity:.35}.cg-rip2{opacity:0}
+ .cg-wv{transform:none}
+}
+/* Narrower screens: the copy fills the hero, so the river becomes a slim strip under the buttons. */
+@media(max-width:1179px){
+ .hero2{padding-bottom:calc(14px + var(--cg-r))}
+ .cg-sampan{left:7%;bottom:9px;width:clamp(112px,17vw,160px);--cg-travel:clamp(90px,34vw,300px)}
+}
+@media(max-width:480px){.hero2{--cg-r:60px}.cg-sampan{left:6%;bottom:8px;width:116px;--cg-travel:clamp(90px,42vw,170px)}}

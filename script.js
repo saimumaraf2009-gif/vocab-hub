@@ -662,6 +662,48 @@ function exploreGrid(s){
   {k:'leaderboard',ic:'trophy',t:'Leaderboard',d:'See where you stand in the XP rankings.',m:s.xp+' XP',c:'#ffb84d',cls:'w2d'},
   {k:'profile',ic:'profile',t:'Your profile',d:'Your level, photo and full progress on one page.',m:'Lv '+(l.i+1)+' · '+l.name,c:'#4fe0a0',cls:'w2d'}];
  return`<div class="section-head"><div><span class="eyebrow">EVERYTHING IN ONE PLACE</span><h2>Every VocabHub tab, at a glance</h2></div><span class="soft-pill">${tiles.length} sections</span></div><div class="promo-bento">${tiles.map(p=>`<a class="promo-tile has-art ${p.cls||''}" href="#${p.k}" aria-label="${esc(p.t+' — '+p.m+'. '+p.d)}" title="${esc(p.d)}" style="--pc:${p.c};--gc:${p.c}">${HM_ART[p.k]?`<div class="arc-stage hm-stage">${HM_ART[p.k]()}</div>`:''}<span class="pt-top"><span class="pt-ic">${ico(p.ic)}</span><span class="pt-metric">${esc(p.m)}</span></span><b>${p.t}</b><p>${p.d}</p><span class="pt-go">Open ↗</span></a>`).join('')}</div>`}
+/* v3.07 — Chattogram heritage: a Karnaphuli river band and a Sampan boat for the Dashboard hero.
+   Purely decorative (aria-hidden), no data, no logic. Animations are CSS transform/opacity only. */
+const heroRiver=()=>{
+ const wave=(y,p,a,n)=>`M${-p} ${y}q${p/4} ${-a} ${p/2} 0`+`t${p/2} 0`.repeat(n);
+ const band=(id,t,y,a,k)=>`<svg class="cg-wv cg-wv${k}" style="--t:${t}px" height="64" focusable="false"><defs><pattern id="${id}" width="${t}" height="64" patternUnits="userSpaceOnUse"><path d="M${-t/2} ${y}q${t/4} ${-a} ${t/2} 0t${t/2} 0t${t/2} 0t${t/2} 0"/></pattern></defs><rect width="100%" height="64" fill="url(#${id})"/></svg>`;
+ return `<div class="cg-river" aria-hidden="true">${band('cgW1',360,34,12,1)}${band('cgW2',280,42,8,2)}${band('cgW3',440,24,10,3)}</div>
+ <div class="cg-sampan" aria-hidden="true"><div class="cg-sail"><svg class="cg-boat" viewBox="0 0 270 132" focusable="false">
+  <defs>
+   <linearGradient id="cgHull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a84"/><stop offset=".5" stop-color="#e0202f"/><stop offset="1" stop-color="#9c0c19" stop-opacity=".2"/></linearGradient>
+   <linearGradient id="cgCan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb0b6" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity=".05"/></linearGradient>
+   <linearGradient id="cgRG" gradientUnits="userSpaceOnUse" x1="0" y1="100" x2="0" y2="132"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+   <linearGradient id="cgEG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".22" stop-color="#fff"/><stop offset=".78" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+   <mask id="cgRM" maskUnits="userSpaceOnUse" x="0" y="0" width="270" height="132"><rect width="270" height="132" fill="url(#cgRG)"/></mask>
+   <mask id="cgEM" maskUnits="userSpaceOnUse" x="0" y="0" width="270" height="132"><rect width="270" height="132" fill="url(#cgEG)"/></mask>
+   <clipPath id="cgHC"><path d="M26 66C36 88 68 101 120 101C178 101 214 86 240 54C226 74 198 83 152 85C108 87 64 84 26 66Z"/></clipPath>
+   <clipPath id="cgCC"><path d="M90 88C90 71 104 59 124 57L152 57C172 59 182 71 182 86Z"/></clipPath>
+   <clipPath id="cgWL"><rect x="0" y="0" width="270" height="99"/></clipPath>
+   <g id="cgBody" clip-path="url(#cgWL)">
+    <path d="M90 88C90 71 104 59 124 57L152 57C172 59 182 71 182 86Z" fill="url(#cgCan)" stroke="rgba(255,255,255,.6)" stroke-width="1" stroke-linejoin="round"/>
+    <g clip-path="url(#cgCC)" fill="none" stroke="rgba(255,255,255,.22)" stroke-width=".8"><path d="M102 90V58M115 90V50M128 90V50M141 90V50M154 90V50M165 90V52M175 90V60"/><path d="M88 72H184"/></g>
+    <path d="M26 66C36 88 68 101 120 101C178 101 214 86 240 54C226 74 198 83 152 85C108 87 64 84 26 66Z" fill="url(#cgHull)"/>
+    <path clip-path="url(#cgHC)" d="M30 75C66 89 110 93 154 92C196 91 224 78 238 58" fill="none" stroke="rgba(255,255,255,.3)" stroke-width=".8"/>
+    <path d="M26 66C64 84 108 87 152 85C198 83 226 74 240 54" fill="none" stroke="#ffd3d6" stroke-opacity=".9" stroke-width="1.3" stroke-linecap="round"/>
+   </g>
+  </defs>
+  <g class="cg-refl" mask="url(#cgRM)"><g transform="translate(0 198) scale(1 -1)"><use href="#cgBody"/></g></g>
+  <g class="cg-bob">
+   <use href="#cgBody"/>
+   <g clip-path="url(#cgWL)">
+    <circle cx="52" cy="41" r="4.4" fill="#ffd9dc" fill-opacity=".9"/>
+    <path d="M47.5 47C48.5 45 55.5 45 56.5 47L58 64L60 78L45 78L47 64Z" fill="#ffd9dc" fill-opacity=".88"/>
+    <g class="cg-pole"><path d="M56 49L70.6 56" stroke="#ffd9dc" stroke-opacity=".85" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M60 32L90 100" stroke="#ffe3e5" stroke-opacity=".85" stroke-width="1.6" stroke-linecap="round" fill="none"/></g>
+   </g>
+  </g>
+  <g mask="url(#cgEM)" fill="none" stroke-linecap="round">
+   <ellipse class="cg-rip" cx="133" cy="100" rx="104" ry="3.2" stroke="rgba(255,255,255,.3)"/>
+   <ellipse class="cg-rip cg-rip2" cx="133" cy="100" rx="104" ry="3.2" stroke="rgba(255,121,131,.4)"/>
+   <path class="cg-wl cg-wl1" style="--p:48px" d="${wave(100,48,3.2,18)}" stroke="rgba(255,255,255,.5)" stroke-width="1.1"/>
+   <path class="cg-wl cg-wl2" style="--p:60px" d="${wave(108,60,3,14)}" stroke="rgba(255,121,131,.38)" stroke-width="1"/>
+   <path class="cg-wl cg-wl3" style="--p:40px" d="${wave(116,40,2.4,19)}" stroke="rgba(255,255,255,.2)" stroke-width="1"/>
+  </g>
+ </svg></div></div>`};
 /* v2.72 — Open, typography-led VocabHub learning journey. All words and learner metrics come from live app data. */
 const heroOrbit=(s,l,g)=>{
  const pool=(W||[]).filter(w=>w&&w.en&&w.bn);
@@ -771,14 +813,13 @@ const heroOrbit=(s,l,g)=>{
  </div>`
  }
 V.dash=()=>{const s=st(),l=lvl(s.xp),g=Math.min(100,Math.round(s.todayC/D.goal*100));
- return`<section class="hero2"><span class="h2-blob h2-b1" aria-hidden="true"></span><span class="h2-blob h2-b2" aria-hidden="true"></span><span class="h2-grid" aria-hidden="true"></span>${[1,2,3,4,5,6].map(n=>`<i class="h2-dot h2-d${n}" aria-hidden="true"></i>`).join('')}${['Ephemeral','Benevolent','Resilient','Lucid','Eloquent'].map((w,i)=>`<span class="h2-fw h2-fw${i+1}" aria-hidden="true">${w}</span>`).join('')}
-   <div class="h2-copy"><div class="h2-brand"><span class="h2-logo" aria-hidden="true"><img src="assets/logo.png" alt=""></span><div class="h2-brand-t"><b>Vocab<span>Hub</span></b><small>English → বাংলা vocabulary studio</small></div></div><span class="h2-eyebrow"><svg class="h2-compass" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2"/><path d="M12 6.6l2.1 5.4-2.1 5.4-2.1-5.4z"/><path d="M9.9 12h4.2"/><circle class="h2-compass-dot" cx="12" cy="12" r=".9"/></svg>LEARN · REVISE · MASTER</span>
+ return`<section class="hero2"><span class="h2-blob h2-b1" aria-hidden="true"></span><span class="h2-blob h2-b2" aria-hidden="true"></span><span class="h2-grid" aria-hidden="true"></span>${heroRiver()}${[1,2,3,4,5,6].map(n=>`<i class="h2-dot h2-d${n}" aria-hidden="true"></i>`).join('')}${['Ephemeral','Benevolent','Resilient','Lucid','Eloquent'].map((w,i)=>`<span class="h2-fw h2-fw${i+1}" aria-hidden="true">${w}</span>`).join('')}
+   <div class="h2-copy"><div class="h2-brand"><span class="h2-logo" aria-hidden="true"><img src="assets/logo.png" alt=""></span><div class="h2-brand-t"><b>Vocab<span>Hub</span></b><small>English → বাংলা vocabulary studio</small></div></div><span class="h2-eyebrow">LEARN · REVISE · MASTER</span>
    <h1><span class="h2-desk"><span>Learn words beyond</span> <em>boring rote learning...</em></span><span class="h2-mob"><span>Learn words beyond</span> <em>boring rote learning...</em></span></h1>
    <p><span class="h2-desk">A gamified way to learn English vocabulary through fun games, quizzes and daily challenges.</span><span class="h2-mob">A gamified way to learn English vocabulary through fun games, quizzes and daily challenges.</span></p>
    <div class="h2-actions"><button class="h2-btn h2-pri h2-start" onclick="configureGame('mixed',0)"><i class="h2-bic" aria-hidden="true">${ico('spark')}</i>Start learning</button><button class="h2-btn h2-sec h2-lib" onclick="go('lib')"><i class="h2-bic" aria-hidden="true">${ico('lib')}</i>Explore library</button><button class="h2-btn h2-sec h2-prac" onclick="go('practice')"><i class="h2-bic" aria-hidden="true">${ico('practice')}</i>Practice studio</button><button class="h2-btn h2-sec h2-arc" onclick="go('arcade')"><i class="h2-bic" aria-hidden="true">${ico('arcade')}</i>Arcade</button></div></div>
    <div class="h2-side">${heroOrbit(s,l,g)}</div>
    </section>
- <div class="vh-river" aria-hidden="true"><svg viewBox="0 0 1200 48" preserveAspectRatio="none" focusable="false"><path class="vh-river-a" d="M0 26C100 12 200 12 300 26S500 40 600 26S800 12 900 26S1100 40 1200 26"/><path class="vh-river-b" d="M0 33C120 21 240 21 360 33S600 45 720 33S960 21 1080 33S1160 38 1200 33"/><path class="vh-river-c" d="M0 19C90 9 180 9 270 19S450 29 540 19S720 9 810 19S990 29 1080 19S1160 12 1200 19"/></svg></div>
  ${eftBanner()}${sscBanner()}${admissionBanner()}
  <div class="home-snap">
  <div class="section-head"><div><span class="eyebrow">YOUR LEARNING SNAPSHOT</span><h2>Progress, at a glance</h2></div><span class="soft-pill">${W.length} words in your library</span></div>
@@ -1779,3 +1820,9 @@ function toggleNav(){var r=document.documentElement,c=r.classList.toggle('nav-co
 /* v3.04 · keep the answer panel in view: bring fresh feedback on screen on narrow layouts (desktop shows it beside the question). */
 (function(){const m=document.getElementById('main');if(!m||!window.MutationObserver)return;
  new MutationObserver(l=>{for(const r of l)for(const n of r.addedNodes){if(n.nodeType===1&&n.classList&&n.classList.contains('fb')){const b=n.getBoundingClientRect();if(b.bottom>innerHeight||b.top<0)n.scrollIntoView({block:'nearest',behavior:'smooth'})}}}).observe(m,{childList:true,subtree:true})})();
+
+/* v3.07 — pause the Chattogram hero animation while the hero is off-screen or the tab is hidden. */
+(function(){var m=document.getElementById('main');if(!m||!('IntersectionObserver' in window))return;
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('cg-off',!e.isIntersecting)})},{threshold:0});
+ function scan(){m.querySelectorAll('.hero2:not([data-cg])').forEach(function(h){h.setAttribute('data-cg','1');io.observe(h)})}
+ new MutationObserver(scan).observe(m,{childList:true,subtree:true});scan()})();

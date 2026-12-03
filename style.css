@@ -5458,3 +5458,17 @@ h1.exam-title .exam-q{font-size:16px;font-weight:800;letter-spacing:0;padding:5p
  .topbar .xp-chip .xp-ic{display:none}
  #nav .mobile-dock a,#nav .mobile-dock button{font-size:7px}
 }
+
+/* Karnaphuli river wave divider (beneath Hero) — static, theme colours only */
+.v-dash>.vh-river{order:-2;position:relative;width:100%;height:clamp(16px,2vw,24px);margin:2px 0 4px;pointer-events:none;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent)}
+.vh-river svg{display:block;width:100%;height:100%}
+.vh-river path{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.vh-river-a{stroke:var(--ac);stroke-width:1.4;opacity:.5}
+.vh-river-b{stroke:var(--ac2);stroke-width:1;opacity:.28}
+.vh-river-c{stroke:var(--tx2);stroke-width:1;opacity:.2}
+@media(max-width:600px){.v-dash>.vh-river{height:14px;margin:0 0 2px}}
+
+/* Nautical compass icon beside the hero eyebrow — line art, inherits the eyebrow accent colour */
+.h2-compass{display:inline-block;width:22px;height:22px;margin:-7px 8px -7px 0;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.h2-compass .h2-compass-dot{fill:currentColor;stroke:none}
+@media(max-width:600px){.h2-compass{width:19px;height:19px;margin:-5px 6px -5px 0}}

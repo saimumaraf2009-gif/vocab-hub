@@ -6026,3 +6026,11 @@ h1.exam-title .exam-q{font-size:16px;font-weight:800;letter-spacing:0;padding:5p
 @media(min-width:1101px) and (max-width:1279px){
  .hero2 .h2-copy>p{font-size:13.5px}
 }
+
+/* laptop/desktop: hide 'Every VocabHub tab, at a glance' block */
+@media(min-width:1181px){.explore-wrap{display:none!important}}
+
+/* Past-question-bank cards now use the Practice card shell (prcCard) */
+.iba-map .p-strip{display:grid;place-items:center}
+.iba-map .p-strip .prc-strip{width:176px;height:54px;margin:0;font-size:13px}
+.iba-map .arc-card .sub .bn{font-size:inherit}

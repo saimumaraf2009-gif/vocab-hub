@@ -6047,3 +6047,43 @@ h1.exam-title .exam-q{font-size:16px;font-weight:800;letter-spacing:0;padding:5p
 @media(hover:hover){.hero2 .h2-actions .h2-sec:hover{border-color:rgba(255,90,100,.6);background:linear-gradient(180deg,rgba(255,31,45,.16),rgba(255,31,45,.05));box-shadow:0 8px 20px rgba(255,31,45,.18)}}
 @media(max-width:900px){.hero2 .h2-actions{max-width:none;gap:8px;margin-top:14px}.hero2 .h2-actions .h2-sec{min-height:68px}.hero2 .h2-actions .h2-sec .h2-bic{width:28px;height:28px}}
 @media(max-width:360px){.hero2 .h2-actions .h2-sec{font-size:11.5px;padding:10px 3px}}
+
+/* v3.25 · Laptop hero polish: mirror the mobile accent palette and bring the showcase inward. */
+@media (min-width:901px){
+ .hero2 .h2-actions .h2-start{
+  color:#fff;
+  background:linear-gradient(135deg,#ff2a3a,#c3101f);
+  border-color:transparent;
+  box-shadow:0 10px 28px rgba(255,31,45,.4);
+ }
+ .hero2 .h2-actions .h2-start .h2-bic{
+  color:#fff!important;
+  background:rgba(255,255,255,.2)!important;
+ }
+ .hero2 .h2-actions .h2-lib{--bc:#60a5fa}
+ .hero2 .h2-actions .h2-prac{--bc:#4fe0a0}
+ .hero2 .h2-actions .h2-arc{--bc:#ffb84d}
+ .hero2 .h2-actions .h2-sec{
+  color:#fff;
+  border:1px solid color-mix(in srgb,var(--bc) 45%,transparent);
+  background:linear-gradient(135deg,color-mix(in srgb,var(--bc) 22%,transparent),color-mix(in srgb,var(--bc) 6%,transparent));
+  box-shadow:none;
+ }
+ .hero2 .h2-actions .h2-sec .h2-bic{
+  color:var(--bc)!important;
+  background:color-mix(in srgb,var(--bc) 20%,transparent)!important;
+ }
+ .hero2 .h2-actions .h2-sec .h2-bic .ic{
+  color:var(--bc)!important;
+  stroke:currentColor!important;
+ }
+ @media(hover:hover){
+  .hero2 .h2-actions .h2-sec:hover{
+   border-color:var(--bc);
+   background:linear-gradient(135deg,color-mix(in srgb,var(--bc) 34%,transparent),color-mix(in srgb,var(--bc) 10%,transparent));
+   box-shadow:0 8px 22px color-mix(in srgb,var(--bc) 28%,transparent);
+  }
+ }
+ /* The showcase sits too close to the right edge on laptop-width layouts. */
+ .hero2 .h2-side{transform:translateX(clamp(-24px,-1.6vw,-14px))}
+}

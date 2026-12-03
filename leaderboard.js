@@ -382,39 +382,45 @@
   /* ---- Detailed leaderboard block for the Dashboard (v3.12) ---- */
   const hcss = document.createElement('style');
   hcss.textContent = `
-  /* v3.19 compact home leaderboard: one flat, card-less block (standing | top learners), no step tiles */
-  .lbh{margin:0 0 20px;gap:10px}
-  .lbh-head{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px}
-  .lbh-head h2{margin:4px 0 3px;font-size:clamp(22px,2.4vw,28px);letter-spacing:-.04em}
+  /* v3.24 home leaderboard: headline -> compact standing -> top-5 list (red bordered rows) -> open button */
+  .lbh{margin:34px 0 20px;gap:14px;align-items:stretch}
+  .lbh-head{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:22px}
+  .lbh-head h2{margin:6px 0 3px;font-size:clamp(22px,2.4vw,28px);letter-spacing:-.04em}
   .lbh-head .sub{margin:0}
-  .lbh-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:0;align-items:stretch;border-top:1px solid var(--bd);padding-top:14px}
-  .lbh .lbx-me.lbh-me{display:flex;flex-wrap:wrap;align-items:center;align-content:center;gap:6px 16px;padding:2px 28px 2px 0!important;margin:0;border:0!important;border-right:1px solid var(--bd)!important;border-radius:0!important;background:none!important;box-shadow:none!important;overflow:visible}
+  .lbh-stack{display:flex;flex-direction:column;gap:12px;width:100%;max-width:880px;margin:0 auto}
+  .lbh .lbx-me.lbh-me{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px 14px;padding:12px 16px!important;margin:0;border:1px solid rgba(255,200,87,.28)!important;border-radius:16px!important;background:linear-gradient(90deg,rgba(255,200,87,.1),transparent 70%)!important;box-shadow:none!important;overflow:hidden}
   .lbh .lbx-me.lbh-me:before{display:none}
-  .lbh .lbx-medal{flex:0 0 auto;width:64px;height:64px;border-radius:18px}.lbh .lbx-medal b{font-size:1.4rem}
-  .lbh .lbx-me-main{flex:1 1 180px;min-width:0}
-  .lbh .lbx-me-main h2{font-size:1.2rem;margin:2px 0 1px}
-  .lbh .lbx-chips{margin-top:8px;gap:6px}
-  .lbh .lbx-chip{padding:4px 9px;font-size:.7rem}
-  .lbh .lbx-prog{max-width:none;margin-top:10px}
-  .lbh .lbx-xp{flex:1 1 100%;display:flex;align-items:baseline;gap:10px;text-align:left;padding-top:8px;border-top:0}
-  .lbh .lbx-xp b{font-size:1.7rem;display:inline-block}
-  .lbh-board{display:flex;flex-direction:column;min-width:0;padding:0 0 0 28px}
-  .lbh .lbx-bh{margin-bottom:6px}
+  .lbh .lbx-medal{width:50px;height:50px;border-radius:14px;box-shadow:0 6px 16px rgba(255,170,40,.28)}
+  .lbh .lbx-medal small{font-size:.48rem}.lbh .lbx-medal b{font-size:1.15rem}
+  .lbh .lbx-me-main{min-width:0}
+  .lbh .lbx-me-main .eyebrow{font-size:9px}
+  .lbh .lbx-me-main h2{font-size:1.02rem;margin:1px 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+  .lbh .lbx-me-main h2 small{font-size:.72rem;font-weight:600;color:var(--tx2);letter-spacing:0}
+  .lbh .lbx-chips{margin-top:6px;gap:6px}
+  .lbh .lbx-chip{padding:3px 9px;font-size:.68rem}
+  .lbh .lbx-prog{max-width:none;margin-top:7px}
+  .lbh .lbx-prog-top{font-size:.66rem;margin-bottom:4px}
+  .lbh .lbx-bar{height:5px}
+  .lbh .lbx-xp{display:flex;flex-direction:column;align-items:flex-end;gap:2px;text-align:right}
+  .lbh .lbx-xp b{font-size:1.45rem;display:block}
+  .lbh .lbx-xp small{font-size:.6rem}
+  .lbh-board{display:flex;flex-direction:column;min-width:0}
+  .lbh .lbx-bh{margin:0 2px 8px}
   .lbh .lbx-bh h3{font-size:1rem}
   .lbh .lbx-refresh{padding:5px 11px}
-  .lbh .lbx-list{gap:0;flex:1}
-  .lbh .lbx-row{grid-template-columns:30px 34px minmax(0,1fr) auto;gap:11px;padding:7px 8px;border:0;border-bottom:1px solid var(--bd);border-radius:0;background:none;cursor:pointer}
-  .lbh .lbx-row:last-child{border-bottom:0}
-  .lbh .lbx-row:hover{transform:none;background:rgba(127,127,127,.07)}
-  .lbh .lbx-row.me{border-color:var(--bd);box-shadow:none;background:linear-gradient(90deg,rgba(255,200,87,.14),transparent)}
+  .lbh .lbx-list{gap:8px}
+  .lbh .lbx-row{grid-template-columns:30px 34px minmax(0,1fr) auto;gap:11px;padding:8px 14px;border:1px solid rgba(255,31,45,.55);border-radius:14px;background:rgba(127,127,127,.05);cursor:pointer}
+  .lbh .lbx-row:hover{transform:none;border-color:rgba(255,31,45,.9);background:rgba(255,31,45,.08)}
+  .lbh .lbx-row.me{border-color:rgba(255,31,45,.7);box-shadow:none;background:linear-gradient(90deg,rgba(255,200,87,.14),rgba(255,200,87,.02))}
   .lbh .lbx-row .av{width:32px;height:32px;font-size:.78rem}
   .lbh .lbx-who b{font-size:.9rem}
   .lbh .lbx-rk.r1{color:var(--gold)}.lbh .lbx-rk.r2{color:var(--silver)}.lbh .lbx-rk.r3{color:var(--bronze)}
+  .lbh-foot{display:flex;justify-content:center;margin-top:6px}
   @media(max-width:900px){
-   .lbh-grid{grid-template-columns:1fr;padding-top:10px}
-   .lbh .lbx-me.lbh-me{padding:0 0 12px!important;border-right:0!important;border-bottom:1px solid var(--bd)!important}
-   .lbh-board{padding:10px 0 0}
-   .lbh-head .pbtn{width:100%}
+   .lbh{margin-top:26px}
+   .lbh .lbx-me.lbh-me{grid-template-columns:auto minmax(0,1fr);padding:12px 14px!important}
+   .lbh .lbx-xp{grid-column:1/-1;flex-direction:row;align-items:baseline;justify-content:flex-start;gap:8px}
+   .lbh-foot .pbtn{width:100%}
   }`;
   document.head.appendChild(hcss);
 
@@ -426,9 +432,9 @@
     if (!LB.loading && Date.now() - LB.at > 60000) loadBoard();
     if (LB.error) return '';
     const head = '<div class="lbh-head"><div><span class="eyebrow">COMMUNITY · CONSISTENCY · GROWTH</span><h2>Leaderboard</h2>' +
-      '<p class="sub">See where you stand among learners, ranked by XP you earn.</p></div>' +
-      '<a class="pbtn pbtn-main" href="#leaderboard"><span>Open full leaderboard</span><svg class="pb-ar" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a></div>';
-    if (!LB.at) return '<section class="lbx lbh" aria-hidden="true">' + head + '<div class="lbh-grid"><div class="lbx-sk" style="height:150px"></div><div class="lbx-sk" style="height:150px"></div></div></section>';
+      '<p class="sub">See where you stand among learners, ranked by XP you earn.</p></div></div>';
+    const foot = '<div class="lbh-foot"><a class="pbtn pbtn-main" href="#leaderboard"><span>Open full leaderboard</span><svg class="pb-ar" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a></div>';
+    if (!LB.at) return '<section class="lbx lbh" aria-hidden="true">' + head + '<div class="lbh-stack"><div class="lbx-sk" style="height:74px"></div><div class="lbx-sk" style="height:230px"></div></div></section>';
     const rows = LB.rows;
     const idx = user ? rows.findIndex(r => r.id === user.id) : -1;
     const meRow = user && LB.meFor === user.id ? (idx >= 0 ? rows[idx] : LB.me) : null;
@@ -455,7 +461,7 @@
       ? '<div class="lbx-prog"><div class="lbx-prog-top"><span>Level progress</span><span>' + fmt(L.next - xp) + ' XP to next level</span></div><div class="lbx-bar"><i style="width:' + L.pct + '%"></i></div></div>'
       : '<div class="lbx-prog"><div class="lbx-prog-top"><span>Level progress</span><span>Max level reached</span></div><div class="lbx-bar"><i style="width:100%"></i></div></div>') : '';
     const me = '<a class="lbx-me lbh-me" href="#leaderboard" style="text-decoration:none;color:inherit"><div class="lbx-medal"><div>' + rank + '</div></div>' +
-      '<div class="lbx-me-main"><span class="eyebrow">YOUR STANDING</span><h2>' + esc(user ? myName : 'Join the leaderboard') + '</h2><p class="lbx-sub">' + sub + '</p>' +
+      '<div class="lbx-me-main"><span class="eyebrow">YOUR STANDING</span><h2>' + esc(user ? myName : 'Join the leaderboard') + ' <small>' + sub + '</small></h2>' +
       '<div class="lbx-chips">' + chips + '</div>' + prog + '</div>' +
       '<div class="lbx-xp"><b>' + fmt(xp) + '</b><small>TOTAL XP</small></div></a>';
     let list;
@@ -469,7 +475,7 @@
     }).join('') + '</div>';
     const board = '<div class="lbh-board"><div class="lbx-bh"><div><h3>Top learners</h3><small>' + (LB.at ? 'Updated ' + ago(LB.at) : 'Live') + ' · ranked by XP' + (rows.length ? ' · Top ' + Math.min(5, rows.length) + ' of ' + rows.length : '') + '</small></div>' +
       '<button class="lbx-refresh' + (LB.loading ? ' spin' : '') + '" onclick="lbRefresh()" aria-label="Refresh"><span>↻</span> Refresh</button></div>' + list + '</div>';
-    return '<section class="lbx lbh">' + head + '<div class="lbh-grid">' + me + board + '</div></section>';
+    return '<section class="lbx lbh">' + head + '<div class="lbh-stack">' + me + board + '</div>' + foot + '</section>';
   };
 
   // XP reaches the server through the normal account-data save (a database trigger recomputes it),

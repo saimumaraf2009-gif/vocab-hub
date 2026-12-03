@@ -5578,3 +5578,79 @@ h1.exam-title .exam-q{font-size:16px;font-weight:800;letter-spacing:0;padding:5p
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.level-mark .vh-heritage-icon{transition:transform .32s ease}.level-card:hover .level-mark .vh-heritage-icon{transform:rotate(7deg)}}
 @media(max-width:800px){.vh-heritage-kicker .vh-heritage-icon{width:19px;height:19px}.vh-heritage-label .vh-heritage-icon{width:13px;height:13px}.level-mark .vh-heritage-icon{width:17px;height:17px}}
 @media(prefers-reduced-motion:reduce){.vh-heritage-icon{transition:none!important;animation:none!important}}
+
+/* ===== v3.10 · Session result — three-card layout (result · Mistakes Exam · leaderboard) ===== */
+@property --rs-p{syntax:'<percentage>';inherits:false;initial-value:0%}
+.rs-hero,.rs-mistakes{--rs-gold:#ffc857;--rs-gold2:#ffb43a;--rs-red:#ff2d3d}
+:root[data-t=paper] .rs-hero{--rs-gold:#b87400;--rs-gold2:#c98100}
+
+/* Card 1 — result */
+.rs-hero{position:relative;overflow:hidden;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(16px,2.4vw,28px);margin:18px 0 14px;padding:clamp(16px,2.2vw,24px) clamp(18px,2.6vw,32px) clamp(16px,2.2vw,24px) clamp(18px,2.2vw,24px);border-radius:24px;border:1px solid rgba(255,200,87,.3);color:var(--tx);
+ background:radial-gradient(110% 170% at 0% 0%,rgba(255,200,87,.13),transparent 55%),radial-gradient(70% 120% at 100% 50%,rgba(255,160,40,.1),transparent 60%),linear-gradient(135deg,var(--card),var(--bg2));
+ box-shadow:0 16px 40px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.05);animation:rsIn .6s cubic-bezier(.2,.8,.2,1) both}
+:root[data-t=paper] .rs-hero{border-color:rgba(184,116,0,.34);background:radial-gradient(110% 170% at 0% 0%,rgba(255,200,87,.2),transparent 55%),linear-gradient(135deg,#fff,var(--bg2));box-shadow:0 14px 34px rgba(60,30,0,.1)}
+.rs-ring{--rs-p:var(--score);position:relative;width:clamp(92px,11vw,118px);aspect-ratio:1;flex:0 0 auto;display:grid;place-items:center;border-radius:50%;background:conic-gradient(var(--rs-gold) var(--rs-p),rgba(127,127,127,.2) 0);box-shadow:0 0 26px -6px rgba(255,200,87,.5);animation:rsRing 1.2s cubic-bezier(.2,.8,.2,1) .2s backwards}
+.rs-ring:before{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--bg2)}
+:root[data-t=paper] .rs-ring:before{background:#fff}
+.rs-ring>div{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px}
+.rs-ring b{font-size:clamp(28px,3.6vw,36px);line-height:1;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.rs-ring b i{font-style:normal;font-size:.46em;letter-spacing:0;color:var(--rs-gold);margin-left:1px}
+.rs-ring small{font-size:9px;font-weight:900;letter-spacing:.14em;color:var(--tx2)}
+.rs-copy{min-width:0}
+.rs-eyebrow{display:block;font-size:12px;font-weight:900;letter-spacing:.16em;color:var(--rs-gold)}
+.rs-copy h1{margin:4px 0 11px;font-size:clamp(26px,3.8vw,40px);line-height:1.1;letter-spacing:-.05em}
+.rs-chips{display:flex;flex-wrap:wrap;gap:9px}
+.rs-chip{display:inline-flex;align-items:baseline;gap:7px;padding:9px 15px;border-radius:14px;background:rgba(127,127,127,.12);border:1px solid var(--bd);color:var(--tx);text-decoration:none;white-space:nowrap}
+.rs-chip b{font-size:18px;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.rs-chip small{font-size:13px;font-weight:700;color:var(--tx2)}
+.rs-chip-link{align-items:center;gap:5px;font-size:15px;font-weight:800;color:var(--rs-gold);border-color:rgba(255,45,61,.5);background:rgba(255,45,61,.07);transition:transform .2s,border-color .2s,background .2s}
+.rs-chip-link:hover{transform:translateY(-2px);border-color:var(--rs-red);background:rgba(255,45,61,.14)}
+.rs-xp{display:grid;justify-items:center;gap:4px;min-width:clamp(104px,12vw,124px);padding:clamp(12px,1.5vw,16px) clamp(16px,2vw,24px);border-radius:20px;color:#2a1700;background:linear-gradient(145deg,#ffe29a,#ffb43a 55%,#e8841a);box-shadow:0 12px 30px rgba(255,160,40,.38),inset 0 1px 0 rgba(255,255,255,.55);animation:rsPop .7s cubic-bezier(.2,1.3,.3,1) .35s both}
+.rs-xp b{font-size:clamp(28px,3.4vw,38px);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.rs-xp small{font-size:10px;font-weight:900;letter-spacing:.14em;opacity:.78}
+
+/* Card 2 — Mistakes Exam */
+.rs-mistakes{position:relative;overflow:hidden;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(14px,2vw,22px);margin:0 0 14px;padding:clamp(14px,1.8vw,20px) clamp(16px,2.2vw,28px) clamp(14px,1.8vw,20px) clamp(16px,1.8vw,20px);border-radius:22px;text-decoration:none;color:var(--tx);border:1px solid rgba(255,45,61,.42);
+ background:radial-gradient(90% 190% at 100% 50%,rgba(255,45,61,.2),transparent 60%),radial-gradient(70% 140% at 0% 0%,rgba(255,45,61,.12),transparent 60%),linear-gradient(135deg,var(--card),var(--bg2));
+ box-shadow:0 14px 34px rgba(0,0,0,.25),0 0 34px -12px rgba(255,45,61,.5);transition:transform .25s,border-color .25s,box-shadow .25s;animation:rsIn .6s cubic-bezier(.2,.8,.2,1) .08s both}
+:root[data-t=paper] .rs-mistakes{background:radial-gradient(90% 190% at 100% 50%,rgba(215,15,32,.12),transparent 60%),linear-gradient(135deg,#fff,var(--bg2));box-shadow:0 12px 30px rgba(60,10,14,.1)}
+.rs-mistakes:hover{transform:translateY(-3px);border-color:var(--rs-red);box-shadow:0 18px 40px rgba(0,0,0,.3),0 0 42px -8px rgba(255,45,61,.65)}
+.rs-mi{width:clamp(46px,5vw,58px);aspect-ratio:1;display:grid;place-items:center;border-radius:17px;color:#fff;background:linear-gradient(145deg,#ff3b4a,#d80f22);box-shadow:0 10px 24px rgba(255,31,45,.42),inset 0 1px 0 rgba(255,255,255,.28)}
+.rs-mi svg{width:56%;height:56%}
+.rs-mtext{display:grid;gap:5px;min-width:0;justify-items:start}
+.rs-pill{font-style:normal;display:inline-block;padding:3px 12px;border-radius:99px;font-size:11px;font-weight:900;letter-spacing:.16em;color:#ff5a62;background:rgba(255,45,61,.12);border:1px solid rgba(255,45,61,.45)}
+:root[data-t=paper] .rs-pill{color:#b60b1a}
+.rs-mtext b{font-size:clamp(18px,2.2vw,23px);line-height:1.15;letter-spacing:-.04em}
+.rs-mtext small{font-size:clamp(12px,1.3vw,14px);color:var(--tx2);line-height:1.4}
+.rs-cta{display:inline-flex;align-items:center;gap:6px;padding:12px 22px;border-radius:13px;font-size:14px;font-weight:800;white-space:nowrap;color:#fff;background:linear-gradient(135deg,#ff3342,#e2111f);box-shadow:0 10px 24px rgba(255,31,45,.42),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .2s,box-shadow .2s}
+.rs-cta span{display:inline-block;transition:transform .2s}
+.rs-mistakes:hover .rs-cta{box-shadow:0 14px 30px rgba(255,31,45,.55),inset 0 1px 0 rgba(255,255,255,.25)}
+.rs-mistakes:hover .rs-cta span{transform:translateX(4px)}
+
+/* Card 3 — the existing .lbm leaderboard strip follows; only its spacing is aligned here */
+.rs-mistakes+.lbm.compact{margin-top:0}
+
+@keyframes rsIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes rsPop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
+@keyframes rsRing{from{--rs-p:0%}to{--rs-p:var(--score)}}
+
+/* Tablets & phones */
+@media(max-width:800px){
+ .rs-hero{grid-template-columns:auto minmax(0,1fr);gap:14px;padding:16px;border-radius:20px}
+ .rs-xp{grid-column:1/-1;grid-auto-flow:column;justify-content:center;align-items:baseline;gap:9px;padding:10px 16px;border-radius:15px}
+ .rs-xp b{font-size:26px}
+ .rs-mistakes{grid-template-columns:auto minmax(0,1fr);gap:12px;padding:14px;border-radius:18px}
+ .rs-cta{grid-column:1/-1;justify-content:center;padding:12px 18px}
+}
+@media(max-width:520px){
+ .rs-ring{width:84px}.rs-ring:before{inset:7px}.rs-ring b{font-size:23px}.rs-ring small{font-size:7.5px;letter-spacing:.1em}
+ .rs-copy h1{font-size:23px;margin-bottom:9px}
+ .rs-eyebrow{font-size:10.5px}
+ .rs-chips{gap:6px}
+ .rs-chip{padding:7px 10px;gap:5px}.rs-chip b{font-size:15px}.rs-chip small{font-size:11px}.rs-chip-link{font-size:12.5px}
+ .rs-mtext b{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){
+ .rs-hero,.rs-mistakes,.rs-xp,.rs-ring{animation:none!important}
+ .rs-mistakes,.rs-cta,.rs-cta span,.rs-chip-link{transition:none!important}
+}

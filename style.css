@@ -5807,3 +5807,8 @@ h1.exam-title .exam-q{font-size:16px;font-weight:800;letter-spacing:0;padding:5p
  .pf2-stats small{font-size:.54rem;letter-spacing:0;line-height:1.25;text-transform:none;white-space:normal}
 }
 @media(max-width:800px){#nav .mobile-dock{gap:0;padding:0}#nav .mobile-dock a,#nav .mobile-dock button{padding:2px 0;font-size:7.2px}#nav .mobile-dock a>span:last-child,#nav .mobile-dock button>span:last-child{text-overflow:clip}}
+
+/* ===== v3.12 · Hero: no card behind it ===== */
+.hero2,:root[data-t=paper] .hero2{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+@media(min-width:901px){.hero2{padding-left:0!important;padding-right:0!important}}
+.hero2 .h2-grid,.hero2 .h2-blob{display:none!important}

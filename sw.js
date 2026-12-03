@@ -17,7 +17,7 @@ const SHELL = [
   'cloud-data.js?v=3.02',
   'script.js?v=3.12',
   'public-profile.js?v=3.01',
-  'leaderboard.js?v=3.03',
+  'leaderboard.js?v=3.12',
   'iba-data.js',
   'hsc-data.js',
   'ckruet-data.js',

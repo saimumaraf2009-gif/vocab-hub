@@ -5712,3 +5712,11 @@ h1.exam-title .exam-q{font-size:16px;font-weight:800;letter-spacing:0;padding:5p
 @container eftd (max-width:300px){.eft-duo .eft-units{grid-template-columns:1fr}}
 @media(max-width:900px){.eft-duo{grid-template-columns:1fr;gap:26px}}
 @media(max-width:800px){.eft-duo .eft-banner{padding:0}}
+/* v3.12 · center the heading block of each book */
+.eft-duo .eft-copy{display:flex;flex-direction:column;align-items:center;text-align:center}
+.eft-duo .eft-copy h2{margin-left:auto;margin-right:auto}
+.eft-duo .eft-copy p{margin-left:auto;margin-right:auto}
+.eft-duo .eft-copy .row{justify-content:center}
+.eft-duo{margin-top:34px}
+@media(max-width:800px){.eft-duo{margin-top:26px}}
+.v-dash>.lbm{margin:0 0 26px}

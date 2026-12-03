@@ -160,7 +160,7 @@
     } finally {
       LB.loading = false;
       LB.at = Date.now();
-      if (/^#(leaderboard|practice|arcade|play)$/.test(location.hash) && typeof render === 'function') render();
+      if (/^(#(leaderboard|practice|arcade|dash)?)?$/.test(location.hash) && typeof render === 'function') render();
     }
   }
 

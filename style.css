@@ -6028,7 +6028,7 @@ h1.exam-title .exam-q{font-size:16px;font-weight:800;letter-spacing:0;padding:5p
 }
 
 /* laptop/desktop: hide 'Every VocabHub tab, at a glance' block */
-@media(min-width:1181px){.explore-wrap{display:none!important}}
+@media(min-width:801px){.explore-wrap{display:none!important}}
 
 /* Past-question-bank cards now use the Practice card shell (prcCard) */
 .iba-map .p-strip{display:grid;place-items:center}

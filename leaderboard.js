@@ -384,7 +384,7 @@
   hcss.textContent = `
   /* v3.19 compact home leaderboard: one flat, card-less block (standing | top learners), no step tiles */
   .lbh{margin:0 0 20px;gap:10px}
-  .lbh-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .lbh-head{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px}
   .lbh-head h2{margin:4px 0 3px;font-size:clamp(22px,2.4vw,28px);letter-spacing:-.04em}
   .lbh-head .sub{margin:0}
   .lbh-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:0;align-items:stretch;border-top:1px solid var(--bd);padding-top:14px}

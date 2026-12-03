@@ -379,6 +379,92 @@
       '<div class="lbx">' + me + body + '</div>';
   };
 
+  /* ---- Detailed leaderboard block for the Dashboard (v3.12) ---- */
+  const hcss = document.createElement('style');
+  hcss.textContent = `
+  .lbh{margin:0 0 28px;gap:14px}
+  .lbh-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .lbh-head h2{margin:4px 0 4px;font-size:clamp(22px,2.6vw,30px);letter-spacing:-.04em}
+  .lbh-head .sub{margin:0}
+  .lbh-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:14px;align-items:stretch}
+  .lbh .lbx-me{grid-template-columns:auto minmax(0,1fr);padding:22px 24px!important;gap:18px;align-content:center}
+  .lbh .lbx-medal{width:84px;height:84px;border-radius:24px}.lbh .lbx-medal b{font-size:1.8rem}
+  .lbh .lbx-me-main h2{font-size:1.35rem}
+  .lbh .lbx-xp{grid-column:1/-1;display:flex;align-items:baseline;gap:10px;text-align:left;padding-top:14px;border-top:1px solid var(--bd)}
+  .lbh .lbx-xp b{font-size:2rem}
+  .lbh .lbx-prog{max-width:none}
+  .lbh .lbx-board{padding:16px 16px 14px!important;display:flex;flex-direction:column}
+  .lbh .lbx-list{gap:7px;flex:1}
+  .lbh .lbx-row{grid-template-columns:34px 40px minmax(0,1fr) auto;gap:11px;padding:9px 13px}
+  .lbh .lbx-row:hover{transform:none}
+  .lbh .lbx-row .av{width:38px;height:38px;font-size:.88rem}
+  .lbh .lbx-rk.r1{color:var(--gold)}.lbh .lbx-rk.r2{color:var(--silver)}.lbh .lbx-rk.r3{color:var(--bronze)}
+  .lbh-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:.78rem;color:var(--tx2)}
+  .lbh-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .lbh-step{display:flex;align-items:flex-start;gap:11px;padding:12px 14px;border-radius:16px;border:1px solid var(--bd);background:rgba(127,127,127,.06)}
+  .lbh-step i{font-style:normal;flex:0 0 auto;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:.85rem;color:var(--gold);background:rgba(255,200,87,.12)}
+  .lbh-step b{display:block;font-size:.84rem}.lbh-step small{display:block;margin-top:2px;color:var(--tx2);font-size:.72rem;line-height:1.45}
+  @media(max-width:900px){.lbh-grid{grid-template-columns:1fr}.lbh-steps{grid-template-columns:1fr}}`;
+  document.head.appendChild(hcss);
+
+  window.lbHome = function () {
+    const A = auth();
+    const client = A && A.getClient && A.getClient();
+    const user = A && A.getUser && A.getUser();
+    if (!A || !client) return '';
+    if (!LB.loading && Date.now() - LB.at > 60000) loadBoard();
+    if (LB.error) return '';
+    const head = '<div class="lbh-head"><div><span class="eyebrow">COMMUNITY · CONSISTENCY · GROWTH</span><h2>Leaderboard</h2>' +
+      '<p class="sub">See where you stand among learners, ranked by XP you earn.</p></div>' +
+      '<a class="text-link" href="#leaderboard">View full leaderboard ↗</a></div>';
+    if (!LB.at) return '<section class="lbx lbh" aria-hidden="true">' + head + '<div class="lbh-grid"><div class="lbx-sk" style="height:200px"></div><div class="lbx-sk" style="height:200px"></div></div></section>';
+    const rows = LB.rows;
+    const idx = user ? rows.findIndex(r => r.id === user.id) : -1;
+    const meRow = user && LB.meFor === user.id ? (idx >= 0 ? rows[idx] : LB.me) : null;
+    const xp = meRow ? Math.max(Number(meRow.xp) || 0, 0) : 0;
+    const L = lvl(xp);
+    const topXP = rows.length ? (rows[0].xp || 1) : 1;
+    const myName = (meRow && meRow.display_name) || (user && user.user_metadata && user.user_metadata.display_name) || (user && user.email ? String(user.email).split('@')[0] : '') || 'Learner';
+    let rank = '<small>RANK</small><b>—</b>', chips = '', sub;
+    if (!user) {
+      sub = 'Sign in to earn XP and claim your place on the board.';
+    } else if (idx >= 0) {
+      rank = '<small>RANK</small><b>#' + (idx + 1) + '</b>';
+      sub = 'Out of ' + rows.length + ' ranked learner' + (rows.length > 1 ? 's' : '') + '.';
+      if (idx > 0) {
+        const ah = rows[idx - 1];
+        chips += '<span class="lbx-chip gold">⬆ ' + fmt(Math.max(1, (ah.xp || 0) - xp + 1)) + ' XP to pass ' + esc(ah.display_name || 'Learner') + '</span>';
+      } else chips += '<span class="lbx-chip gold">👑 You are leading the board</span>';
+    } else {
+      sub = 'Keep practising to enter the top 100.';
+      chips += '<span class="lbx-chip">Earn XP to enter the top 100</span>';
+    }
+    chips += '<span class="lbx-chip">' + esc(L.name) + '</span>';
+    const prog = user ? (L.next
+      ? '<div class="lbx-prog"><div class="lbx-prog-top"><span>Level progress</span><span>' + fmt(L.next - xp) + ' XP to next level</span></div><div class="lbx-bar"><i style="width:' + L.pct + '%"></i></div></div>'
+      : '<div class="lbx-prog"><div class="lbx-prog-top"><span>Level progress</span><span>Max level reached</span></div><div class="lbx-bar"><i style="width:100%"></i></div></div>') : '';
+    const me = '<a class="card lbx-me" href="#leaderboard" style="text-decoration:none;color:inherit"><div class="lbx-medal"><div>' + rank + '</div></div>' +
+      '<div class="lbx-me-main"><span class="eyebrow">YOUR STANDING</span><h2>' + esc(user ? myName : 'Join the leaderboard') + '</h2><p class="lbx-sub">' + sub + '</p>' +
+      '<div class="lbx-chips">' + chips + '</div>' + prog + '</div>' +
+      '<div class="lbx-xp"><b>' + fmt(xp) + '</b><small>TOTAL XP</small></div></a>';
+    let list;
+    if (!rows.length) list = '<div class="lbx-msg"><div class="ic">♛</div><b>The throne is empty</b><span>No scores yet. Earn XP to be the first on the board.</span></div>';
+    else list = '<div class="lbx-list">' + rows.slice(0, 5).map((r, i) => {
+      const mine = user && r.id === user.id;
+      return '<div class="lbx-row' + (mine ? ' me' : '') + '" role="button" tabindex="0" onclick="lbOpen(\'' + r.id + '\')" onkeydown="if(event.key===\'Enter\')lbOpen(\'' + r.id + '\')" style="--w:' + Math.max(4, Math.round((r.xp || 0) / topXP * 100)) + '%">' +
+        '<i class="fill"></i><span class="lbx-rk r' + (i + 1) + '">' + (i < 3 ? ['🥇', '🥈', '🥉'][i] : i + 1) + '</span><span class="av"><em>' + initials(r.display_name) + '</em>' + avatar(r) + '</span>' +
+        '<span class="lbx-who"><b>' + esc(r.display_name || 'Learner') + (mine ? '<span class="you">YOU</span>' : '') + '</b><small>' + esc([r.institution, lvName(r.xp)].filter(Boolean).join(' · ')) + '</small></span>' +
+        '<span class="lbx-pts">' + fmt(r.xp) + ' <small>XP</small></span></div>';
+    }).join('') + '</div>';
+    const board = '<div class="card lbx-board"><div class="lbx-bh"><div><h3>Top learners</h3><small>' + (LB.at ? 'Updated ' + ago(LB.at) : 'Live') + ' · ranked by earned XP</small></div>' +
+      '<button class="lbx-refresh' + (LB.loading ? ' spin' : '') + '" onclick="lbRefresh()"><span>↻</span> Refresh</button></div>' + list +
+      '<div class="lbh-foot"><span>' + (rows.length ? 'Top ' + Math.min(5, rows.length) + ' of ' + rows.length : '') + '</span><a class="btn pri" href="#leaderboard">Open full leaderboard ↗</a></div></div>';
+    const steps = '<div class="lbh-steps"><div class="lbh-step"><i>1</i><div><b>Practice daily</b><small>Every correct answer in games and quizzes earns XP.</small></div></div>' +
+      '<div class="lbh-step"><i>2</i><div><b>Keep your streak</b><small>Short, regular sessions climb faster than rare long ones.</small></div></div>' +
+      '<div class="lbh-step"><i>3</i><div><b>Climb the board</b><small>Tap any learner to see their level and public profile.</small></div></div></div>';
+    return '<section class="lbx lbh">' + head + '<div class="lbh-grid">' + me + board + '</div>' + steps + '</section>';
+  };
+
   // XP reaches the server through the normal account-data save (a database trigger recomputes it),
   // so there is nothing to push from this page.
 })();

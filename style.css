@@ -5729,7 +5729,6 @@ h1.exam-title .exam-q{font-size:16px;font-weight:800;letter-spacing:0;padding:5p
 .topnav-dropdown:hover .topnav-menu,.topnav-dropdown:focus-within .topnav-menu,.topnav-dropdown.open .topnav-menu{transition-delay:0s}
 .topnav-dropdown--tools .topnav-menu,.topnav-dropdown--progress .topnav-menu{left:50%;margin-left:-107px}
 .topnav-dropdown--tools .topnav-menu{left:auto;right:0;margin-left:0}
-@media(min-width:801px){.topbar .top-user-link{display:none}}
 @media(max-width:1180px) and (min-width:801px){
  .topnav-link-admission,.topnav-link-leaderboard{display:inline-flex}
  .topbar-brand>span{display:none}
@@ -5747,3 +5746,11 @@ h1.exam-title .exam-q{font-size:16px;font-weight:800;letter-spacing:0;padding:5p
  .topnav-caret{display:none}
  .topbar .xp-chip{padding:0 7px}
 }
+
+/* v3.12 · profile pill (photo + name) beside XP */
+.topbar .top-user-link{padding-left:5px}
+.topbar .top-user-link .top-user-av{width:28px;height:28px;border-radius:50%;object-fit:cover;flex:0 0 auto;border:1px solid rgba(255,90,98,.4);background:var(--bg2)}
+@media(max-width:800px){.topbar .top-user-link{gap:6px}.topbar .top-user-link .top-user-av{width:24px;height:24px}}
+@media(max-width:390px){.topbar .top-user-link{max-width:56px}.topbar .top-user-link span{display:none}.topbar .top-user-link .top-user-av{width:22px;height:22px}}
+.v-dash>.lbh{margin-bottom:28px}
+.lbh .btn{text-decoration:none}

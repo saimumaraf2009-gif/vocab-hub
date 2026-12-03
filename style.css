@@ -5654,3 +5654,47 @@ h1.exam-title .exam-q{font-size:16px;font-weight:800;letter-spacing:0;padding:5p
  .rs-hero,.rs-mistakes,.rs-xp,.rs-ring{animation:none!important}
  .rs-mistakes,.rs-cta,.rs-cta span,.rs-chip-link{transition:none!important}
 }
+
+/* ===== v3.11 · Two cards on one row (Practice: leaderboard + mistakes · Result: Mistakes Exam + leaderboard) ===== */
+.duo-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:14px;align-items:stretch;margin:0 0 16px}
+.duo-cell{container:duo/inline-size;min-width:0;display:flex}
+.duo-cell:empty{display:none}
+.duo-cell>*{flex:1 1 auto;min-width:0;margin:0!important}
+.duo-cell>.lbm-sk{height:100%}
+@media(max-width:640px){.duo-row{gap:10px}}
+
+/* Leaderboard strip inside a half-width cell */
+@container duo (max-width:700px){
+ .lbm{gap:14px;padding:14px 16px}
+ .lbm-rank{width:60px;height:60px;border-radius:17px}.lbm-rank b{font-size:22px}
+ .lbm-line{font-size:16px}.lbm-sub{font-size:12px}
+ .lbm-t{min-width:44px;padding:6px 6px}.lbm-t em{width:26px;height:26px;font-size:11px}
+ .lbm-go{display:none}
+}
+@container duo (max-width:560px){
+ .lbm{grid-template-columns:auto minmax(0,1fr)}
+ .lbm-top{display:none}
+}
+/* Mistakes Exam card (result) inside a half-width cell */
+@container duo (max-width:700px){
+ .rs-mistakes{gap:13px;padding:14px 16px}
+ .rs-mi{width:48px;border-radius:15px}
+ .rs-mtext b{font-size:18px}.rs-mtext small{font-size:12px}
+ .rs-cta{padding:10px 16px;font-size:13px}
+}
+@container duo (max-width:560px){
+ .rs-mistakes{grid-template-columns:auto minmax(0,1fr)}
+ .rs-cta{grid-column:1/-1;justify-content:center}
+}
+/* Mistakes banner (practice) inside a half-width cell */
+@container duo (max-width:700px){
+ .mist-banner-v2{padding:15px 16px!important;gap:13px!important}
+ .mist-banner-v2 .mb-ic{width:48px;height:48px;border-radius:15px}
+ .mist-banner-v2 .mb-copy b{font-size:17px}
+ .mist-banner-v2 .mb-copy small{white-space:normal}
+ .mb-cta{font-size:13px;padding:10px 14px}
+}
+@container duo (max-width:560px){
+ .mist-banner-v2{grid-template-columns:auto minmax(0,1fr)}
+ .mist-banner-v2 .mb-cta{grid-column:1/-1;justify-content:center}
+}

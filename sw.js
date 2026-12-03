@@ -1,21 +1,21 @@
-/* VocabHub service worker — v3.10-result-cards
+/* VocabHub service worker — v3.11-duo-cards
    - Precaches the app shell so the app opens instantly and works offline.
    - Pages: network-first (new versions arrive automatically), cache fallback offline.
    - Static files: stale-while-revalidate.
    - vocabulary.json: network-first with cache fallback (script.js also embeds an offline copy).
    - Google Fonts: runtime cached. */
-const VERSION = 'v3.10-result-cards';
+const VERSION = 'v3.11-duo-cards';
 const SHELL_CACHE = 'vocabhub-shell-' + VERSION;
 const RUNTIME_CACHE = 'vocabhub-runtime-' + VERSION;
 
 const SHELL = [
   './',
   'index.html',
-  'style.css?v=3.10-result-cards',
+  'style.css?v=3.11-duo-cards',
   'supabase-config.js',
   'supabase-auth.js?v=3.05',
   'cloud-data.js?v=3.02',
-  'script.js?v=3.10',
+  'script.js?v=3.11',
   'public-profile.js?v=3.01',
   'leaderboard.js?v=3.03',
   'iba-data.js',

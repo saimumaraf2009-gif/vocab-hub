@@ -458,7 +458,7 @@
     }).join('') + '</div>';
     const board = '<div class="card lbx-board"><div class="lbx-bh"><div><h3>Top learners</h3><small>' + (LB.at ? 'Updated ' + ago(LB.at) : 'Live') + ' · ranked by earned XP</small></div>' +
       '<button class="lbx-refresh' + (LB.loading ? ' spin' : '') + '" onclick="lbRefresh()"><span>↻</span> Refresh</button></div>' + list +
-      '<div class="lbh-foot"><span>' + (rows.length ? 'Top ' + Math.min(5, rows.length) + ' of ' + rows.length : '') + '</span><a class="btn pri" href="#leaderboard">Open full leaderboard ↗</a></div></div>';
+      '<div class="lbh-foot"><span>' + (rows.length ? 'Top ' + Math.min(5, rows.length) + ' of ' + rows.length : '') + '</span><a class="pbtn pbtn-main" href="#leaderboard"><span>Open full leaderboard</span><svg class="pb-ar" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a></div></div>';
     const steps = '<div class="lbh-steps"><div class="lbh-step"><i>1</i><div><b>Practice daily</b><small>Every correct answer in games and quizzes earns XP.</small></div></div>' +
       '<div class="lbh-step"><i>2</i><div><b>Keep your streak</b><small>Short, regular sessions climb faster than rare long ones.</small></div></div>' +
       '<div class="lbh-step"><i>3</i><div><b>Climb the board</b><small>Tap any learner to see their level and public profile.</small></div></div></div>';

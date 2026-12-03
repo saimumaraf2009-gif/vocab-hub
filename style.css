@@ -5937,3 +5937,39 @@ h1.exam-title .exam-q{font-size:16px;font-weight:800;letter-spacing:0;padding:5p
 .vh-ctg .ctg-ray{stroke:var(--ac2);stroke-dasharray:2 7;opacity:.7}
 @media(max-width:800px){.vh-ctg{opacity:.2}}
 @media(forced-colors:active){.vh-ctg{display:none}}
+
+/* v3.17 premium action buttons — one red language: dark glass, red border, red text, soft (not pill) corners */
+.pbtn{--gc:var(--ac2);position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:11px 22px;border-radius:12px;border:1px solid color-mix(in srgb,var(--ac) 52%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 13%,transparent),color-mix(in srgb,var(--ac) 6%,transparent)),rgba(10,6,8,.55);color:var(--ac2);font:inherit;font-size:11.5px;font-weight:850;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.04);transition:background .2s,color .2s,border-color .2s,transform .2s,box-shadow .2s}
+.pbtn svg{width:13px;height:13px;flex:none;fill:currentColor;transition:transform .2s}
+.pbtn svg:not(.pb-ar){animation:arcCue 1.4s ease-in-out infinite}
+.pbtn svg.pb-ar{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pbtn:hover,.pbtn:focus-visible{background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 26%,transparent),color-mix(in srgb,var(--ac) 14%,transparent)),rgba(10,6,8,.55);color:#fff;border-color:var(--ac2);transform:translateY(-1px);box-shadow:0 10px 24px -12px var(--ac);outline:none}
+.pbtn:hover svg.pb-ar,.pbtn:focus-visible svg.pb-ar{transform:translate(2px,-2px)}
+.pbtn:hover svg:not(.pb-ar){transform:translateX(3px);animation:none}
+.pbtn:active{transform:translateY(0) scale(.98)}
+.pbtn:focus-visible{outline:2px solid var(--ac2);outline-offset:3px}
+:root[data-t=paper] .pbtn{color:var(--ac);background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 10%,transparent),color-mix(in srgb,var(--ac) 4%,transparent)),rgba(255,255,255,.7)}
+:root[data-t=paper] .pbtn:hover,:root[data-t=paper] .pbtn:focus-visible{color:#fff;background:var(--ac)}
+.eft-copy .row .pbtn{min-height:44px}
+.aqb-head .pbtn{margin-top:6px}
+.lbh-foot .pbtn{min-height:40px;padding:9px 18px}
+@media(max-width:800px){
+ .eft-copy .row .pbtn{width:100%;padding:11px 10px;letter-spacing:.11em;font-size:10.5px}
+ .pbtn{letter-spacing:.13em}
+}
+@media(max-width:380px){.eft-copy .row .pbtn{letter-spacing:.07em}}
+@media(prefers-reduced-motion:reduce){.pbtn svg{animation:none!important}.pbtn{transition:none}}
+
+/* v3.17 desktop top-nav: bigger tab text (only >=1181px, where all tabs have room) */
+@media(min-width:1181px){
+ .topnav-link,.topnav-trigger{font-size:13.5px;font-weight:650;gap:8px;padding:0 13px;min-height:42px}
+ .topnav-dropdown--label .topnav-trigger{font-size:12px;letter-spacing:.08em;padding:0 14px}
+ .topnav-link .topnav-ic,.topnav-link .topnav-ic .ic{width:18px;height:18px}
+ .topnav-menu .topnav-link{font-size:13px;min-height:42px}
+ .topnav-main{gap:2px}
+}
+@media(min-width:1500px){
+ .topnav-link,.topnav-trigger{font-size:14.5px;padding:0 16px}
+ .topnav-dropdown--label .topnav-trigger{font-size:12.5px;padding:0 16px}
+ .topnav-menu .topnav-link{font-size:13.5px}
+}

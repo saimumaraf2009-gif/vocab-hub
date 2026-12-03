@@ -6004,3 +6004,25 @@ h1.exam-title .exam-q{font-size:16px;font-weight:800;letter-spacing:0;padding:5p
  .aqb-head p{max-width:none;white-space:nowrap}
 }
 @media(min-width:801px) and (max-width:1100px){.aqb-head p{font-size:12px}}
+
+/* v3.20 book banners: "View units" + practice buttons ALWAYS sit side-by-side in one row (phones included) */
+.eft-copy .row,.eft-duo .eft-copy .row{flex-wrap:nowrap}
+@media(max-width:800px){
+ .eft-copy .row,.eft-duo .eft-copy .row{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px;width:100%}
+ .eft-copy .row .pbtn{width:100%;min-width:0;white-space:nowrap;gap:6px;padding:11px 6px;letter-spacing:.05em;font-size:10px}
+ .eft-copy .row .pbtn svg{width:11px;height:11px}
+}
+@media(max-width:380px){
+ .eft-copy .row .pbtn{letter-spacing:.02em;font-size:9.5px;padding:10px 4px;gap:5px}
+}
+
+/* v3.20 home hero: the description stays on ONE line on laptop/desktop (font scales down to fit) */
+@media(min-width:901px){
+ .hero2 .h2-copy>p{max-width:none;white-space:nowrap}
+}
+@media(min-width:901px) and (max-width:1100px){
+ .hero2 .h2-copy>p{font-size:clamp(8.5px,.94vw,11px)}
+}
+@media(min-width:1101px) and (max-width:1279px){
+ .hero2 .h2-copy>p{font-size:13.5px}
+}

@@ -6384,3 +6384,194 @@ body{font-family:var(--font)}
   .hero2 .h2-actions .h2-sec{padding-top:7px;padding-bottom:7px;gap:4px}
   .hero2 .h2-actions .h2-sec .h2-bic{width:26px;height:26px}
 }
+
+/* v3.32 · Light theme hero contrast and surface repair */
+:root[data-t="paper"] .hero2{
+  color:var(--tx,#241b20)!important;
+  background:
+    radial-gradient(ellipse at 86% 42%,rgba(255,105,118,.13),transparent 42%),
+    linear-gradient(125deg,#fff9f7 0%,#fff 52%,#f4f7ff 100%)!important;
+  border:1px solid rgba(120,70,70,.12)!important;
+  border-radius:24px!important;
+  box-shadow:0 14px 36px rgba(50,25,30,.08)!important;
+}
+:root[data-t="paper"] .hero2 h1{color:#251a20!important}
+:root[data-t="paper"] .hero2 h1 em{
+  background:linear-gradient(90deg,#d92e43,#a92d64)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+  color:transparent!important;-webkit-text-fill-color:transparent!important;
+}
+:root[data-t="paper"] .hero2 .h2-copy>p,
+:root[data-t="paper"] .hero2 p{color:#62565d!important}
+:root[data-t="paper"] .hero2 .h2-eyebrow{color:#b42b40!important}
+:root[data-t="paper"] .hero2 .h2-side{color:#55434a}
+:root[data-t="paper"] .hero2 .h2-actions .h2-start{color:#fff!important;box-shadow:0 8px 20px rgba(190,35,55,.18)!important}
+:root[data-t="paper"] .hero2 .h2-actions .h2-sec{
+  color:#30252b!important;background:rgba(255,255,255,.82)!important;
+  border-color:rgba(90,50,60,.15)!important;
+  box-shadow:0 5px 16px rgba(45,25,30,.06),inset 0 1px 0 rgba(255,255,255,.95)!important;
+}
+:root[data-t="paper"] .hero2 .h2-actions .h2-sec .h2-bic{background:color-mix(in srgb,var(--bc) 13%,white)!important}
+:root[data-t="paper"] .hero2 .h2-actions .h2-sec:hover{background:#fff!important;box-shadow:0 8px 20px rgba(45,25,30,.1)!important}
+@media(max-width:800px){:root[data-t="paper"] .hero2{border-radius:20px!important}}
+
+/* ===== v3.33 · Light theme dashboard hero: readable, balanced and cache-refreshed ===== */
+:root[data-t="paper"] .hero2{
+  color:#2b2228!important;
+  background:
+    radial-gradient(ellipse at 83% 16%,rgba(246,157,169,.20),transparent 39%),
+    radial-gradient(ellipse at 8% 94%,rgba(224,177,161,.13),transparent 38%),
+    linear-gradient(125deg,#fffaf8 0%,#fff 54%,#f7f5fb 100%)!important;
+  border:1px solid rgba(112,67,77,.14)!important;
+  border-radius:25px!important;
+  box-shadow:0 16px 42px rgba(64,34,42,.09),inset 0 1px 0 rgba(255,255,255,.96)!important;
+  padding:clamp(22px,2.7vw,38px)!important;
+}
+:root[data-t="paper"] .hero2 h1{
+  color:#292027!important;
+  text-shadow:none!important;
+}
+:root[data-t="paper"] .hero2 h1 em{
+  background:linear-gradient(95deg,#d92f48 0%,#b42c62 100%)!important;
+  -webkit-background-clip:text!important;
+  background-clip:text!important;
+  color:transparent!important;
+  -webkit-text-fill-color:transparent!important;
+}
+:root[data-t="paper"] .hero2 p{color:#62545b!important}
+:root[data-t="paper"] .hero2 .h2-eyebrow{
+  color:#ad2b40!important;
+  background:rgba(215,15,32,.075)!important;
+  border-color:rgba(190,35,55,.22)!important;
+}
+:root[data-t="paper"] .hero2 .h2-eyebrow .vh-heritage-icon{color:#b5364a!important}
+
+/* Give the animated learning scene a calm surface of its own. */
+:root[data-t="paper"] .hero2 .h2-side{
+  min-width:0;
+  padding:clamp(10px,1.35vw,17px)!important;
+  border:1px solid rgba(112,67,77,.11)!important;
+  border-radius:21px!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(255,250,250,.62))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 10px 28px rgba(64,34,42,.055)!important;
+}
+:root[data-t="paper"] .hero2 .vh-showcase{color:#32272d!important}
+:root[data-t="paper"] .hero2 .vh-tour-stage:before{
+  background:radial-gradient(ellipse at 50% 48%,rgba(220,69,91,.09),transparent 68%)!important;
+  opacity:1!important;
+}
+
+/* Library scene */
+:root[data-t="paper"] .hero2 .vh-scene-kicker{color:#82727a!important}
+:root[data-t="paper"] .hero2 .vh-scene-kicker b{color:#b7354c!important}
+:root[data-t="paper"] .hero2 .vh-word-overline,
+:root[data-t="paper"] .hero2 .vh-practice-prompt>span,
+:root[data-t="paper"] .hero2 .vh-arcade-copy>span,
+:root[data-t="paper"] .hero2 .vh-word-reveal>span{color:#76666e!important}
+:root[data-t="paper"] .hero2 .vh-primary-word h2{
+  color:#2c2228!important;
+  text-shadow:none!important;
+}
+:root[data-t="paper"] .hero2 .vh-primary-word p{color:#b32d4b!important}
+:root[data-t="paper"] .hero2 .vh-orbit-word{color:#62535a!important}
+:root[data-t="paper"] .hero2 .vh-orbit-word-3{color:#817179!important}
+:root[data-t="paper"] .hero2 .vh-word-count,
+:root[data-t="paper"] .hero2 .vh-scene-foot{color:#73646c!important}
+:root[data-t="paper"] .hero2 .vh-scene-foot i{background:#c34b60!important}
+
+/* Practice and arcade scenes (these are also shown by the hero's scene switcher). */
+:root[data-t="paper"] .hero2 .vh-practice-prompt h3,
+:root[data-t="paper"] .hero2 .vh-arcade-copy h3{color:#30252b!important}
+:root[data-t="paper"] .hero2 .vh-practice-prompt h3 em{color:#bd3852!important}
+:root[data-t="paper"] .hero2 .vh-quiz-option{color:#65565d!important}
+:root[data-t="paper"] .hero2 .vh-quiz-option>i{color:#73656d!important}
+:root[data-t="paper"] .hero2 .vh-quiz-option.is-correct{color:#245f49!important}
+:root[data-t="paper"] .hero2 .vh-quiz-option> b{color:#24845c!important}
+:root[data-t="paper"] .hero2 .vh-answer-note{color:#7b6b72!important}
+:root[data-t="paper"] .hero2 .vh-answer-note>b{color:#a92d49!important}
+:root[data-t="paper"] .hero2 .vh-answer-check{color:#176c4b!important;background:rgba(31,145,94,.12)!important}
+:root[data-t="paper"] .hero2 .vh-letter-field>span{
+  color:#33272e!important;
+  text-shadow:none!important;
+}
+:root[data-t="paper"] .hero2 .vh-word-reveal strong{color:#b02f4a!important}
+:root[data-t="paper"] .hero2 .vh-word-reveal>i{color:#bf4057!important}
+:root[data-t="paper"] .hero2 .vh-arcade-foot{
+  color:#8b7c83!important;
+  border-top-color:rgba(105,72,82,.13)!important;
+}
+:root[data-t="paper"] .hero2 .vh-arcade-foot b{color:#b3324d!important}
+
+/* Progress scene */
+:root[data-t="paper"] .hero2 .vh-progress-copy>span,
+:root[data-t="paper"] .hero2 .vh-progress-copy>p,
+:root[data-t="paper"] .hero2 .vh-progress-orb small,
+:root[data-t="paper"] .hero2 .vh-progress-details small,
+:root[data-t="paper"] .hero2 .vh-spark-label,
+:root[data-t="paper"] .hero2 .vh-spark-total{color:#776870!important}
+:root[data-t="paper"] .hero2 .vh-progress-copy>strong,
+:root[data-t="paper"] .hero2 .vh-progress-details b,
+:root[data-t="paper"] .hero2 .vh-progress-orb b{color:#30252b!important}
+:root[data-t="paper"] .hero2 .vh-progress-copy>strong em,
+:root[data-t="paper"] .hero2 .vh-spark-total b{color:#b6334d!important}
+:root[data-t="paper"] .hero2 .vh-progress-ring-track{stroke:rgba(70,48,57,.13)!important}
+:root[data-t="paper"] .hero2 .vh-progress-track-meta{color:#85767c!important}
+:root[data-t="paper"] .hero2 .vh-progress-track-meta b{color:#b6334d!important}
+:root[data-t="paper"] .hero2 .vh-progress-track>i{background:rgba(70,48,57,.12)!important}
+:root[data-t="paper"] .hero2 .vh-progress-details{border-top-color:rgba(105,72,82,.13)!important}
+:root[data-t="paper"] .hero2 .vh-progress-foot{color:#75666e!important}
+
+/* Scene selector and typewriter line */
+:root[data-t="paper"] .hero2 .vh-tour-step{color:#75666e!important}
+:root[data-t="paper"] .hero2 .vh-tour-step>span{color:#77676f!important}
+:root[data-t="paper"] .hero2 .vh-tour-step>i{background:rgba(75,50,60,.13)!important}
+:root[data-t="paper"] .hero2 .vh-tour-step.is-active,
+:root[data-t="paper"] .hero2 .vh-tour-step.is-active>span{color:#30252b!important}
+:root[data-t="paper"] .hero2 .vh-tour-step:focus-visible{outline-color:#b7354c!important}
+:root[data-t="paper"] .hero2 .vh-showcase .h2o-type{
+  color:#5e5057!important;
+  border-top-color:rgba(105,72,82,.13)!important;
+}
+:root[data-t="paper"] .hero2 .vh-showcase .h2o-w{color:#b72e4a!important}
+:root[data-t="paper"] .hero2 .vh-showcase .h2o-caret{background:#b72e4a!important}
+
+/* Light-mode CTA buttons: strong red primary, distinct but quiet secondary actions. */
+:root[data-t="paper"] .hero2 .h2-actions .h2-start{
+  color:#fff!important;
+  background:linear-gradient(135deg,#f04455,#c51b35)!important;
+  border-color:transparent!important;
+  box-shadow:0 9px 22px rgba(190,35,55,.2)!important;
+}
+:root[data-t="paper"] .hero2 .h2-actions .h2-sec{
+  color:#30262c!important;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--bc) 12%,#fff),#fff)!important;
+  border:1px solid color-mix(in srgb,var(--bc) 32%,rgba(104,72,80,.12))!important;
+  box-shadow:0 5px 14px rgba(65,38,46,.055),inset 0 1px 0 rgba(255,255,255,.98)!important;
+}
+:root[data-t="paper"] .hero2 .h2-actions .h2-sec .h2-bic{
+  color:var(--bc)!important;
+  background:color-mix(in srgb,var(--bc) 14%,white)!important;
+}
+@media(hover:hover){
+  :root[data-t="paper"] .hero2 .h2-actions .h2-sec:hover{
+    color:#241b20!important;
+    background:linear-gradient(145deg,color-mix(in srgb,var(--bc) 18%,#fff),#fff)!important;
+    box-shadow:0 8px 18px rgba(65,38,46,.09)!important;
+  }
+}
+
+/* Keep the Chattogram river motif visible but subordinate on the light surface. */
+:root[data-t="paper"] .hero2 .cg-wv1 path{stroke:rgba(143,86,96,.19)!important}
+:root[data-t="paper"] .hero2 .cg-wv2 path{stroke:rgba(191,62,82,.24)!important}
+:root[data-t="paper"] .hero2 .cg-wv3 path{stroke:rgba(143,86,96,.12)!important}
+:root[data-t="paper"] .hero2 .cg-sampan{opacity:.82}
+
+@media(max-width:900px){
+  :root[data-t="paper"] .hero2{padding:23px 20px!important;border-radius:22px!important}
+  :root[data-t="paper"] .hero2 .h2-side{padding:12px!important}
+}
+@media(max-width:560px){
+  :root[data-t="paper"] .hero2{padding:18px 15px!important;border-radius:20px!important}
+  :root[data-t="paper"] .hero2 .h2-side{padding:10px!important;border-radius:17px!important}
+}
+

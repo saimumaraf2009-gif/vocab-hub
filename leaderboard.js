@@ -122,6 +122,42 @@
    .lbx-pod .nm{font-size:.8rem}.lbx-pod .px{font-size:.88rem}.lbx-pod .step{font-size:1.5rem}.lbx-pod.p1 .step{height:100px}.lbx-pod.p2 .step{height:76px}.lbx-pod.p3 .step{height:60px}
    .lbx-board{padding:14px 12px!important}.lbx-row{grid-template-columns:34px 38px 1fr auto;gap:10px;padding:10px 12px}.lbx-row .av{width:36px;height:36px}
   }
+  /* ---- v3.29 Your Standing card (Leaderboard tab): reference design ---- */
+  .lbx-me:not(.lbh-me){grid-template-columns:auto minmax(0,1fr);gap:28px;padding:30px 34px!important;border-radius:30px;border-color:rgba(255,200,87,.36)}
+  .lbx-me:not(.lbh-me) .lbx-medal{width:100px;height:100px;border-radius:30px}
+  .lbx-me:not(.lbh-me) .lbx-medal small{font-size:.66rem;letter-spacing:.22em;margin-bottom:2px;opacity:.75}
+  .lbx-me:not(.lbh-me) .lbx-medal b{font-size:2.3rem;letter-spacing:-.02em}
+  .lbx-me:not(.lbh-me) .lbx-me-main{min-width:0}
+  .lbx-me:not(.lbh-me) .lbx-me-top{padding-right:170px}
+  .lbx-me:not(.lbh-me) .eyebrow{display:block;color:#ff5a66;font-size:.84rem;font-weight:800;letter-spacing:.26em}
+  .lbx-me:not(.lbh-me) .lbx-me-main h2{margin:14px 0 8px;font-family:Georgia,'Times New Roman',serif;font-weight:500;font-size:2.1rem;line-height:1.12;letter-spacing:0;color:var(--tx);overflow-wrap:anywhere}
+  .lbx-me:not(.lbh-me) .lbx-sub{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:1.12rem;color:var(--tx2);opacity:.9}
+  .lbx-me:not(.lbh-me) .lbx-chips{gap:12px;margin-top:20px}
+  .lbx-me:not(.lbh-me) .lbx-chip{padding:10px 18px;font-size:.92rem;font-weight:800;border-radius:999px}
+  .lbx-me:not(.lbh-me) .lbx-chip.lvl{color:var(--tx);background:rgba(127,127,127,.12);border-color:rgba(255,255,255,.14)}
+  .lbx-me:not(.lbh-me) .lbx-prog{max-width:none;margin-top:28px}
+  .lbx-me:not(.lbh-me) .lbx-prog-top{font-size:1rem;font-weight:700;margin-bottom:12px}
+  .lbx-me:not(.lbh-me) .lbx-prog-top span:last-child{font-weight:800}
+  .lbx-me:not(.lbh-me) .lbx-bar{height:10px;background:rgba(127,127,127,.2)}
+  .lbx-me:not(.lbh-me) .lbx-xp{position:absolute;top:30px;right:34px;z-index:1;text-align:right}
+  .lbx-me:not(.lbh-me) .lbx-xp b{font-size:3.1rem}
+  .lbx-me:not(.lbh-me) .lbx-xp small{display:block;margin-top:8px;font-size:.82rem;letter-spacing:.22em}
+  @media(max-width:760px){
+   .lbx-me:not(.lbh-me){grid-template-columns:auto minmax(0,1fr);gap:14px 16px;padding:20px 18px!important;border-radius:24px;align-items:center}
+   .lbx-me:not(.lbh-me) .lbx-medal{width:72px;height:72px;border-radius:22px}.lbx-me:not(.lbh-me) .lbx-medal small{font-size:.54rem}.lbx-me:not(.lbh-me) .lbx-medal b{font-size:1.6rem}
+   .lbx-me:not(.lbh-me) .lbx-me-main{display:contents}
+   .lbx-me:not(.lbh-me) .lbx-medal{grid-column:1;grid-row:1;align-self:center}
+   .lbx-me:not(.lbh-me) .lbx-me-top{padding-right:0;grid-column:2;grid-row:1;align-self:center;min-width:0}
+   .lbx-me:not(.lbh-me) .lbx-chips{grid-column:1/-1;grid-row:3}.lbx-me:not(.lbh-me) .lbx-prog{grid-column:1/-1;grid-row:4}
+   .lbx-me:not(.lbh-me) .lbx-chip{white-space:nowrap}.lbx-me:not(.lbh-me) .lbx-prog-top span{white-space:nowrap}
+   .lbx-me:not(.lbh-me) .eyebrow{font-size:.7rem}
+   .lbx-me:not(.lbh-me) .lbx-me-main h2{font-size:1.45rem;margin:8px 0 4px}
+   .lbx-me:not(.lbh-me) .lbx-sub{font-size:.95rem}
+   .lbx-me:not(.lbh-me) .lbx-chips{gap:8px;margin-top:2px}.lbx-me:not(.lbh-me) .lbx-chip{padding:7px 12px;font-size:.78rem}
+   .lbx-me:not(.lbh-me) .lbx-prog{margin-top:6px}.lbx-me:not(.lbh-me) .lbx-prog-top{font-size:.84rem;margin-bottom:8px}
+   .lbx-me:not(.lbh-me) .lbx-xp{position:static;grid-column:1/-1;grid-row:2;text-align:left;display:flex;align-items:baseline;gap:10px}
+   .lbx-me:not(.lbh-me) .lbx-xp b{font-size:2rem}.lbx-me:not(.lbh-me) .lbx-xp small{font-size:.66rem;margin:0}
+  }
   @media(prefers-reduced-motion:reduce){.lbx *,.lbx *:before{animation:none!important;transition:none!important}}`;
   document.head.appendChild(css);
 
@@ -333,16 +369,18 @@
     } else if (user) {
       chips += '<span class="lbx-chip">Earn XP to enter the top 100</span>';
     }
-    if (user) chips += '<span class="lbx-chip">✦ XP counts from your sign-up</span>';
-    if (rows.length) chips += '<span class="lbx-chip">' + rows.length + ' learner' + (rows.length > 1 ? 's' : '') + ' ranked</span>';
+    if (user) chips += '<span class="lbx-chip lvl">' + esc(L.name) + '</span>';
+    const standingSub = !user ? 'Sign in to claim your place on the board.'
+      : rows.length ? 'Out of ' + rows.length + ' ranked learner' + (rows.length > 1 ? 's' : '') + '.'
+      : 'Your XP is counted on the server for activity after you signed up.';
 
     const prog = L.next
-      ? '<div class="lbx-prog"><div class="lbx-prog-top"><span>' + esc(L.name) + '</span><span>' + fmt(L.next - myXP) + ' XP to next level</span></div><div class="lbx-bar"><i style="width:' + L.pct + '%"></i></div></div>'
-      : '<div class="lbx-prog"><div class="lbx-prog-top"><span>' + esc(L.name) + '</span><span>Max level reached</span></div><div class="lbx-bar"><i style="width:100%"></i></div></div>';
+      ? '<div class="lbx-prog"><div class="lbx-prog-top"><span>Level progress</span><span>' + fmt(L.next - myXP) + ' XP to next level</span></div><div class="lbx-bar"><i style="width:' + L.pct + '%"></i></div></div>'
+      : '<div class="lbx-prog"><div class="lbx-prog-top"><span>Level progress</span><span>Max level reached</span></div><div class="lbx-bar"><i style="width:100%"></i></div></div>';
 
     const me = '<section class="lbx-me card"><div class="lbx-medal"><div>' + rankBlock + '</div></div>' +
-      '<div class="lbx-me-main"><span class="eyebrow">YOUR STANDING</span><h2>' + esc(myName) + '</h2>' +
-      '<p class="lbx-sub">' + (user ? 'Your XP is counted on the server for activity after you signed up.' : 'Sign in to claim your place on the board.') + '</p>' +
+      '<div class="lbx-me-main"><div class="lbx-me-top"><span class="eyebrow">YOUR STANDING</span><h2>' + esc(myName) + '</h2>' +
+      '<p class="lbx-sub">' + standingSub + '</p></div>' +
       '<div class="lbx-chips">' + chips + '</div>' + (user ? prog : '') +
       (user ? '' : '<a class="btn pri lbx-cta" href="#profile">Sign in or create an account ↗</a>') + '</div>' +
       '<div class="lbx-xp"><b>' + fmt(myXP) + '</b><small>TOTAL XP</small></div></section>';

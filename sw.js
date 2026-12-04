@@ -1,10 +1,10 @@
-/* VocabHub service worker — v3.28-learning-dividers
+/* VocabHub service worker — v3.29-install-button
    - Precaches the app shell so the app opens instantly and works offline.
    - Pages: network-first (new versions arrive automatically), cache fallback offline.
    - Static files: stale-while-revalidate.
    - vocabulary.json: network-first with cache fallback (script.js also embeds an offline copy).
    - Google Fonts: runtime cached. */
-const VERSION = 'v3.28-learning-dividers';
+const VERSION = 'v3.29-install-button';
 const SHELL_CACHE = 'vocabhub-shell-' + VERSION;
 const RUNTIME_CACHE = 'vocabhub-runtime-' + VERSION;
 

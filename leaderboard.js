@@ -161,27 +161,28 @@
   @media(prefers-reduced-motion:reduce){.lbx *,.lbx *:before{animation:none!important;transition:none!important}}`;
   css.textContent += `
   @media(max-width:760px){
-    .lbx-me:not(.lbh-me){grid-template-columns:72px minmax(0,1fr) auto!important;gap:10px 12px!important;padding:16px 14px!important;align-items:center}
-    .lbx-me:not(.lbh-me) .lbx-medal{grid-column:1;grid-row:1; width:64px;height:64px;border-radius:18px}
+    .lbx-me:not(.lbh-me){position:relative!important;box-sizing:border-box;grid-template-columns:64px minmax(0,1fr)!important;gap:12px 14px!important;padding:18px 16px!important;align-items:center}
+    .lbx-me:not(.lbh-me) .lbx-medal{grid-column:1;grid-row:1; width:60px;height:60px;border-radius:18px}
     .lbx-me:not(.lbh-me) .lbx-me-main{display:block!important;grid-column:2;grid-row:1;min-width:0}
-    .lbx-me:not(.lbh-me) .lbx-me-top{padding-right:0!important}
-    .lbx-me:not(.lbh-me) .lbx-xp{position:static!important;grid-column:3;grid-row:1;display:block!important;text-align:right!important;white-space:nowrap}
-    .lbx-me:not(.lbh-me) .lbx-xp b{font-size:clamp(1.45rem,5vw,2rem)!important}
-    .lbx-me:not(.lbh-me) .lbx-xp small{display:block!important;font-size:.55rem!important;letter-spacing:.12em!important;margin-top:4px!important}
-    .lbx-me:not(.lbh-me) .eyebrow{font-size:.58rem!important;letter-spacing:.15em!important}
-    .lbx-me:not(.lbh-me) .lbx-me-main h2{font-size:clamp(.95rem,3.5vw,1.25rem)!important;line-height:1.1;margin:5px 0 3px!important;overflow-wrap:anywhere}
-    .lbx-me:not(.lbh-me) .lbx-sub{font-size:.72rem!important;line-height:1.2}
-    .lbx-me:not(.lbh-me) .lbx-chips{grid-column:2/4;grid-row:2;display:flex!important;flex-wrap:nowrap!important;gap:6px!important;margin:0!important;min-width:0}
-    .lbx-me:not(.lbh-me) .lbx-chip{white-space:nowrap!important;padding:5px 8px!important;font-size:clamp(.58rem,2.5vw,.72rem)!important;min-width:0}
-    .lbx-me:not(.lbh-me) .lbx-prog{grid-column:1/-1;grid-row:3;margin-top:4px!important}
-    .lbx-me:not(.lbh-me) .lbx-prog-top{font-size:clamp(.62rem,2.7vw,.78rem)!important;gap:8px}
-    .lbx-me:not(.lbh-me) .lbx-prog-top span{white-space:nowrap}
+    .lbx-me:not(.lbh-me) .lbx-me-top{padding-right:78px!important;min-width:0}
+    .lbx-me:not(.lbh-me) .lbx-xp{position:absolute!important;top:16px!important;right:16px!important;display:block!important;text-align:right!important;white-space:nowrap}
+    .lbx-me:not(.lbh-me) .lbx-xp b{font-size:clamp(1.35rem,5.5vw,1.8rem)!important;line-height:1!important}
+    .lbx-me:not(.lbh-me) .lbx-xp small{display:block!important;font-size:.52rem!important;letter-spacing:.1em!important;margin-top:4px!important}
+    .lbx-me:not(.lbh-me) .eyebrow{font-size:.62rem!important;letter-spacing:.13em!important}
+    .lbx-me:not(.lbh-me) .lbx-me-main h2{font-size:clamp(.95rem,3.7vw,1.2rem)!important;line-height:1.15;margin:7px 0 4px!important;overflow-wrap:anywhere}
+    .lbx-me:not(.lbh-me) .lbx-sub{font-size:.72rem!important;line-height:1.25}
+    .lbx-me:not(.lbh-me) .lbx-chips{display:flex!important;flex-wrap:wrap!important;gap:7px!important;margin:12px 0 0!important;min-width:0}
+    .lbx-me:not(.lbh-me) .lbx-chip{white-space:nowrap!important;padding:6px 9px!important;font-size:clamp(.62rem,2.7vw,.72rem)!important;min-width:0}
+    .lbx-me:not(.lbh-me) .lbx-prog{grid-column:1/-1;grid-row:2;margin-top:8px!important}
+    .lbx-me:not(.lbh-me) .lbx-prog-top{font-size:clamp(.65rem,2.8vw,.78rem)!important;gap:8px}
+    .lbx-me:not(.lbh-me) .lbx-prog-top span{white-space:normal}
   }
   @media(max-width:390px){
-    .lbx-me:not(.lbh-me){grid-template-columns:54px minmax(0,1fr) auto!important;gap:8px!important;padding:12px 10px!important}
-    .lbx-me:not(.lbh-me) .lbx-medal{width:52px;height:52px;border-radius:15px}
-    .lbx-me:not(.lbh-me) .lbx-medal b{font-size:1.3rem}
-    .lbx-me:not(.lbh-me) .lbx-chip{padding:4px 6px!important;font-size:.55rem!important}
+    .lbx-me:not(.lbh-me){grid-template-columns:52px minmax(0,1fr)!important;gap:10px 11px!important;padding:14px 12px!important}
+    .lbx-me:not(.lbh-me) .lbx-medal{width:50px;height:50px;border-radius:15px}
+    .lbx-me:not(.lbh-me) .lbx-me-top{padding-right:70px!important}
+    .lbx-me:not(.lbh-me) .lbx-xp{top:13px!important;right:12px!important}
+    .lbx-me:not(.lbh-me) .lbx-chip{padding:5px 7px!important;font-size:.61rem!important}
   }`;
   document.head.appendChild(css);
 

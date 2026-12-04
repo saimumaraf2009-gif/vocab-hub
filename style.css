@@ -6348,3 +6348,39 @@ body{font-family:var(--font)}
   #main .home-snap .dashboard-columns>.goal-card{grid-column:1;grid-row:3}
   #main .home-snap .dashboard-columns>.card{padding:12px 8px!important}
 }
+
+/* ===== v3.30 · compact home hero on phones =====
+   - hero animation is a little smaller and its side words no longer get clipped
+   - the four action buttons sit higher so they show above the bottom bar without scrolling
+   Layout, colours and animations are unchanged; only sizes/spacing on phones. */
+@media(max-width:560px){
+  .hero2 .h2-eyebrow{margin-top:0}
+  .hero2 h1{margin:8px 0 6px}
+  .hero2 .h2-copy>p{margin:0 0 6px}
+  .hero2>.h2-side{margin:0 0 2px}
+  .vh-tour-stage{height:204px;min-height:204px}
+  .vh-scene-kicker{margin-bottom:4px}
+  .vh-library-composition{min-height:146px}
+  .vh-primary-word{padding:4px 0;gap:3px}
+  .vh-primary-word h2{font-size:clamp(23px,7.2vw,31px)}
+  .vh-primary-word p{font-size:clamp(15px,4.4vw,18px)!important}
+  .vh-primary-word>i{margin-top:5px}
+  .vh-orbit-word{max-width:30%;font-size:9px}
+  .vh-orbit-word-1{top:10%;left:5%;transform:translate3d(0,4px,0)}
+  .vh-orbit-word-2{top:14%;right:5%;transform:translate3d(0,4px,0)}
+  .vh-orbit-word-3{bottom:8%}
+  .vh-tour-step{padding:5px 0 3px}
+  .h2o-type{font-size:clamp(19px,5.6vw,23px);padding:6px 0 2px}
+  .hero2 .h2-actions{margin-top:8px;gap:8px}
+  /* Arcade + Progress scenes: trim spacing so they fit the smaller stage */
+  .vh-arcade-copy h3{margin-top:3px}
+  .vh-letter-field,.vh-letter-field.is-long{min-height:52px}
+  .vh-arcade-foot{margin-top:6px}
+  .vh-progress-orb{width:78px}
+  .vh-progress-main{margin-bottom:6px}
+  .vh-progress-track{margin-bottom:8px}
+  .vh-progress-foot{margin-top:8px}
+  /* slightly shorter secondary buttons (same look) */
+  .hero2 .h2-actions .h2-sec{padding-top:7px;padding-bottom:7px;gap:4px}
+  .hero2 .h2-actions .h2-sec .h2-bic{width:26px;height:26px}
+}

@@ -6654,3 +6654,34 @@ body{font-family:var(--font)}
   .home-creator::before{height:100%;width:100%;aspect-ratio:auto;background-image:url("assets/icons/crb-building-sm.webp");background-size:100% auto;background-position:center bottom;opacity:.14;
     -webkit-mask-image:linear-gradient(to top,#000 0,#000 35%,transparent 100%);mask-image:linear-gradient(to top,#000 0,#000 35%,transparent 100%)}
 }
+
+/* ===== v3.39 · Heritage backdrops behind the two book sections =====
+   ENGLISH FOR TODAY HSC → Chandanpura Mosque facade (ornate line-art)
+   English 1st Paper SSC → Jamiyatul Falah Mosque (Chattogram)
+   Decoration only: pure CSS on .eft-cell::before, behind the content (z-index:-1), pointer-events:none.
+   The art is softly masked: faintest under the heading + buttons, a little stronger low behind the unit chips,
+   and it fades out at every edge so no hard rectangle shows. */
+.eft-cell{position:relative;isolation:isolate}
+.eft-cell::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;user-select:none;
+  inset:-6px -16px -10px;
+  background-repeat:no-repeat;background-position:center 62%;background-size:contain;
+  opacity:.30;
+  -webkit-mask-image:radial-gradient(ellipse 74% 72% at 50% 56%,#000 38%,transparent 100%),linear-gradient(to bottom,rgba(0,0,0,.32) 0,rgba(0,0,0,.32) 22%,#000 56%,#000 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:radial-gradient(ellipse 74% 72% at 50% 56%,#000 38%,transparent 100%),linear-gradient(to bottom,rgba(0,0,0,.32) 0,rgba(0,0,0,.32) 22%,#000 56%,#000 100%);
+  mask-composite:intersect;
+}
+.eft-cell:nth-child(1)::before{background-image:url("assets/icons/chandanpura-mosque.webp")}
+.eft-cell:nth-child(2)::before{background-image:url("assets/icons/jamiyatul-falah-mosque.webp");opacity:.22;background-size:100% auto}
+:root[data-t=paper] .eft-cell:nth-child(1)::before{opacity:.20}
+:root[data-t=paper] .eft-cell:nth-child(2)::before{opacity:.15}
+@media(max-width:900px){
+  .eft-cell::before{inset:-4px -8px -8px}
+}
+@media(max-width:800px){
+  .eft-cell:nth-child(1)::before{background-image:url("assets/icons/chandanpura-mosque-sm.webp");background-size:112% auto;background-position:center 58%;opacity:.26}
+  .eft-cell:nth-child(2)::before{background-image:url("assets/icons/jamiyatul-falah-mosque-sm.webp");background-size:112% auto;background-position:center 58%;opacity:.2}
+  :root[data-t=paper] .eft-cell:nth-child(1)::before{opacity:.18}
+  :root[data-t=paper] .eft-cell:nth-child(2)::before{opacity:.14}
+}

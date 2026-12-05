@@ -1,17 +1,17 @@
-/* VocabHub service worker — v3.32-standing
+/* VocabHub service worker — v3.39-book-backdrops
    - Precaches the app shell so the app opens instantly and works offline.
    - Pages: network-first (new versions arrive automatically), cache fallback offline.
    - Static files: stale-while-revalidate.
    - vocabulary.json: network-first with cache fallback (script.js also embeds an offline copy).
    - Google Fonts: runtime cached. */
-const VERSION = 'v3.38-heritage-backdrops';
+const VERSION = 'v3.39-book-backdrops';
 const SHELL_CACHE = 'vocabhub-shell-' + VERSION;
 const RUNTIME_CACHE = 'vocabhub-runtime-' + VERSION;
 
 const SHELL = [
   './',
   'index.html',
-  'style.css?v=3.38-heritage-backdrops',
+  'style.css?v=3.39-book-backdrops',
   'supabase-config.js',
   'supabase-auth.js?v=3.05',
   'cloud-data.js?v=3.02',
@@ -40,6 +40,10 @@ const SHELL = [
   'assets/icons/kalurghat-bridge-sm.webp',
   'assets/icons/crb-building.webp',
   'assets/icons/crb-building-sm.webp',
+  'assets/icons/chandanpura-mosque.webp',
+  'assets/icons/chandanpura-mosque-sm.webp',
+  'assets/icons/jamiyatul-falah-mosque.webp',
+  'assets/icons/jamiyatul-falah-mosque-sm.webp',
   'assets/institutions/du.jpg',
   'assets/institutions/iba.jpg',
   'assets/institutions/ckruet.jpg',

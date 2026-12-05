@@ -6622,3 +6622,25 @@ body{font-family:var(--font)}
   :root[data-t=paper] .hero2::before{opacity:.24}
 }
 @media(prefers-reduced-motion:reduce){.hero2::before{animation:none!important}}
+
+/* ===== v3.35 · Hero heritage backdrop #2 — Chittagong CRB building ===== */
+.hero2::after{
+  content:"";position:absolute;z-index:-2;pointer-events:none;user-select:none;
+  left:0;bottom:0;height:118%;aspect-ratio:3/2;max-width:none;
+  background:url("assets/icons/crb-building.webp") center/100% 100% no-repeat;
+  opacity:.2;
+  -webkit-mask-image:linear-gradient(270deg,transparent 0,rgba(0,0,0,.5) 30%,#000 60%);
+  mask-image:linear-gradient(270deg,transparent 0,rgba(0,0,0,.5) 30%,#000 60%);
+}
+:root[data-t=paper] .hero2::after{opacity:.14}
+/* tablets / phones: CRB rises quietly behind the headline at the top, fading out before the showcase */
+@media(max-width:900px){
+  .hero2::after{
+    left:0;right:0;bottom:auto;top:0;width:auto;height:min(40%,300px);aspect-ratio:auto;
+    background:url("assets/icons/crb-building-sm.webp") center bottom/100% auto no-repeat;
+    opacity:.2;
+    -webkit-mask-image:linear-gradient(to bottom,#000 0,#000 45%,transparent 100%);
+    mask-image:linear-gradient(to bottom,#000 0,#000 45%,transparent 100%);
+  }
+  :root[data-t=paper] .hero2::after{opacity:.13}
+}

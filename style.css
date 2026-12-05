@@ -6623,24 +6623,34 @@ body{font-family:var(--font)}
 }
 @media(prefers-reduced-motion:reduce){.hero2::before{animation:none!important}}
 
-/* ===== v3.35 · Hero heritage backdrop #2 — Chittagong CRB building ===== */
-.hero2::after{
-  content:"";position:absolute;z-index:-2;pointer-events:none;user-select:none;
-  left:0;bottom:0;height:118%;aspect-ratio:3/2;max-width:none;
+/* ===== v3.38 · Heritage backdrops outside the Hero =====
+   Kalurghat Bridge  → behind "Progress, at a glance" (Learning Snapshot) — a bridge for the learning journey.
+   CRB building      → inside the Founder & Creator card — Chattogram heritage beside the creator's story.
+   Decoration only: pure CSS, behind the content (z-index:-1), pointer-events:none, faded at the edges. */
+.home-snap{position:relative;isolation:isolate}
+.home-snap::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;user-select:none;
+  right:0;bottom:0;height:104%;aspect-ratio:3/2;max-width:100%;
+  background:url("assets/icons/kalurghat-bridge.webp") center/100% 100% no-repeat;
+  opacity:.15;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 45%,#000 100%),linear-gradient(to bottom,transparent 0,#000 18%,#000 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent 0,#000 45%,#000 100%),linear-gradient(to bottom,transparent 0,#000 18%,#000 100%);
+  mask-composite:intersect;
+}
+.home-creator{position:relative;overflow:hidden;isolation:isolate}
+.home-creator::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;user-select:none;
+  right:0;bottom:0;height:135%;aspect-ratio:3/2;max-width:none;
   background:url("assets/icons/crb-building.webp") center/100% 100% no-repeat;
   opacity:.2;
-  -webkit-mask-image:linear-gradient(270deg,transparent 0,rgba(0,0,0,.5) 30%,#000 60%);
-  mask-image:linear-gradient(270deg,transparent 0,rgba(0,0,0,.5) 30%,#000 60%);
+  -webkit-mask-image:linear-gradient(270deg,#000 0,#000 45%,transparent 100%);
+  mask-image:linear-gradient(270deg,#000 0,#000 45%,transparent 100%);
 }
-:root[data-t=paper] .hero2::after{opacity:.14}
-/* tablets / phones: CRB rises quietly behind the headline at the top, fading out before the showcase */
-@media(max-width:900px){
-  .hero2::after{
-    left:0;right:0;bottom:auto;top:0;width:auto;height:min(40%,300px);aspect-ratio:auto;
-    background:url("assets/icons/crb-building-sm.webp") center bottom/100% auto no-repeat;
-    opacity:.2;
-    -webkit-mask-image:linear-gradient(to bottom,#000 0,#000 45%,transparent 100%);
-    mask-image:linear-gradient(to bottom,#000 0,#000 45%,transparent 100%);
-  }
-  :root[data-t=paper] .hero2::after{opacity:.13}
+:root[data-t=paper] .home-snap::before{opacity:.09}
+:root[data-t=paper] .home-creator::before{opacity:.14}
+@media(max-width:800px){
+  .home-snap::before{height:60%;width:100%;aspect-ratio:auto;background-image:url("assets/icons/kalurghat-bridge-sm.webp");background-size:100% auto;background-position:center bottom;opacity:.14}
+  .home-creator::before{height:100%;width:100%;aspect-ratio:auto;background-image:url("assets/icons/crb-building-sm.webp");background-size:100% auto;background-position:center bottom;opacity:.14;
+    -webkit-mask-image:linear-gradient(to top,#000 0,#000 35%,transparent 100%);mask-image:linear-gradient(to top,#000 0,#000 35%,transparent 100%)}
 }
